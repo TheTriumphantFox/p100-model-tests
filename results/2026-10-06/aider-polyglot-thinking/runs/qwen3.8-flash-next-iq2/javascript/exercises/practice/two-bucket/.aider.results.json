@@ -1,0 +1,35 @@
+{
+    "testdir": "/run/runs/qwen3.8-flash-next-iq2/javascript/exercises/practice/two-bucket",
+    "testcase": "two-bucket",
+    "model": "openai/qwen3.8-flash-next-iq2",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 555.2751743793488,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 5176,
+    "completion_tokens": 8539,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "2f82630c32550e7a761f2f899f6404d5d8c7e4cd"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "63f1a036c4bd02f0ba8ff5c2d38961f874bb54e0"
+        ]
+    ]
+}

@@ -1,0 +1,70 @@
+[
+ {
+  "q": "What is 17 * 23? Answer with the number and one line of working.",
+  "content": "391 \u2014 17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3 = 340 + 51 = 391",
+  "reasoning": "The user wants 17 * 23, with the number and one line of working. Compute: 17*23 = 17*20 + 17*3 = 340 + 51 = 391. Need answer concise. Ensure one line of working. Could say \"17 \u00d7 23 = 391\" with working? They ask \"Answer with the number and one line of working.\" Maybe format:\n17 \u00d7 23 = 391\n(17 \u00d7 20) + (17 \u00d7 3) = 340 + 51\nNeed one line of working and number. Could do:\n391\n17 \u00d7 23 = (17 \u00d7 20) + (17 \u00d7 3) = 340 + 51 = 391\nBut that's one line of working plus number. Better: \"391 \u2014 17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3 = 340 + 51 = 391\". That's the number and one line of working in one line. Ensure no extra explanation.",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 33,
+   "prompt_ms": 594.204,
+   "prompt_per_token_ms": 18.006181818181815,
+   "prompt_per_second": 55.536482420178935,
+   "predicted_n": 255,
+   "predicted_ms": 10364.283,
+   "predicted_per_token_ms": 40.80426377952756,
+   "predicted_per_second": 24.507242806858905
+  },
+  "wall": 11.0
+ },
+ {
+  "q": "Write a Python function that returns the n-th Fibonacci number iteratively.",
+  "content": "Here's an iterative Fibonacci function in Python:\n\n```python\ndef fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number (F(0) = 0, F(1) = 1).\"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    \n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\n**Example usage:**\n\n```python\nfor i in range(10):\n    print(f\"F({i}) = {fibonacci(i)}\")\n```\n\nOutput:\n```\nF(0) = 0\nF(1) = 1\nF(2) = 1\nF(3) = 2\nF(4) = 3\nF(5) = 5\nF(6) = 8\nF(7) = 13\nF(8) = 21\nF(9) = 34\n```\n\n**How it works:**\n- `a` and `b` hold the two consecutive Fibonacci numbers.\n- Each iteration shifts `a` forward and computes the next number (`a + b`).\n- After `n` iterations, `a` holds `F(n)`.\n\n**Complexity:** O(n) time and O(1) space, which is much more efficient than the naive recursive approach.\n\nNote: This uses the common convention F(0) = 0, F(1) = 1. If you instead want F(1) = 1, F(2) = 1, just adjust the initial values or call `fibonacci(n - 1)`.",
+  "reasoning": "The user wants a Python function that returns the n-th Fibonacci number iteratively. This is a straightforward programming request. Let me write a clean, correct iterative Fibonacci function.\n\nKey considerations:\n- The nth Fibonacci number \u2014 conventionally F(0) = 0, F(1) = 1, F(2) = 1, etc.\n- Iterative (not recursive)\n- Should handle invalid input (negative n) perhaps\n- Should be clear and well-documented\n\nLet me write:\n\n```python\ndef fibonacci(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n < 2:\n        return n\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n```\n\nOr alternative:\n\n```python\ndef fibonacci(n):\n    if n < 0:\n        raise ValueError(\"Fibonacci is only defined for non-negative indices\")\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\nCheck: n=0 \u2192 loop runs 0 times, return a=0 \u2713\nn=1 \u2192 one iteration: a,b = 1, 1, return a=1 \u2713\nn=2 \u2192 two iterations: (1,1) \u2192 (1,2), return a=1 \u2713\nn=3 \u2192 (1,2) \u2192 (2,3), return a=2 \u2713\nn=4 \u2192 (2,3) \u2192 (3,5), return 3 \u2713\n\nThat's a neat version. Complexity: O(n) time, O(1) space.\n\nAlternative: memoization is not needed since iterative is requested.\n\nI could mention the convention (n-th Fibonacci with F(0)=0). Also maybe show examples and note the alternative convention.\n\nFormat: Code block with the function, brief explanation, example usage. Should be concise \u2014 no need for headers, just code and a short explanation. Maybe a short bullet list of notes. Keep it moderately brief.",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 18,
+   "prompt_ms": 335.863,
+   "prompt_per_token_ms": 18.659055555555554,
+   "prompt_per_second": 53.59328059357536,
+   "predicted_n": 909,
+   "predicted_ms": 39283.031,
+   "predicted_per_token_ms": 43.263250000000006,
+   "predicted_per_second": 23.114306021854578
+  },
+  "wall": 39.6
+ },
+ {
+  "q": "In two sentences, why does a GFCI outlet trip?",
+  "content": "A GFCI continuously compares the current in the hot and neutral wires. When an imbalance shows current leaking to ground or through a person above the trip threshold, it opens the circuit to prevent electrical shock.",
+  "reasoning": "The user asks: \"In two sentences, why does a GFCI outlet trip?\" Need answer in two sentences. Need provide concise accurate. GFCI = ground-fault circuit interrupter. It trips when it detects an imbalance between current hot and neutral due to current leaking to ground (or outside circuit), indicating possible shock hazard. Need two sentences exactly. Ensure no more. Let's craft two sentences.\n\nNeed be careful: GFCI outlet vs upstream GFCI. Trip because differential current beyond threshold (~5 mA) indicates fault. First sentence: A GFCI continuously compares current entering and leaving through hot and neutral. Second: if current imbalance reveals leakage to ground/person or damaged insulation above threshold, it rapidly opens the circuit to prevent shock.\n\nThat's two sentences. Final only, no extra intro.",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 16,
+   "prompt_ms": 323.72,
+   "prompt_per_token_ms": 20.2325,
+   "prompt_per_second": 49.425429383417764,
+   "predicted_n": 233,
+   "predicted_ms": 9505.079,
+   "predicted_per_token_ms": 40.97016810344827,
+   "predicted_per_second": 24.40800334221315
+  },
+  "wall": 9.9
+ },
+ {
+  "q": "List the planets of the solar system in order from the sun.",
+  "content": "The eight planets of the solar system, in order from the Sun outward, are:\n\n1. Mercury\n2. Venus\n3. Earth\n4. Mars\n5. Jupiter\n6. Saturn\n7. Uranus\n8. Neptune\n\nNote: Pluto was long considered the ninth planet, but it is now classified as a dwarf planet, so it is not included in this list.",
+  "reasoning": "The user wants a list of the planets of the solar system in order from the Sun. This is a factual astronomy question. I should provide the standard list: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.\n\nI should consider whether to mention Pluto. Historically Pluto was the ninth planet, but since 2006 it's classified as a dwarf planet, so it's generally not included in the list of planets. I can briefly note that for clarity, but the core answer is the eight planets in order.\n\nLet me make sure the order is correct:\n1. Mercury - closest to the Sun\n2. Venus\n3. Earth\n4. Mars\n5. Jupiter\n6. Saturn\n7. Uranus\n8. Neptune - farthest\n\nThat's correct. I'll present this clearly, perhaps as a numbered list. I can add a brief note about Pluto being reclassified. Keep it concise.",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 16,
+   "prompt_ms": 314.666,
+   "prompt_per_token_ms": 19.666625,
+   "prompt_per_second": 50.84756535501135,
+   "predicted_n": 304,
+   "predicted_ms": 12542.588,
+   "predicted_per_token_ms": 41.394679867986795,
+   "predicted_per_second": 24.157693771014404
+  },
+  "wall": 12.9
+ }
+]

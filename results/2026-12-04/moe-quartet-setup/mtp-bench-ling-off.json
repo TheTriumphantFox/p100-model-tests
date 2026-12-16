@@ -1,0 +1,80 @@
+[
+ {
+  "prompt": "code",
+  "rep": 0,
+  "mode": "off",
+  "wall_s": 40.9,
+  "gen_tokens": 866,
+  "decode_tok_s": 22.0,
+  "draft_n": null,
+  "draft_accepted": null,
+  "finish": "stop",
+  "reasoning_chars": 504,
+  "answer_head": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"Least-Recently-Used (LRU) cache with O(1) get and put.\n\n    Stores up to ``capacity`` key"
+ },
+ {
+  "prompt": "prose",
+  "rep": 0,
+  "mode": "off",
+  "wall_s": 33.1,
+  "gen_tokens": 705,
+  "decode_tok_s": 22.2,
+  "draft_n": null,
+  "draft_accepted": null,
+  "finish": "stop",
+  "reasoning_chars": 1277,
+  "answer_head": "# Understanding Your GFCI Outlet\n\nA GFCI (Ground Fault Circuit Interrupter) outlet is a lifesaving device that monitors the flow of electricity in real time. Un"
+ },
+ {
+  "prompt": "json",
+  "rep": 0,
+  "mode": "off",
+  "wall_s": 49.8,
+  "gen_tokens": 1082,
+  "decode_tok_s": 22.4,
+  "draft_n": null,
+  "draft_accepted": null,
+  "finish": "stop",
+  "reasoning_chars": 2221,
+  "answer_head": "[{\"name\":\"Snake Plant\",\"latin_name\":\"Sansevieria trifasciata\",\"light\":\"low\",\"water_days\":14,\"pet_safe\":false},{\"name\":\"Golden Pothos\",\"latin_name\":\"Epipremnum a"
+ },
+ {
+  "prompt": "code",
+  "rep": 1,
+  "mode": "off",
+  "wall_s": 61.2,
+  "gen_tokens": 1320,
+  "decode_tok_s": 22.0,
+  "draft_n": null,
+  "draft_accepted": null,
+  "finish": "stop",
+  "reasoning_chars": 701,
+  "answer_head": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"A Least Recently Used (LRU) cache with O(1) get and put operations.\"\"\"\n\n    def __init__("
+ },
+ {
+  "prompt": "prose",
+  "rep": 1,
+  "mode": "off",
+  "wall_s": 27.1,
+  "gen_tokens": 573,
+  "decode_tok_s": 22.1,
+  "draft_n": null,
+  "draft_accepted": null,
+  "finish": "stop",
+  "reasoning_chars": 792,
+  "answer_head": "# What a GFCI Outlet Does\n\nA GFCI (Ground Fault Circuit Interrupter) outlet is a life-saving device that protects you from electrical shock. It constantly compa"
+ },
+ {
+  "prompt": "json",
+  "rep": 1,
+  "mode": "off",
+  "wall_s": 59.7,
+  "gen_tokens": 1296,
+  "decode_tok_s": 22.2,
+  "draft_n": null,
+  "draft_accepted": null,
+  "finish": "stop",
+  "reasoning_chars": 2353,
+  "answer_head": "[\n  {\"name\": \"Snake Plant\", \"latin_name\": \"Sansevieria trifasciata\", \"light\": \"low\", \"water_days\": 14, \"pet_safe\": false},\n  {\"name\": \"Golden Pothos\", \"latin_na"
+ }
+]

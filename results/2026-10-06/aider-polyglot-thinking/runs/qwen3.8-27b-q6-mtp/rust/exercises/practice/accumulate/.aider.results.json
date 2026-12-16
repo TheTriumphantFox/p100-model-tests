@@ -1,0 +1,35 @@
+{
+    "testdir": "/run/runs/qwen3.8-27b-q6-mtp/rust/exercises/practice/accumulate",
+    "testcase": "accumulate",
+    "model": "openai/qwen3.8-27b-q6-mtp",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 66.87300562858582,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 6803,
+    "completion_tokens": 1176,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "3f55d1da77bf1546cb9b20f0abe4814ff8c031a7"
+        ],
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "3a9443c10b8b96e3dde386c489881e1bd31700e8"
+        ]
+    ]
+}

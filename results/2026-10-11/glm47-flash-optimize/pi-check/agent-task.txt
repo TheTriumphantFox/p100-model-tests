@@ -1,0 +1,13 @@
+Both tests passed:
+
+**First run (fizzbuzz function):**
+```
+OK
+```
+
+**Second run (fizz_buzz function after renaming):**
+```
+OK
+```
+
+The test correctly validates the FizzBuzz output for numbers 1-15 and both function names work as expected.

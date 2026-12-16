@@ -1,0 +1,28 @@
+10:57 PM base: loading (-lv 4)
+11:02 PM base: loaded in 330s, VRAM 14990 MiB/14953 MiB
+11:03 PM base short: finish=length tokens=900 repeat=0.0% decode=23.37 prompt=41.1 correct=None wall=39.9s
+11:03 PM base short: finish=length tokens=900 repeat=0.0% decode=23.58 prompt=42.9 correct=None wall=39.3s
+11:07 PM base longdoc: finish=stop tokens=1062 repeat=3.4% decode=22.4 prompt=136.0 correct=None wall=221.1s
+11:07 PM poll100: loading (--poll 100)
+11:13 PM poll100: loaded in 365s, VRAM 14990 MiB/14953 MiB
+11:14 PM poll100 short: finish=stop tokens=814 repeat=0.0% decode=23.45 prompt=41.6 correct=None wall=36.0s
+11:15 PM poll100 short: finish=length tokens=900 repeat=0.0% decode=23.63 prompt=40.7 correct=None wall=39.2s
+11:18 PM poll100 longdoc: finish=stop tokens=1452 repeat=3.8% decode=22.35 prompt=136.0 correct=None wall=238.6s
+11:19 PM ctx64k: loading ()
+11:24 PM ctx64k: loaded in 330s, VRAM 15198 MiB/14939 MiB
+11:25 PM ctx64k short: finish=length tokens=900 repeat=0.0% decode=23.85 prompt=41.2 correct=None wall=39.1s
+11:25 PM ctx64k short: finish=stop tokens=818 repeat=0.0% decode=24.02 prompt=42.3 correct=None wall=35.2s
+11:29 PM ctx64k longdoc: finish=stop tokens=1041 repeat=8.1% decode=22.8 prompt=137.8 correct=None wall=217.1s
+11:29 PM ub1024: loading (-ub 1024 -b 2048)
+11:34 PM ub1024: loaded in 330s, VRAM 15138 MiB/15223 MiB
+11:35 PM ub1024 short: finish=length tokens=900 repeat=0.0% decode=23.39 prompt=41.4 correct=None wall=39.8s
+11:36 PM ub1024 short: finish=length tokens=900 repeat=0.0% decode=23.61 prompt=42.7 correct=None wall=39.3s
+11:39 PM ub1024 longdoc: finish=stop tokens=1013 repeat=1.2% decode=22.35 prompt=177.7 correct=None wall=178.3s
+11:39 PM starting Flash-Next again
+11:39 PM Flash-Next up
+11:39 PM ALL DONE
+11:51 PM ikA: loading (experts of blk.(1[3-9]|2[0-9]|3[0-3]) in RAM)
+12:01 AM ikA: loaded in 5s, VRAM 15832 MiB/15053 MiB, RAM used 33 GiB
+12:03 AM ikA short: finish=length tokens=900 repeat=0.0% decode=10.89 prompt=82.4 correct=None wall=83.4s
+12:04 AM ikA short: finish=length tokens=900 repeat=0.0% decode=10.88 prompt=77.7 correct=None wall=83.4s
+12:18 AM ikA longdoc: finish=length tokens=6144 repeat=26.0% decode=8.9 prompt=138.5 correct=None wall=861.1s

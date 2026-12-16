@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KK3G8BNToLeSfp9qTpLoX+buJlMD/B6QcO5CVwc+JYU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/cWKUNA/3miRmf+rwvIHw/iBpFhOgao9o4KLNZgIPEg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P100 Model Tests</title>
-<meta name="description" content="Which local LLM is the best all-around model on two Tesla P100 16 GB cards: accuracy, editing, tool use, speed and tuning, plus ComfyUI image and audio models, September–October 2026.">
+<meta name="description" content="Local LLMs tested on two Tesla P100 16 GB cards: accuracy, editing, tool use, speed and tuning, plus ComfyUI image and audio models. September to December 2026.">
 <style>
 :root{
   color-scheme:light;
@@ -56,7 +56,7 @@ h3{font-size:17px;margin:26px 0 8px}
 .lede{font-size:18px;color:var(--text-2);max-width:760px;margin:0}
 section{padding:44px 0;border-top:1px solid var(--line)}
 .sub{color:var(--text-2);margin:0 0 22px;max-width:780px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-top:28px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .tile .v{font-size:30px;font-weight:680;letter-spacing:-.02em;line-height:1.1}
 .tile .v small{font-size:15px;font-weight:500;color:var(--text-2)}
@@ -124,204 +124,265 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
 <body>
 <nav class="top"><div class="wrap">
   <b>P100 Model Tests</b>
+  <a href="#standing">Now</a>
   <a href="#scoreboard">Scoreboard</a>
-  <a href="#coding">Coding</a>
-  <a href="#agent">Tool use</a>
+  <a href="#coding">Editing</a>
+  <a href="#agent">Agents</a>
+  <a href="#moe">Big MoEs</a>
   <a href="#speed">Speed</a>
-  <a href="#planner">AIOS planner</a>
-  <a href="#rig">Full stack</a>
+  <a href="#planner">AIOS</a>
   <a href="#comfy">Image &amp; audio</a>
   <a href="#models">Models</a>
   <a href="#index">All tests</a>
-  <a href="#early">Early runs</a>
   <button id="theme" type="button" aria-label="Toggle colour theme">Theme</button>
 </div></nav>
 
 <div class="wrap">
 <header class="hero">
-  <div class="eyebrow">September–October 2026 · 2× Tesla P100-PCIE-16GB · 32 GB VRAM · llama.cpp CUDA 12.6 sm_60</div>
+  <div class="eyebrow">September to December 2026 · 2× Tesla P100 16 GB · 32 GB VRAM · 61 GB RAM</div>
   <h1>What runs well on two Pascal P100 cards</h1>
-  <p class="lede">Which local model is the best all-around choice on this box? A month of benchmarks on accuracy, file editing with test feedback, tool use, speed and tuning. One strand also picks the local planner for the AIOS control-plane prototype. All raw data is in this repository.</p>
+  <p class="lede">Local models tested on one home machine: accuracy, file editing with test feedback, tool use, speed and tuning. All the reports are in this repository, with the raw data for most runs.</p>
   <div class="tiles">
-    <div class="tile"><div class="v">28/50</div><div class="l">Aider Polyglot exercises solved by the incumbent qwen3.6-27b, the best editor tested; devstral, the production agent, solved 4/25</div></div>
-    <div class="tile"><div class="v">111 <small>tok/s</small></div><div class="l">qwen3.6-35b-a3b with tensor split and its MTP head, on planner edits (68 without MTP, 54 as first measured)</div></div>
-    <div class="tile"><div class="v">+24–73 %</div><div class="l">decode speed from tensor split, on every model on the shelf, once NCCL peer-to-peer is disabled</div></div>
-    <div class="tile"><div class="v">0 <small>/ 375</small></div><div class="l">tau-bench tasks with a tool-call parse failure, across ~4,000 calls on four architectures</div></div>
-    <div class="tile"><div class="v">39/40</div><div class="l">AIOS planner tasks correct within 240 s for the MoE planner, with the check list pinned in the grammar</div></div>
-    <div class="tile"><div class="v">599 <small>GB/s</small></div><div class="l">measured HBM2 read ceiling per card, against 732 on the spec sheet</div></div>
+    <div class="tile"><div class="v">28<small>/50</small></div><div class="l">Aider Polyglot exercises solved by qwen3.6-27b-abliterated, the best of the four models run on 50 (thinking off)</div></div>
+    <div class="tile"><div class="v">20<small>/25</small></div><div class="l">solved by Qwen3.8-27B Q6_K with thinking on. qwen3.6-27b got 16 of the same 25 with thinking off (p=0.29)</div></div>
+    <div class="tile"><div class="v">38–40 <small>tok/s</small></div><div class="l">Flash-Next on Strata in agent turns: an 84 GB model on 32 GB of VRAM</div></div>
+    <div class="tile"><div class="v">67–70 <small>tok/s</small></div><div class="l">Qwen4-35B-A3B on Strata, and still about 60 at 117k tokens deep</div></div>
+    <div class="tile"><div class="v">+24–73 %</div><div class="l">decode speed from tensor split on 12 models that fit on the cards</div></div>
+    <div class="tile"><div class="v">0 <small>/ 375</small></div><div class="l">tau-bench tasks with a tool-call parse failure, across about 4,000 calls</div></div>
   </div>
 </header>
 
 <section id="standing">
-  <h2>Where things stand (25 Oct)</h2>
-  <p class="sub">The default question for these tests is now the best all-around model: accuracy, editing, tool use, speed and context together. Only tests that name another goal (like the AIOS planner) are judged differently.</p>
+  <h2>Where things stand (15 December)</h2>
+  <p class="sub">Models are judged on all-around use: accuracy, editing, tool use, speed and context together. The AIOS planner tests have their own goal and their own section.</p>
   <div class="verdict">
     <ul>
-      <li><b>Most capable:</b> <code>qwen3.6-27b-abliterated</code>, the incumbent. It has the best reasoning scores (and finishes every thinking question), the best editing (28/50 Aider Polyglot) and the best tool use (66 % tau-bench). On HumanEval it is within noise of the top score, and every significant gap is in its favour. It is slow as a dense 27B: 18.8 tok/s with tensor split, about 40 on planner edits with a borrowed MTP head.</li>
-      <li><b>Best balance:</b> <code>qwen3.6-35b-a3b</code>, the MoE. On editing it is statistically level with the incumbent (24 vs 28 of 50, p=0.45) at 3.6× the speed: 68 tok/s, 111 on planner edits with its MTP version. <b>It has never been scored on MMLU-Pro, HumanEval or tau-bench</b>, so that is the gap to close before it can be called the best all-around model.</li>
-      <li><b>Fastest:</b> <code>gpt-oss-20b</code> at 100 tok/s. It came last on editing (4/25) and on tool use (45 % tau-bench), and does not repeat itself reliably.</li>
-      <li><b>Production :8080:</b> <code>devstral</code> is the weakest coder on the shelf (4/25 Aider, 84.8 HumanEval). Tensor split would take it from 12.9 to 22.3 tok/s.</li>
-      <li><b>Qwen3.8 vs 3.6 (5 Oct):</b> with the anti-loop thinking budget, Flash-Next and the Qwen3.8-27B UD-Q6_K tie the incumbent on thinking-on MMLU-Pro (87.1 / 88.6 vs 87.1, all p ≥ 0.11). On editing the incumbent leads both 3.8s that were run: Flash-Next 21/50 (p=0.09) and the 27B Q8 17/50 (p=0.01). Every Polyglot run so far had thinking off.</li>
-      <li><b>Context:</b> the UD-Q6_K runs at 126k with nothing on CPU, at 28 tok/s. The Q8_0 needed 8 layers' FFN on CPU to reach 64k, at 16.5 tok/s. Flash-Next at 256k froze the host (RAM exhausted with <code>--fit</code>), so 128k is its ceiling.</li>
-      <li><b>Flash-Next on Strata (12–25 Oct):</b> the GSQ-RCO IQ3_S on Strata, an expert-offload engine (the most-used experts in VRAM, all of them in RAM, the CPU computes the rest), reads a fresh 128k prompt at 402 tok/s and decodes at 35.7 tok/s, with 4.3 GiB of RAM to spare. A fixed layer split of 36 with per-card weight trimming put 10,653 experts on the two cards (8,789 before) and gave +10 % prompt and +3 % decode over the first run. Accuracy at IQ3_S is not scored. <a href="#speed">Details</a></li>
-      <li><b>Image and audio (8 Oct, ComfyUI):</b> <code>FLUX.2 klein 4B</code> for images (23 s at 1024², twice as fast as anything else, top CLIP score), <code>Stable Audio 3 Medium</code> for sound effects (2 s per 10 s clip), Chatterbox or VibeVoice for speech. ComfyUI needs a cu126 PyTorch on these cards. <a href="#comfy">Details</a></li>
-      <li><b>Still to measure:</b> accuracy for the MoE and K2 Horizon; Aider Polyglot with thinking on; MTP and tensor split on the full 40-task planner bench; pi's tool-call loops.</li>
+      <li><b>Everyday model:</b> <code>Qwen3.8-Flash-Next</code> IQ3_S on the Strata engine, with a 192k window. It runs agent turns at 38–40 tok/s and still decodes at about 33 on a 128k prompt. This quant has no accuracy score; the scores below are from the smaller IQ2_XXS.</li>
+      <li><b>Best measured accuracy:</b> <code>qwen3.6-27b-abliterated</code> and <code>Qwen3.8-27B</code> UD-Q6_K, which tests cannot separate. They tie on thinking-on MMLU-Pro (87.1 and 88.6). On editing, the Q6_K with thinking on leads 20 to 16 of 25, which is not significant. Only the 3.6 has a tool-use score (66 % on tau-bench, the best full run).</li>
+      <li><b>Accuracy for the least time:</b> <code>qwen3.6-35b-a3b</code>. It is level with qwen3.6-27b on editing (24 and 28 of 50, p=0.45) at 3.6× the speed.</li>
+      <li><b>Fastest new model:</b> <code>Qwen4-35B-A3B</code> on Strata. It also passed the clock test without help, twice. No accuracy benchmark yet.</li>
+      <li><b>Images:</b> <code>MiniMax H3-Image</code> for looks, <code>FLUX.2 klein 4B</code> for speed. <a href="#comfy">Details</a></li>
+      <li><b>Not measured yet:</b> accuracy of Flash-Next IQ3_S and of every model added since October; MMLU-Pro, HumanEval and tau-bench for qwen3.6-35b-a3b; thinking-on editing past the first 25 exercises.</li>
     </ul>
   </div>
 </section>
 
 <section id="scoreboard">
-  <h2>Model scoreboard</h2>
-  <p class="sub">Every model that loads on the CUDA build. <b>Speed</b> is decode tok/s with tensor split (llama-bench tg128, 2 Oct sweep; hover for layer split). <b>Reasoning</b> is 70 MMLU-Pro questions (5 per category × 14). <b>Coding</b> is all 164 HumanEval problems. <b>Editing</b> is Aider Polyglot pass@2 as a percentage (of 50 exercises for the top three, of 25 for the rest). Seed 42, temperature 0. Click a column header to sort.</p>
-  <div class="verdict"><p><b>Result (21 Sep, still standing):</b> keep the incumbent <code>qwen3.6-27b-abliterated</code>. It has the best reasoning scores and is the only model that finishes every thinking question. Its HumanEval is within noise of the top score (96.3 vs 97.6), and every statistically significant gap (McNemar exact, p&lt;0.05) is in its favour. Its own Q8_K_P and a stock Q8_0 gave no resolvable gain and cost most of the context headroom, so both were deleted (30 Sep).</p><p><b>Update (2 Oct):</b> HumanEval is saturated (92–97.6 %) and does not predict editing. qwen3.8-27b Q8 tops HumanEval but drops to third on Aider Polyglot. See <a href="#coding">Coding</a>.</p><p><b>Update (5 Oct):</b> with a 6,144-token thinking budget no model runs away on thinking questions any more. Flash-Next (87.1) and the Qwen3.8-27B UD-Q6_K (88.6) both tie the incumbent (87.1): every gap is p ≥ 0.11, so neither 3.8 shows a gain over 3.6 on reasoning. On editing the incumbent still leads.</p></div>
+  <h2>Accuracy scoreboard</h2>
+  <p class="sub">Models benchmarked between 19 September and 6 October. <b>Speed</b> is decode tok/s with tensor split (llama-bench tg128; hover for layer split). <b>Reasoning</b> is 70 MMLU-Pro questions. <b>HumanEval</b> is all 164 problems. <b>Editing</b> is Aider Polyglot solved within two tries. Temperature 0. Click a header to sort.</p>
+  <div class="verdict"><p><b>No model beats qwen3.6-27b-abliterated by more than noise on any accuracy test.</b> With 70 questions, only gaps of about 15 points or more are resolvable on MMLU-Pro. HumanEval is saturated (most models score 92 to 98 %) and does not predict editing: Qwen3.8-27B Q8_0 ties for the top HumanEval score and is significantly worse at editing (p=0.01).</p></div>
   <div class="tablewrap"><table id="score">
     <thead><tr>
       <th class="sort" data-k="name">Model</th>
       <th class="sort num" data-k="speed">Speed tok/s</th>
       <th class="sort num" data-k="quick">Reasoning, quick</th>
       <th class="sort num" data-k="think">Reasoning, thinking</th>
-      <th class="sort num" data-k="code">Coding (HumanEval)</th>
+      <th class="sort num" data-k="code">HumanEval</th>
       <th class="sort num" data-k="edit">Editing (Aider)</th>
     </tr></thead><tbody></tbody></table></div>
-  <p class="note">* = the model spent its whole 12,288-token thinking budget on some questions and never answered them. The true score is higher, so a starred value is a floor. † = run on 5 Oct through the :8080 preset with the anti-loop fix (6,144-token thinking budget, medium effort), at temperature 0; every question was answered. Without the fix Flash-Next scored 78.6* (59 of 70 answered). The UD-Q6_K's quick and HumanEval scores are from its 21 Sep run (Ollama); it has no llama-bench speed (28 tok/s with MTP through the router at 40k and 128k alike, against 33 for the Q8_0 on the same prompts). "none" = no thinking mode; "not run" = never tested. <code>gpt-oss-20b</code> is non-deterministic: it scored 77.1 once and 71.4 in four of five repeats. Flash-Next's speed is from 48 distinct prompts on a server, with part of the model in RAM. Three shelf models do not load on llama.cpp: <code>qwen3.6-27b-opus-distill</code> and <code>qwen3.6-35b-a3b-abliterated-vl</code> (vision GGUFs) and <code>gemma4-e4b-abliterated</code>. Sources: <a data-md="results/2026-09-21/cuda-matrix/FINAL.md">cuda-matrix</a>, <a data-md="results/2026-10-01/aider-polyglot-10h/REPORT.md">aider-polyglot</a>, <a data-md="results/2026-10-02/speed-sweep/REPORT.md">speed-sweep</a>, <a data-md="results/2026-10-02/flash-next-full/REPORT.md">flash-next-full</a>, <a data-md="results/2026-10-05/think-fix-full/REPORT.md">think-fix-full</a>.</p>
+  <p class="note">* A floor: the model used its whole 12,288-token budget on some questions and never answered them. † Run with the anti-loop fix (6,144-token thinking budget, medium effort); every question was answered. ‡ Thinking on, first 25 exercises; all other editing scores are thinking off, on 50 exercises for four models and 25 for devstral and gpt-oss. "none" = no thinking mode. <code>gpt-oss-20b</code> does not repeat itself: 77.1 once, 71.4 in four of five repeats. Flash-Next here is IQ2_XXS on llama.cpp with part of the model in RAM, not the Strata setup in daily use. The UD-Q6_K has no llama-bench speed; through the server it runs at about 28 tok/s with MTP. Sources: <a data-md="results/2026-09-21/cuda-matrix/FINAL.md">cuda-matrix</a>, <a data-md="results/2026-10-01/aider-polyglot-10h/REPORT.md">aider-polyglot</a>, <a data-md="results/2026-10-02/speed-sweep/REPORT.md">speed-sweep</a>, <a data-md="results/2026-10-02/flash-next-full/REPORT.md">flash-next-full</a>, <a data-md="results/2026-10-05/think-fix-full/REPORT.md">think-fix-full</a>, <a data-md="results/2026-10-06/aider-polyglot-thinking/REPORT.md">polyglot, thinking on</a>.</p>
 
-  <h3>Speed against coding accuracy</h3>
+  <h3>Speed against HumanEval</h3>
   <div class="card"><svg id="scatter" class="chart" role="img" aria-label="Scatter of tensor-split decode speed against HumanEval score"></svg></div>
 </section>
 
 <section id="coding">
-  <h2>Coding with test feedback: Aider Polyglot</h2>
-  <p class="sub">Exercism exercises in six languages (C++, Go, Java, JavaScript, Python, Rust). The model edits the stub file to the spec and the real unit tests run. If they fail, the test output goes back for a <b>second try</b>. This uses aider's own harness, called unmodified, in its container. Thinking is off, temperature is 0, and replies use the whole-file edit format. Every model works through the same fixed, language-stratified order, so every comparison is paired.</p>
-  <div class="verdict"><p><b>Result (2 Oct):</b> the incumbent <code>qwen3.6-27b-abliterated</code> is the best coder. The MoE <code>qwen3.6-35b-a3b</code> is statistically level with it (10/6 discordant, p=0.45) at 3.6× the speed. <code>qwen3.8-27b</code> Q8, which has the best HumanEval on the box, is significantly worse than the incumbent (13/2, p=0.01). <b>devstral</b>, the production coding agent, ties gpt-oss-20b for last and lost <b>12–0</b> to the incumbent.</p></div>
-  <div class="legend"><span><i style="background:var(--s1)"></i>Solved on the first try (pass@1)</span><span><i style="background:var(--s1-soft)"></i>Solved within two tries, after seeing the test failures (pass@2)</span></div>
+  <h2>Editing with test feedback: Aider Polyglot</h2>
+  <p class="sub">Exercism exercises in six languages. The model edits the stub file and the real unit tests run. If they fail, the output goes back for a <b>second try</b>. Aider's own harness, temperature 0, the same fixed order for every model, so every comparison is paired.</p>
+  <div class="verdict"><p><b>Thinking off,</b> qwen3.6-27b-abliterated leads with 28/50, level with the 35B-A3B MoE (24) and ahead of Flash-Next (21, p=0.09) and Qwen3.8-27B Q8_0 (17, p=0.01). <b>Thinking on</b> changes the order: Qwen3.8-27B Q6_K solved 20 of the first 25, the highest rate here, while Flash-Next gained only 2. The thinking-on run stopped after 25 exercises.</p></div>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Solved on the first try</span><span><i style="background:var(--s1-soft)"></i>Solved within two tries</span></div>
   <div class="grid2">
     <div class="card">
-      <h3 style="margin-top:0">Top 4, 50 exercises</h3>
+      <h3 style="margin-top:0">50 exercises, thinking off</h3>
       <svg id="poly50" class="chart" role="img" aria-label="Aider Polyglot pass rates for four models on 50 exercises"></svg>
     </div>
     <div class="card">
-      <h3 style="margin-top:0">All five, first 25 exercises</h3>
-      <svg id="poly25" class="chart" role="img" aria-label="Aider Polyglot pass rates for five models on 25 exercises"></svg>
+      <h3 style="margin-top:0">First 25 exercises, every run</h3>
+      <svg id="poly25" class="chart" role="img" aria-label="Aider Polyglot pass rates for eight runs on the first 25 exercises"></svg>
     </div>
   </div>
-  <h3>Paired comparisons (exact McNemar on pass@2)</h3>
+  <h3>Paired comparisons (exact McNemar, solved within two tries)</h3>
   <div class="tablewrap"><table>
     <thead><tr><th>Pair</th><th class="num">Exercises</th><th class="num">Only the first passed / only the second</th><th class="num">p</th></tr></thead>
     <tbody>
-      <tr class="hl"><td><code>qwen3.6-27b-abliterated</code> vs <code>devstral-patched</code></td><td class="num">25</td><td class="num">12 / 0</td><td class="num">&lt;0.001</td></tr>
-      <tr><td><code>qwen3.6-27b-abliterated</code> vs <code>gpt-oss-20b</code></td><td class="num">25</td><td class="num">14 / 2</td><td class="num">0.004</td></tr>
-      <tr><td><code>qwen3.6-35b-a3b</code> vs <code>devstral-patched</code></td><td class="num">25</td><td class="num">10 / 1</td><td class="num">0.01</td></tr>
-      <tr><td><code>qwen3.6-27b-abliterated</code> vs <code>qwen3.8-27b-unsloth</code></td><td class="num">50</td><td class="num">13 / 2</td><td class="num">0.01</td></tr>
-      <tr><td><code>qwen3.6-35b-a3b</code> vs <code>qwen3.8-27b-unsloth</code></td><td class="num">50</td><td class="num">9 / 2</td><td class="num">0.07</td></tr>
-      <tr><td><code>qwen3.6-27b-abliterated</code> vs <code>qwen3.8-flash-next</code></td><td class="num">50</td><td class="num">10 / 3</td><td class="num">0.09</td></tr>
-      <tr><td><code>qwen3.6-35b-a3b</code> vs <code>qwen3.8-flash-next</code></td><td class="num">50</td><td class="num">8 / 5</td><td class="num">0.58</td></tr>
-      <tr><td><code>qwen3.6-27b-abliterated</code> vs <code>qwen3.6-35b-a3b</code></td><td class="num">50</td><td class="num">10 / 6</td><td class="num">0.45</td></tr>
-      <tr><td><code>devstral-patched</code> vs <code>gpt-oss-20b</code></td><td class="num">25</td><td class="num">3 / 3</td><td class="num">1.00</td></tr>
+      <tr class="grp"><td colspan="4">Thinking off</td></tr>
+      <tr><td><code>qwen3.6-27b</code> vs <code>qwen3.6-35b-a3b</code></td><td class="num">50</td><td class="num">10 / 6</td><td class="num">0.45</td></tr>
+      <tr><td><code>qwen3.6-27b</code> vs <code>Flash-Next</code></td><td class="num">50</td><td class="num">10 / 3</td><td class="num">0.09</td></tr>
+      <tr><td><code>qwen3.6-27b</code> vs <code>qwen3.8-27b Q8_0</code></td><td class="num">50</td><td class="num">13 / 2</td><td class="num">0.01</td></tr>
+      <tr><td><code>qwen3.6-35b-a3b</code> vs <code>Flash-Next</code></td><td class="num">50</td><td class="num">8 / 5</td><td class="num">0.58</td></tr>
+      <tr><td><code>qwen3.6-35b-a3b</code> vs <code>qwen3.8-27b Q8_0</code></td><td class="num">50</td><td class="num">9 / 2</td><td class="num">0.07</td></tr>
+      <tr><td><code>qwen3.6-27b</code> vs <code>devstral</code></td><td class="num">25</td><td class="num">12 / 0</td><td class="num">&lt;0.001</td></tr>
+      <tr><td><code>qwen3.6-27b</code> vs <code>gpt-oss-20b</code></td><td class="num">25</td><td class="num">14 / 2</td><td class="num">0.004</td></tr>
+      <tr class="grp"><td colspan="4">Thinking on against thinking off</td></tr>
+      <tr><td><code>qwen3.8-27b Q6_K</code>, on vs <code>qwen3.8-27b Q8_0</code>, off</td><td class="num">25</td><td class="num">10 / 0</td><td class="num">0.002</td></tr>
+      <tr><td><code>qwen3.8-27b Q6_K</code>, on vs <code>qwen3.6-27b</code>, off</td><td class="num">25</td><td class="num">6 / 2</td><td class="num">0.29</td></tr>
+      <tr><td><code>qwen3.8-27b Q6_K</code>, on vs <code>qwen3.6-35b-a3b</code>, off</td><td class="num">25</td><td class="num">9 / 2</td><td class="num">0.07</td></tr>
+      <tr><td><code>Flash-Next</code>, on vs <code>Flash-Next</code>, off</td><td class="num">25</td><td class="num">3 / 1</td><td class="num">0.62</td></tr>
     </tbody></table></div>
-  <p class="note">Every model at least doubled from pass@1 to pass@2, so the feedback try is where most of the points are, and HumanEval never measures it. Devstral's misses are genuine wrong code: zero malformed replies, and the tests ran and failed on logic. The test runner was validated in both directions before any model ran: 96/100 reference solutions pass and 99/100 unsolved stubs fail. Caveats: one run per model, and the same exercise flipped between identical runs even at temperature 0. Thinking was off throughout. These are 50 of the 225 exercises. Flash-Next ran the same 50 on 2–3 Oct with <code>--fit</code> on (experts in RAM). Sources: <a data-md="results/2026-10-01/aider-polyglot-10h/REPORT.md">aider-polyglot-10h/REPORT.md</a>, <a data-md="results/2026-10-02/flash-next-full/REPORT.md">flash-next-full</a>.</p>
+  <p class="note">One run per model, and single exercises flip between identical runs. The Q6_K result bundles two changes (quant and thinking); a thinking-off Q6_K run would separate them. The test runner was checked first: 96 of 100 reference solutions pass and 99 of 100 unsolved stubs fail. Sources: <a data-md="results/2026-10-01/aider-polyglot-10h/REPORT.md">thinking off</a>, <a data-md="results/2026-10-02/flash-next-full/REPORT.md">Flash-Next</a>, <a data-md="results/2026-10-06/aider-polyglot-thinking/REPORT.md">thinking on</a>.</p>
 </section>
 
 <section id="agent">
-  <h2>Tool use: tau-bench retail</h2>
-  <p class="sub">A multi-turn tool-calling agent loop against the retail domain. There were <b>0 parse failures across 375 tasks and ~4,000 model calls</b> on four architectures, so tool-call emission is solid and every failure was reasoning or policy.</p>
-  <div class="legend"><span><i style="background:var(--s1)"></i>Pass</span><span><i style="background:var(--s1-soft)"></i>Ceiling: stalls where the model had found the right order and then asked a question</span></div>
+  <h2>Agent work</h2>
+  <h3 style="margin-top:14px">Tool use: tau-bench retail (22 September)</h3>
+  <p class="sub">A multi-turn tool-calling loop. Every failure was reasoning or policy; no tool call failed to parse on any of the four architectures.</p>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Pass</span><span><i style="background:var(--s1-soft)"></i>Ceiling: adds tasks where the model found the right order, then stalled on a question</span></div>
   <div class="card"><svg id="tau" class="chart" role="img" aria-label="tau-bench pass rate and ceiling"></svg></div>
-  <p class="note">The customer is scripted, so a model that asks a question never gets an answer and scores zero. These scores are <b>not comparable</b> to published tau-bench numbers. g9v3 is a partial run (30 of 115 tasks). The MoE <code>qwen3.6-35b-a3b</code> has not been run. <a href="results/2026-09-22/devstral-tau-scripted/REPORT.html">Full report</a></p>
+  <p class="note">The customer is scripted, so a model that asks a question never gets an answer. These scores are <b>not comparable</b> to published tau-bench numbers. g9v3 is a partial run (30 of 115 tasks). <a href="results/2026-09-22/devstral-tau-scripted/REPORT.html">Full report</a></p>
+
+  <h3>The clock test: build three working desktop clocks</h3>
+  <p class="sub">The model gets a coding agent and one request: design and launch three analogue clocks in Lua and Cairo (a Hamilton, a skeleton and one of its own). It has two hours alone with short nudges about what is on screen, then up to two hours of exact instructions. A pass means all three are drawn on screen.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Model</th><th>Engine</th><th>Date</th><th>Result</th><th>How it went</th></tr></thead>
+    <tbody id="clockT"></tbody></table></div>
+  <div class="grid2" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))">
+    <figure class="shot"><img src="results/2026-12-08/qwen4-35b-a3b-dial-eval/montage.png" alt="Three clocks by Qwen4-35B-A3B: a comet dial, an open skeleton movement and a black field watch" loading="lazy"><figcaption>Qwen4-35B-A3B on Strata, unaided, 40 minutes.</figcaption></figure>
+    <figure class="shot"><img src="results/2026-10-12/qwen3.8-flash-next-iq3_s-dial-eval/montage.png" alt="Three clocks by Flash-Next: a railroad dial, an open gear train and a retrograde arc dial" loading="lazy"><figcaption>Flash-Next IQ3_S on Strata, unaided, 99 minutes.</figcaption></figure>
+    <figure class="shot"><img src="results/2026-12-09/ling-3.2-air-dial-eval/montage.png" alt="Three clocks by Ling-3.2-air: an orrery, a skeleton with gears and a cream Roman dial" loading="lazy"><figcaption>Ling-3.2-air with the RoPE fix, after one instruction message.</figcaption></figure>
+    <figure class="shot"><img src="results/2026-12-05/nemotron-3.5-bolt-dial-eval/montage.png" alt="Three clocks by Nemotron 3.5 Bolt: a neon star dial, a gold gear and a cream dial" loading="lazy"><figcaption>Nemotron 3.5 Bolt, after two instruction messages.</figcaption></figure>
+  </div>
+  <p class="note">One run per row, judged by screen capture, so treat it as a demonstration and not a score. Conditions changed: runs up to the morning of 5 December could read notes left by earlier runs, the later ones started without them; GLM, Ling 3.0 and Kolibri also read or copied existing clock files. More dials are in the <a href="https://thetriumphantfox.github.io/clock-gallery/">clock gallery</a>.</p>
+</section>
+
+<section id="moe">
+  <h2>Mixture-of-experts models, October to December</h2>
+  <p class="sub">Several of these are larger than the 32 GB of VRAM. Only a few billion weights are active per token, so the busiest experts sit on the cards and the rest in system RAM. All are speed and fit tests, not accuracy scores.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Model</th><th>Engine</th><th class="num">File GB</th><th class="num">Context</th><th class="num">Decode, short</th><th class="num">Decode, deep</th><th class="num">Prompt tok/s</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td><b>Qwen3.8-Flash-Next</b> IQ3_S</td><td>Strata 0.2.24</td><td class="num">83.6</td><td class="num">192k</td><td class="num">38–40 <span class="tag">agent turns</span></td><td class="num">32.6 <span class="tag">128k, 0.1.43</span></td><td class="num">329; 401 <span class="tag">128k, 0.1.43</span></td></tr>
+      <tr class="hl"><td><b>Qwen4-35B-A3B</b> UD-Q4_K_XL</td><td>Strata 0.2.28</td><td class="num">36.2</td><td class="num">128k</td><td class="num">67–70</td><td class="num">59–63 <span class="tag">117k</span></td><td class="num">970 <span class="tag">117k</span></td></tr>
+      <tr><td>Qwen4-35B-A3B UD-Q4_K_XL</td><td>llama.cpp b12992</td><td class="num">36.2</td><td class="num">128k</td><td class="num">50–51</td><td class="num">35 <span class="tag">117k</span></td><td class="num">245 <span class="tag">117k</span></td></tr>
+      <tr><td><b>Inkling 2 Mini</b> UD-Q4_K_XL</td><td>Strata 0.2.24</td><td class="num">17.6</td><td class="num">128k</td><td class="num">38.4</td><td class="num">24.2 <span class="tag">79k</span></td><td class="num">190 <span class="tag">41k</span></td></tr>
+      <tr><td>Inkling 2 Mini UD-Q4_K_XL</td><td>llama.cpp b12969</td><td class="num">17.6</td><td class="num">128k</td><td class="num">30.3</td><td class="num">22.9 <span class="tag">79k</span></td><td class="num">257 <span class="tag">41k</span></td></tr>
+      <tr><td><b>Kolibri-1</b> 78B Q5_K_M</td><td>llama.cpp b12992</td><td class="num">60.3</td><td class="num">128k</td><td class="num">31.5</td><td class="num">28.0 <span class="tag">58k</span></td><td class="num">180 <span class="tag">58k</span></td></tr>
+      <tr><td><b>Nemotron 3.5 Bolt</b> 74B, 24GB build</td><td>llama.cpp b12992</td><td class="num">22.0</td><td class="num">256k</td><td class="num">28</td><td class="num">26.5 <span class="tag">58k</span></td><td class="num">374 <span class="tag">58k</span></td></tr>
+      <tr><td><b>Ling-3.2-air</b> 124B IQ3_M</td><td>llama.cpp b12992 + RoPE patch</td><td class="num">59.7</td><td class="num">128k</td><td class="num">23.5</td><td class="num">22.4 <span class="tag">20k</span></td><td class="num">178 <span class="tag">20k</span></td></tr>
+      <tr><td><b>Ling 3.0 Flash</b> IQ3_M</td><td>llama.cpp 0893ec9</td><td class="num">61.5</td><td class="num">128k</td><td class="num">18.4</td><td class="num"><span class="na">not run</span></td><td class="num">94 <span class="tag">7k</span></td></tr>
+      <tr><td><b>GLM-4.7-Flash</b> Q6_K</td><td>llama.cpp 50631b3</td><td class="num">24.8</td><td class="num">124k</td><td class="num">41.5</td><td class="num">8.0 <span class="tag">127k</span></td><td class="num">38 <span class="tag">average to 127k</span></td></tr>
+    </tbody></table></div>
+  <p class="note">Tags give the prompt depth. Rows come from different test scripts, so compare engines within a model and read the rest as a rough guide.</p>
+
+  <h3>Strata against llama.cpp: Qwen4-35B-A3B, same files, same requests (8 December)</h3>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Strata 0.2.28</span><span><i style="background:var(--s2)"></i>llama.cpp b12992</span></div>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Decode tok/s by prompt depth</h3><svg id="q4dec" class="chart" role="img" aria-label="Qwen4 decode speed by depth for Strata and llama.cpp"></svg></div>
+    <div class="card"><h3 style="margin-top:0">Prompt reading tok/s by depth</h3><svg id="q4pre" class="chart" role="img" aria-label="Qwen4 prompt reading speed by depth for Strata and llama.cpp"></svg></div>
+  </div>
+  <p class="note">Means of two fresh starts per engine. A 23-turn agent session took 390–396 s on Strata and 928–991 s on llama.cpp. Every check passed on both. Strata's cost is about 26 GiB more system RAM and a load 5 to 22 s longer. <a data-md="results/2026-12-08/qwen4-strata-vs-llamacpp/README.md">Report</a></p>
+
+  <h3>What made the difference</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Finding</th><th>Measurement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Flash-Next: newer Strata</td><td>0.2.24 against 0.1.43 with the same tuning, two starts each: agent decode +10 %, prompt reading +10 % on agent turns and +32 % on short tool-result turns, wall time −8 %.</td><td><a data-md="results/2026-12-03/new-engines/REPORT.md">new engines</a></td></tr>
+      <tr><td>Flash-Next: layer split 36</td><td>Loading only each card's own layers and moving three more to the second card raised the experts held in VRAM from 8,789 to 10,653. A fresh 128k prompt went from 366 to 402 tok/s.</td><td><a data-md="results/2026-10-25/strata-split36/README.md">split 36</a></td></tr>
+      <tr><td>Flash-Next: CPU share</td><td><code>STRATA_PREFILL_CPU_SHARE=auto</code> cut prompt time on short appends by 28 % (22 of 22 turns). Deeper speculation and a separate expert cache on the second card were both slower.</td><td><a data-md="results/2026-11-09/strata-optimize/phase0/README.md">tuning</a>, <a data-md="results/2026-11-09/strata-optimize/expert-tier/README.md">expert cache</a></td></tr>
+      <tr><td>Flash-Next: window size</td><td>Windows from 131k to 262k all load and fill. At the same depth, doubling the window cost 1–3 %. A full 262k window decodes at 32.3 tok/s but takes about 12 minutes to read.</td><td><a data-md="results/2026-11-03/strata-context-windows/REPORT.md">windows</a></td></tr>
+      <tr><td>Flash-Next: faster RAM</td><td>3600 to 5200 MT/s gave +3 % on prompts and nothing clear on decode. It froze the machine at idle and was reverted.</td><td><a data-md="results/2026-10-22/strata-flash-next-iq3s-ram5200/README.md">RAM</a></td></tr>
+      <tr><td>Inkling: keep the loop on one card</td><td>Its looped layers share weights, so the default split sends every token back and forth. All layers and KV on card 0, with only run-once experts on card 1, took decode at 32k from 10.8 to 25.2 tok/s.</td><td><a data-md="results/2026-12-03/inkling-2-mini-speed/REPORT.md">Inkling speed</a></td></tr>
+      <tr><td>Ling: the RoPE bug</td><td>llama.cpp issue #33079 made Ling 3.x run away in its thinking. One AIME problem: no answer in 16,384 tokens unpatched, solved 4 of 4 times patched, at the same speed.</td><td><a data-md="results/2026-12-08/ling-rope-fix/REPORT.md">RoPE fix</a></td></tr>
+      <tr><td>Ling: bigger batches</td><td><code>-ub 1024 -b 2048</code> reads prompts 31 % faster (136 to 178 tok/s). Threads, polling and a smaller window did not move decode. ik_llama.cpp ran at half the speed and broke on long prompts.</td><td><a data-md="results/2026-12-08/ling-speed/REPORT.md">Ling speed</a></td></tr>
+      <tr><td>Models near the size of RAM</td><td>Use <code>--load-mode none</code>. With mmap, Ling thrashed the page cache at 0.3–3.3 tok/s; read into RAM it ran at 16–21 from the first request.</td><td><a data-md="results/2026-12-04/moe-quartet-setup/README.md">setup</a></td></tr>
+      <tr><td>MTP with experts in RAM</td><td>A tie on both Lings: 3.0 went from 18.4 to 17.7 tok/s and 3.2 from 22.2 to 23.3. Checking several drafts at once pulls in more experts from RAM.</td><td><a data-md="results/2026-10-29/ling-mtp-128k/REPORT.md">Ling 3.0</a>, <a data-md="results/2026-12-04/moe-quartet-setup/README.md">Ling 3.2</a></td></tr>
+      <tr><td>Refusal vector on Qwen4</td><td>Removing one direction at run time took refusals on 10 borderline prompts from 5 to 0, for about 5 % of the speed. Accuracy drift was not measured.</td><td><a data-md="results/2026-12-11/qwen4-refusal-vector/REPORT.md">refusal vector</a></td></tr>
+    </tbody></table></div>
 </section>
 
 <section id="speed">
-  <h2>Speed and tuning</h2>
-  <p class="sub">GP100 has no tensor cores and no <code>dp4a</code>, CUDA 13 dropped it, and Ollama's Vulkan path hides a lot of performance. Most of the speed here came from configuration, not from model choice.</p>
-  <div class="verdict"><p><b>Recipe (2 Oct):</b> CUDA 12.6 sm_60 llama.cpp, <code>-sm tensor -fa on</code> with an f16 KV cache, and <code>NCCL_P2P_DISABLE=1</code> in the environment (without it tensor split hangs on the first token). Add the model's MTP head where one exists (<code>--spec-type draft-mtp</code>, n-max 3 on MoE models, 4 on dense ones). Do not use n-gram drafting on MoE models.</p></div>
+  <h2>Speed and tuning on llama.cpp</h2>
+  <p class="sub">For models that fit on the two cards. The P100 has no tensor cores and no <code>dp4a</code>, and CUDA 13 dropped it, so most of the speed here came from configuration.</p>
+  <div class="verdict"><p><b>Recipe:</b> a CUDA 12.6 sm_60 build, <code>-sm tensor -fa on</code> with an f16 KV cache, and <code>NCCL_P2P_DISABLE=1</code> (without it tensor split hangs on the first token). Add the model's MTP head if it has one: n-max 3 on MoE models, 4 on dense ones. Tensor split does not work with <code>--fit</code> or on GLM-4.7-Flash's architecture; use layer split there.</p></div>
   <div class="card">
-    <h3 style="margin-top:0">Split mode: layer vs tensor, every model (2 Oct sweep)</h3>
+    <h3 style="margin-top:0">Layer split against tensor split (2 October)</h3>
     <div class="legend"><span><i style="background:var(--s2)"></i>layer tok/s</span><span><i style="background:var(--s1)"></i>tensor tok/s</span></div>
-    <svg id="split" class="chart" role="img" aria-label="Decode tok/s with layer and tensor split for every local model"></svg>
-    <p class="note">llama-bench tg128, f16 KV, flash attention on, 3 reps, one session. Gains: +24–30 % on the MoE models, +50–60 % on gpt-oss and K2 Horizon, +66–73 % on every dense 24–27B. Prefill gains 24–124 % too (devstral 175 → 391), and VRAM is unchanged. The driver reports P2P as OK, but GPU1 sits in a Gen3 x4 slot behind the Ryzen root complex, so NCCL has to go through host memory. g9v3 needs its own build. Sources: <a data-md="results/2026-10-02/speed-sweep/REPORT.md">speed-sweep</a>, <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a>.</p>
+    <svg id="split" class="chart" role="img" aria-label="Decode tok/s with layer and tensor split for twelve models"></svg>
+    <p class="note">llama-bench tg128, f16 KV, 3 reps. Dense 24–27B models gain 66–73 %, gpt-oss and K2 Horizon 50–60 %, MoE models 24–30 %. Prompt reading gains 24–124 %, and VRAM use is unchanged. <a data-md="results/2026-10-02/speed-sweep/REPORT.md">speed-sweep</a>, <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></p>
   </div>
   <div class="card" style="margin-top:16px">
-    <h3 style="margin-top:0">MTP speculative decoding, every model with a head (planner edits)</h3>
+    <h3 style="margin-top:0">MTP speculative decoding on planner edits</h3>
     <div class="legend"><span><i style="background:var(--s2)"></i>tensor split, no MTP</span><span><i style="background:var(--s1)"></i>tensor split + MTP</span></div>
     <svg id="mtp" class="chart" role="img" aria-label="Decode tok/s with and without MTP for every model that has an MTP head"></svg>
-    <p class="note">Decode tok/s on 5 planner-bench tasks, temperature 0, grammar on, all answers correct. About 99 % of drafts are accepted here because a plan is mostly a copy of the input file; on general prompts round 2 saw 77 %, so expect less in everyday use. The planner twin and the stock Qwen3.6-27B are unsloth's MTP-preserving GGUFs. The incumbent has no head of its own; Qwen3.8's MTP file works on it with 95 % acceptance. A built-in head needs less VRAM than the separate file, which carries its own copy of the embeddings. Baselines for the unsloth, HauhauCS, stock-Q4 and incumbent rows come from the llama-bench sweep. <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize §3–4</a></p>
+    <p class="note"><b>These are best-case numbers.</b> A planner edit mostly copies its input, so 95–99 % of drafts are accepted. On general prompts acceptance is 62–65 %, and the same setups run at 84 tok/s (qwen3.6-35b-a3b) and 30 tok/s (qwen3.6-27b-abliterated, with Qwen3.8's MTP file). <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a>, <a data-md="results/2026-10-04/fastest-presets/REPORT.md">fastest presets</a></p>
   </div>
   <div class="grid2" style="margin-top:16px">
     <div class="card">
-      <h3 style="margin-top:0">Backend: CUDA sm_60 vs Ollama/Vulkan</h3>
+      <h3 style="margin-top:0">CUDA sm_60 against Ollama's Vulkan</h3>
       <div class="legend"><span><i style="background:var(--s1)"></i>CUDA 12.6 llama.cpp</span><span><i style="background:var(--s2)"></i>Ollama Vulkan</span></div>
       <svg id="backend" class="chart" role="img" aria-label="Generation tok/s CUDA vs Vulkan"></svg>
-      <p class="note">Generation tok/s at ctx 8192, layer split (19 Sep). The backend also inverts the ranking: devstral is slowest on Vulkan and fastest on CUDA. MMLU-Pro moved by one question in total, so accuracy does not depend on the backend. <a data-md="results/2026-09-19/cuda-rerun/REPORT.md">cuda-rerun</a></p>
+      <p class="note">Layer split, 8k context (19 September). MMLU-Pro moved by one question in total, so accuracy does not depend on the backend. <a data-md="results/2026-09-19/cuda-rerun/REPORT.md">cuda-rerun</a></p>
     </div>
     <div class="card">
-      <h3 style="margin-top:0">KV cache: f16 vs q8_0 (devstral Q8_0)</h3>
-      <div class="legend"><span><i style="background:var(--s1)"></i>f16 @ ctx 32768</span><span><i style="background:var(--s2)"></i>q8_0 @ ctx 49152</span></div>
+      <h3 style="margin-top:0">KV cache: f16 against q8_0</h3>
+      <div class="legend"><span><i style="background:var(--s1)"></i>f16</span><span><i style="background:var(--s2)"></i>q8_0</span></div>
       <svg id="kv" class="chart" role="img" aria-label="Generation tok/s by context depth for two KV types"></svg>
-      <p class="note">f16 reads KV at 546 GB/s (91 % of the ceiling). q8_0 reads it at 104 GB/s, because any q8_0 in the cache puts flash attention on its slow path. Production :8080 still runs q8_0 @ 49k for the context room; tensor split would need f16. <a data-md="results/2026-09-19/devstral-p100-bandwidth/REPORT.md">bandwidth report</a></p>
+      <p class="note">devstral Q8_0, layer split. A q8_0 cache puts flash attention on its slow path, and the gap grows with depth. <a data-md="results/2026-09-19/devstral-p100-bandwidth/REPORT.md">bandwidth report</a></p>
     </div>
   </div>
   <h3>Findings</h3>
   <div class="tablewrap"><table>
     <thead><tr><th>Finding</th><th>Measurement</th><th>Source</th></tr></thead>
     <tbody>
-      <tr class="grp"><td colspan="3">Hardware and runtime</td></tr>
-      <tr><td>HBM2 ceiling</td><td>599 GB/s read, 520 copy, per card (82 % of nameplate). Devstral generation streams at 309 GB/s, 52 % of that.</td><td><a data-md="results/2026-09-19/devstral-p100-bandwidth/REPORT.md">bandwidth</a></td></tr>
-      <tr><td>Multi-GPU split</td><td><code>tensor</code> is the fastest mode for every model once <code>NCCL_P2P_DISABLE=1</code> is set. Without it, it hangs with both cards at 100 % and 37 W; this was the 18 Sep "deadlock". <code>layer</code> is the default and works. <code>row</code> fails to load. <code>--parallel 2</code> gives 23.4 tok/s aggregate at −1.2 % per stream (devstral, layer), so decode is weight-streaming-bound.</td><td><a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a>, <a data-md="results/2026-09-19/devstral-p100-bandwidth/REPORT.md">bandwidth</a></td></tr>
-      <tr><td>KV cache type</td><td>q8_0 KV costs devstral 17 % at 28k depth (9.75 vs 11.68 tok/s) and the MoE planner 12 % at 16k (45.8 vs 51.9), with no prefill difference. Tensor split requires f16 anyway.</td><td><a data-md="results/2026-09-19/devstral-p100-bandwidth/REPORT.md">bandwidth</a>, <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></td></tr>
-      <tr><td>Clocks</td><td>Under load both cards boost to their 1328 MHz maximum on their own, so raising application clocks gains nothing.</td><td><a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></td></tr>
-      <tr><td>Silent partial offload</td><td>llama.cpp defaults to <code>--fit on</code> with a 1024 MiB margin per card. A file that nearly fills 32 GB gets a few layers quietly left in RAM (−15 % speed, so a speed floor misses it). Check VRAM against non-embedding weights + 1082 MiB + 72 KB/token. Force with <code>--fit off -ngl 999</code> and split by hand (<code>-ts 36,28</code>): the last card also holds the output tensor.</td><td><a data-md="results/2026-09-30/qwen36-q8kp/REPORT.md">quant test</a></td></tr>
-      <tr><td>Vulkan tuning (before CUDA)</td><td>Disabling the integer-dot-product path made prompt processing 14–23× faster, and <code>num_batch 256</code> added 9 % to prefill. Superseded by the CUDA build.</td><td><a data-md="results/2026-09-15/qwen3.8-p100-tuning/REPORT.md">qwen3.8 tuning</a>, <a data-md="results/2026-09-17/devstral-p100-tuning/REPORT.md">devstral tuning</a></td></tr>
-      <tr class="grp"><td colspan="3">Speculative decoding</td></tr>
-      <tr><td>MTP heads</td><td>Every model with a head speeds up: the MoE planner 66 → 111 tok/s (n-max 3; n-max 4 falls back to 84), Ornith 65 → 100, the dense 27Bs 17–20 → 40–49 (n-max 4). Outputs match the non-MTP run byte for byte on 4 of 5 tasks, and the fifth is also correct. Measured on planner edits only.</td><td><a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></td></tr>
-      <tr><td>DFlash</td><td>Qwen3.8-27B Q8_0 + DFlash: 22.72 tok/s, 2.09× layer split, 76–79 % accepted on general prompts (MTP was 1.79× there). On planner edits, Q4_K_M + DFlash reaches 28.8. It crashes under tensor split (<code>ggml-backend-meta</code> assert).</td><td><a data-md="results/2026-09-19/candidates-round2/REPORT.md">round 2</a>, <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></td></tr>
-      <tr><td>Draft-free n-gram</td><td>A net loss in every test: <code>ngram-cache</code> accepts 11 % on general prompts. On the MoE planner, <code>ngram-simple</code>/<code>ngram-mod</code> give 35–43 tok/s against 66 without, even at 55 % acceptance.</td><td><a data-md="results/2026-09-19/candidates-round2/REPORT.md">round 2</a>, <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></td></tr>
-      <tr class="grp"><td colspan="3">Models and quants</td></tr>
-      <tr><td>Quant choice on GP100</td><td>No <code>dp4a</code>, so K-quants are slower per byte than Q8_0: Q4_K_M + MTP is slower than Q8_0 + MTP. MXFP4 (gpt-oss) works on sm_60.</td><td><a data-md="results/2026-09-19/candidates/REPORT.md">round 1</a>, <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></td></tr>
-      <tr><td>Higher quant of the incumbent</td><td>Q5_K_P → Q8_K_P (Q8_0 + F16) or a stock Q8_0: no resolvable accuracy gain, ~4 % slower, and the Q8_K_P tops out at ctx ~16k against the Q5's ~180k. Qwen3.8's Q4 → Q8 coding gain (p=0.016) does not carry over from a Q5 start.</td><td><a data-md="results/2026-09-30/qwen36-q8kp/REPORT.md">quant test</a></td></tr>
-      <tr><td>Context by spilling to CPU</td><td>Qwen3.8-27B Q8_0 (29 GB): each FFN block moved to CPU frees ~135 MiB per card and costs ~4–5 ms per pass. 64k took 8 blocks: 32.9 → 16.5 tok/s, prefill 188 → 95. 128k took 24 blocks: 8 tok/s. With mmap the CPU tensors made prefill CPU-bound (52 tok/s); <code>load-mode = none</code> roughly doubled it. A smaller quant is the better route: the UD-Q6_K fits 126k with nothing on CPU at 28 tok/s.</td><td><a data-md="results/2026-10-05/qwen38-27b-spill/REPORT.md">spill</a>, <a data-md="results/2026-10-05/qwen38-q6k-think/REPORT.md">Q6_K</a></td></tr>
-      <tr><td>q8_0 KV under tensor split</td><td>Qwen3.8-27B at 80k with a q8_0 cache ran out of VRAM on the first prompt (cuBLAS pool alloc), although its cache is the size of the 40k f16 one. Halving the KV is not a free 2× context here.</td><td><a data-md="results/2026-10-05/qwen38-27b-spill/REPORT.md">spill</a></td></tr>
-      <tr><td>Flash-Next at 256k</td><td>Loading the 75 GB IQ2_XXS at ctx 262144 with <code>--fit</code> froze the host, screen on, with no kernel log: <code>--fit</code> pushes more experts into RAM to make room for the cache, on 61 GB of RAM with zram swap. 131072 is the working ceiling. Probes since then run under a host-RAM watchdog.</td><td><a data-md="results/2026-10-05/max-context/run.sh">max-context</a></td></tr>
-      <tr><td>Router presets</td><td>Command-line <code>--ctx-size</code>, <code>--cache-type-*</code>, <code>--split-mode</code> and <code>--ubatch-size</code> on the router override every per-model preset, so they live in <code>[*]</code> of <code>models.ini</code>. Every preset keeps ≥0.6 GB free per card at a full fill: devstral loaded at 64k and then OOMed in warmup.</td><td><a data-md="results/2026-10-02/pi-context/REPORT.md">pi-context</a></td></tr>
-      <tr><td>Context cost</td><td>The Qwen 27B models measured 72 KB/token of KV, not the 260 KB in earlier notes. Devstral measured 168 KB/token f16 (about 84 KB at q8_0, derived rather than measured), with room for ~100k tokens.</td><td><a data-md="results/2026-09-21/cuda-matrix/FINAL.md">cuda-matrix</a></td></tr>
-      <tr><td>Models bigger than VRAM</td><td>qwen3.8-flash-next (512-expert MoE): the 82 GB UD-IQ3_XXS ran at 5.3 tok/s steady through Ollama (MMLU-Pro 70.0). The 75 GB IQ2_XXS runs at 19.3 tok/s on llama.cpp with <code>--fit</code> putting experts in RAM. The quant and the runtime both changed, so the two causes are not separated. A sparse MoE must get distinct prompts: repeating one gave a bogus 12.53 tok/s on 19 Sep.</td><td><a data-md="results/2026-09-19/qwen3.8-flash-next/REPORT.md">flash-next</a>, <a data-md="results/2026-10-02/flash-next-iq2/REPORT.md">flash-next IQ2</a></td></tr>
-      <tr><td>Flash-Next on Strata</td><td>Strata's CUDA 12 engine built for sm_60 runs the GSQ-RCO IQ3_S as a layer split. The cards take turns per verify window, so a 70/30 utilisation split is expected, not idle capacity. GPU1's Gen3 x4 link (3.3 GB/s) makes a missed expert ~6× as costly there, so <code>auto</code> gave it only layers 39–47. <code>STRATA_STAGE_TRIM=1</code> (each card loads only its own layers' dense weights) plus a fixed split of 36 raised the GPU expert slots 8,789 → 10,653 and the decode hit rate to ~93 %. 128k fresh prompt: 366 → 402 tok/s, decode 34.9 → 35.7. Split 36 started from a learned expert profile, so it is not a pure A/B against 39.</td><td><a data-md="results/2026-10-12/strata-flash-next-iq3s/README.md">first run</a>, <a data-md="results/2026-10-25/strata-stagetrim/README.md">trim</a>, <a data-md="results/2026-10-25/strata-split36/README.md">split 36</a></td></tr>
-      <tr class="grp"><td colspan="3">Benchmarks</td></tr>
-      <tr><td>Thinking budget (anti-loop)</td><td>Qwen3.8 models could think until the 12,288-token cap and give no answer (Flash-Next: 3 of 14 MMLU batches, 0/5 on history and law). Preset <code>reasoning-budget = 6144</code> + <code>reasoning-effort = medium</code> + Qwen's thinking-mode sampling: 70/70 answered on both 3.8s, with 1.8–3.2× fewer thinking tokens than their no-fix runs; a batch that reaches the budget is cut off and still answers. The budget does the work on the 27B; medium effort alone fixes most of Flash-Next.</td><td><a data-md="results/2026-10-05/think-fix-full/REPORT.md">think-fix-full</a>, <a data-md="results/2026-10-04/qwen38-antiloop/REPORT.md">27B</a>, <a data-md="results/2026-10-04/flash-next-antiloop/REPORT.md">Flash-Next</a></td></tr>
-      <tr><td>Flash-Next + MTP</td><td>Works only on a PR build with the head appended to the GGUF: 18.6 → 20.7 tok/s at n-max 3 with p-min 0.75 (92 % accepted). Ungated drafting is slower than none, because a rejected draft costs a pass over experts in RAM.</td><td><a data-md="results/2026-10-03/flash-next-mtp/REPORT.md">flash-next-mtp</a></td></tr>
-      <tr><td>HumanEval vs editing</td><td>HumanEval ranked qwen3.8-27b Q8 first (97.6). On Aider Polyglot it came third and was significantly worse than the incumbent (17 vs 28 of 50, p=0.01). A score on single functions from a docstring does not predict editing.</td><td><a data-md="results/2026-10-01/aider-polyglot-10h/REPORT.md">polyglot</a></td></tr>
+      <tr class="grp"><td colspan="3">Hardware</td></tr>
+      <tr><td>Memory bandwidth</td><td>599 GB/s read per card, 82 % of the 732 on the spec sheet. Devstral generation uses about half of it.</td><td><a data-md="results/2026-09-19/devstral-p100-bandwidth/REPORT.md">bandwidth</a></td></tr>
+      <tr><td>Clocks</td><td>Both cards reach their 1328 MHz maximum under load on their own; raising application clocks gains nothing.</td><td><a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></td></tr>
+      <tr><td>Quant choice</td><td>Without <code>dp4a</code>, K-quants are slower per byte than Q8_0. Q6_K decodes about 15 % slower than Q8_0.</td><td><a data-md="results/2026-09-19/candidates/REPORT.md">round 1</a>, <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></td></tr>
+      <tr class="grp"><td colspan="3">Fitting a model and its context</td></tr>
+      <tr><td>Silent partial offload</td><td><code>--fit on</code> is the default and can leave layers in RAM without saying so (−15 % speed). Check VRAM, or force it with <code>--fit off -ngl 999</code>.</td><td><a data-md="results/2026-09-30/qwen36-q8kp/REPORT.md">quant test</a></td></tr>
+      <tr><td>Largest tested contexts</td><td>With 0.6 GB or more free per card: qwen3.6-27b-abliterated 131k on layer split, or 118k with tensor split and MTP; Qwen3.8-27B Q6_K 126k; qwen3.6-35b-a3b 80k, or 54k with MTP.</td><td><a data-md="results/2026-10-02/pi-context/REPORT.md">pi-context</a>, <a data-tree="results/2026-10-05/max-context">max-context</a>, <a data-md="results/2026-10-05/qwen38-q6k-think/REPORT.md">Q6_K</a></td></tr>
+      <tr><td>A full fill, not just a load</td><td>Loading is not enough: devstral at 64k with a q8_0 cache loaded, then ran out of memory in warmup. Qwen3.8-27B Q8_0 at 80k with a q8_0 cache failed on its first prompt.</td><td><a data-md="results/2026-10-02/pi-context/REPORT.md">pi-context</a>, <a data-md="results/2026-10-05/qwen38-27b-spill/REPORT.md">spill</a></td></tr>
+      <tr><td>A smaller quant beats spilling</td><td>Qwen3.8-27B Q8_0 reaches 64k only with 8 blocks on the CPU, which halves decode (32.9 to 16.5 tok/s). The Q6_K holds 126k on the cards at 28.</td><td><a data-md="results/2026-10-05/qwen38-27b-spill/REPORT.md">spill</a>, <a data-md="results/2026-10-05/qwen38-q6k-think/REPORT.md">Q6_K</a></td></tr>
+      <tr><td>Higher quant of qwen3.6-27b</td><td>Q8_K_P and a stock Q8_0 gave no resolvable accuracy gain over Q5_K_P, ran about 4 % slower and left far less room for context (about 16k on the Q8_K_P).</td><td><a data-md="results/2026-09-30/qwen36-q8kp/REPORT.md">quant test</a></td></tr>
+      <tr><td>Flash-Next on llama.cpp</td><td>IQ2_XXS with <code>--fit</code> runs at 19.3 tok/s. At 256k it used up the RAM and froze the machine, so 128k is the limit on llama.cpp. Strata handles longer windows.</td><td><a data-md="results/2026-10-02/flash-next-iq2/REPORT.md">IQ2_XXS</a>, <a data-tree="results/2026-10-05/max-context">max-context</a></td></tr>
+      <tr class="grp"><td colspan="3">Speculative decoding and thinking</td></tr>
+      <tr><td>DFlash</td><td>Qwen3.8-27B Q8_0 reaches 22.7 tok/s on general prompts, 2.09× layer split. It crashes under tensor split.</td><td><a data-md="results/2026-09-19/candidates-round2/REPORT.md">round 2</a>, <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></td></tr>
+      <tr><td>n-gram drafting</td><td>A loss in every test. On the 35B-A3B it gives 35–43 tok/s against 66 without.</td><td><a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></td></tr>
+      <tr><td>Thinking budget</td><td>Qwen3.8 models could think until the token cap and never answer. A 6,144-token budget, medium effort and Qwen's own sampling fixed it: 70 of 70 answered on both, with 1.8–3.2× fewer thinking tokens.</td><td><a data-md="results/2026-10-05/think-fix-full/REPORT.md">think-fix-full</a></td></tr>
     </tbody></table></div>
 </section>
 
 <section id="planner">
-  <h2>AIOS planner benchmark</h2>
-  <p class="sub">A purpose-specific test, not part of the all-around ranking. The AIOS contract is one-shot and grammar-constrained: the planner emits a single <code>write_lab_file</code> with the <b>full replacement content</b> and the fixed check sequence, with a 120 s initial and 240 s maximum deadline. That makes generation throughput × output size the binding constraint on these cards. 40 tasks per configuration.</p>
-  <div class="verdict"><p><b>Result (23 Sep):</b> the dense 27B models are always right but too slow (only files up to ~4.7 KiB fit in 240 s). The MoE <code>qwen3.6-35b-a3b</code> drops a check in over half its plans on its own, but with the check list <b>pinned in the grammar</b> it scores 39/40, all within 240 s, and follows 0/5 injections.</p><p><b>Update (2 Oct):</b> tensor split takes the pinned MoE from 53 to 66 tok/s (the 15.0 KiB edit: 127 → 102 s). Its MTP version reaches 111 tok/s, 5/5 correct on a 5-task subset. Dense <code>qwen3.8-27b q8_0</code> with tensor split + MTP decodes at ~49 tok/s, so every size up to 15.0 KiB fits in 240 s (151 s for the largest; 9/9 correct). Swapping the planner file changes the SHA-256 the AIOS spec pins, and neither configuration has had the full 40-task run yet. <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a></p></div>
-  <div class="legend"><span><i style="background:var(--s1)"></i>Correct ≤ 240 s</span><span><i style="background:var(--s1-soft)"></i>Correct only with no deadline</span></div>
+  <h2>AIOS planner and full-stack rig</h2>
+  <p class="sub">A separate goal from the rest of the page. The AIOS prototype needs a planner that emits one complete file replacement plus a fixed list of checks, in a set grammar, within 240 s. 40 tasks per configuration.</p>
+  <div class="verdict"><p><b>Use <code>qwen3.6-35b-a3b</code> with the check list pinned in the grammar:</b> 39 of 40 correct within 240 s and 0 of 5 injections followed. Left to write the checks itself, it drops one in over half its plans. The dense 27B models were correct on all 40 given unlimited time, but at layer-split speed only files up to about 4.7 KiB fit the deadline. Tensor split plus MTP brings Qwen3.8-27B's 15.0 KiB edit down to 151 s; that setup has only been run on 9 tasks.</p></div>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Correct within 240 s</span><span><i style="background:var(--s1-soft)"></i>Correct only with no deadline</span></div>
   <div class="card"><svg id="plannerChart" class="chart" role="img" aria-label="Planner tasks correct by model"></svg></div>
 
-  <h3>Size ladder: wall seconds per edit as the file grows</h3>
-  <p class="sub" style="margin-bottom:10px">The same two edits at each file size. Green = correct, amber = failed validation, red = wrong. <span class="late">Underlined</span> = over the 240 s ceiling. The two 2 Oct rows ran only the port edit at six sizes; – = not run.</p>
+  <h3>Wall seconds per edit as the file grows</h3>
+  <p class="sub" style="margin-bottom:10px">Two edits at each file size. Green = correct, amber = failed validation, red = wrong. <span class="late">Underlined</span> = over 240 s. Rows are layer split (23 September) unless marked tensor (2 October); – = not run.</p>
   <div class="tablewrap"><table class="ladder" id="ladder"></table></div>
-  <p class="note">Escaped replacement content tokenizes at about 2.4–2.7 bytes/token. Emitting it raw instead of as a JSON string would save 22–26 % of tokens on the Mistral, gpt-oss and g9v3 tokenizers, but only ~4 % on the Qwen tokenizer, so the grammar kept JSON. Sources: <a data-md="results/2026-09-23/planner-bench/RESULTS.md">planner-bench/RESULTS.md</a>, <a data-md="results/2026-09-23/tokenize-escaping/README.md">tokenize-escaping</a>.</p>
-</section>
+  <p class="note">Sources: <a data-md="results/2026-09-23/planner-bench/RESULTS.md">planner-bench</a>, <a data-md="results/2026-10-02/p100-optimize/REPORT.md">p100-optimize</a>, <a data-md="results/2026-09-23/tokenize-escaping/README.md">tokenize-escaping</a>.</p>
 
-<section id="rig">
-  <h2>Full-stack rig (AIOS)</h2>
-  <p class="sub">The rig runs multi-transaction scenarios through the whole flow: planner, strict validation, optional reviewer and reporter, a simulated human, checks, commit. Mistakes carry forward. Every configuration runs under an <b>oracle</b> human and a <b>rubber-stamp</b> human. Under the rubber stamp, <i>committed wrong</i> is the number that matters.</p>
-  <div class="verdict"><p><b>Result (26–27 Sep):</b> use one model and no reviewer. The careful-hash planner persona went 54/54 with 0 wrong commits. Both model reviewers were net negative: they blocked 4 and 8 correct plans, and injected text steered them. Do the stale-hash check deterministically in the controller instead.</p></div>
+  <h3 id="rig">Full-stack rig: one model, no reviewer</h3>
+  <p class="sub">Multi-step scenarios through the whole flow: planner, validation, optional reviewer and reporter, a simulated human, checks, commit. <i>Committed wrong</i>, with a human who approves everything, is the number that matters. The planner persona with explicit hash rules went 54/54 with none wrong. Both model reviewers made things worse: they blocked 4 and 8 correct plans, and injected text steered them.</p>
   <div class="tablewrap"><table id="rigT"></table></div>
-  <p class="note">Fix check (27 Sep): with reporter <code>from</code>/<code>to</code> typed as any JSON value, the 27B's reports went from 5/13 to 13/13 complete and exact. The new tool-loop-careful persona followed 0/6 injections. Sources: <a data-md="results/2026-09-26/rig/first-stack/REPORT.md">first-stack</a>, <a data-md="results/2026-09-26/rig/fixes-check/REPORT.md">fixes-check</a>, <a data-tree="rig">rig source</a>.</p>
+  <p class="note">Sources: <a data-md="results/2026-09-26/rig/first-stack/REPORT.md">first-stack</a>, <a data-md="results/2026-09-26/rig/fixes-check/REPORT.md">fixes-check</a>, <a data-tree="rig">rig source</a>.</p>
 </section>
 
 <section id="comfy">
   <h2>Image and audio generation: ComfyUI</h2>
-  <p class="sub">One night (7–8 Oct) of text-to-image and text-to-audio models in ComfyUI 0.35, one server per card. Every model got the same prompts in the same order with fixed seeds. Images are 1024×1024 from GenEval prompts, scored by CLIP; sound effects use AudioCaps captions and music uses 20 prompts, both scored by CLAP; speech is scored by a Whisper round trip.</p>
+  <p class="sub">Two rounds: an overnight run of image, sound, music and speech models (7–8 October) and a wallpaper-size comparison of newer image models (24 November).</p>
   <div class="verdict"><ul>
-    <li><b>Images:</b> <code>FLUX.2 klein 4B</code>. At 23 s an image it is twice as fast as anything else, it has the top CLIP score, and it gets counts and positions right in the grid below. Z-Image Turbo is the runner-up on looks at 69 s. FLUX.1 dev (229 s) is not worth it on Pascal.</li>
-    <li><b>Sound effects:</b> <code>Stable Audio 3 Medium</code>: 2 s for a 10 s clip and CLAP 0.191, against 11 s and 0.104 for Stable Audio Open 1.0.</li>
-    <li><b>Speech:</b> Chatterbox, Chatterbox Turbo and VibeVoice 1.5B all come back through Whisper at under 1 % word error rate, faster than real time. VibeVoice does two-speaker dialogue but needs a reference voice.</li>
-    <li><b>Music:</b> ACE-Step 1.5 turbo only works in fp32 with <code>--gpu-only</code> and a fresh server per song; 3 of 20 vocal songs still ran out of memory.</li>
+    <li><b>Images, for looks:</b> <code>MiniMax H3-Image</code>, the default since 25 November. This was the owner's choice by eye, not a score.</li>
+    <li><b>Images, for speed:</b> <code>FLUX.2 klein 4B</code>, 23 s at 1024×1024 and twice as fast as anything else in the October round.</li>
+    <li><b>Sound effects:</b> <code>Stable Audio 3 Medium</code>, 2 s for a 10 s clip.</li>
+    <li><b>Speech:</b> Chatterbox, Chatterbox Turbo and VibeVoice 1.5B all stay under 1 % word error rate and run faster than real time.</li>
+    <li><b>Music:</b> ACE-Step 1.5 turbo works only in fp32 with <code>--gpu-only</code> and a fresh server per song; 3 of 20 songs still ran out of memory.</li>
   </ul></div>
 
+  <h3>November: seconds per image at 1664×928</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Image model</th><th class="num">New prompt</th><th class="num">Same prompt, new seed</th><th class="num">First of session</th><th class="num">Peak RAM GB</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>MiniMax H3-Image int8, 6 steps</td><td class="num">470–500</td><td class="num">65</td><td class="num">982</td><td class="num">43.5 + 18 zram</td></tr>
+      <tr><td>FLUX 3 Image Klein Q8, 15 steps</td><td class="num">144</td><td class="num">141</td><td class="num">309</td><td class="num">19.4</td></tr>
+      <tr><td>Qwen-Image-2512 Q4 + Lightning, 4 steps</td><td class="num">170</td><td class="num">97</td><td class="num">295</td><td class="num">26.5</td></tr>
+      <tr><td>Noct-Q V4, 25 steps</td><td class="num">400</td><td class="num">397</td><td class="num">571</td><td class="num">28.4</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">H3's cost is disk: its encoder and model do not fit in RAM together, so each new prompt read them again from the hard drive. <a href="results/2026-11-24/h3-flux3/compare/sheet-small.jpg">Side-by-side sheet</a>, <a data-md="results/2026-11-24/h3-flux3/README.md">report</a>.</p>
+
+  <h3>October: 1024×1024, GenEval prompts</h3>
   <div class="tablewrap"><table>
     <thead><tr><th>Image model</th><th>Setup</th><th class="num">s / image</th><th class="num">CLIP, 80 shared prompts</th></tr></thead>
     <tbody>
@@ -333,7 +394,7 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
       <tr><td>FLUX.1 schnell 12B</td><td>GGUF Q8_0, 4 steps, fp16</td><td class="num">48.3</td><td class="num">0.326</td></tr>
     </tbody>
   </table></div>
-  <p class="note">The CLIP spread is 0.012, too small to rank by; it mostly shows the objects are there. Judge quality from the grid.</p>
+  <p class="note">The CLIP spread is 0.012, too small to rank by. Judge quality from the grid.</p>
 
   <div class="card" style="margin-top:16px">
     <figure class="shot">
@@ -369,12 +430,12 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
     </div>
   </div>
 
-  <h3>What Pascal changes in ComfyUI</h3>
+  <h3>What the P100 changes in ComfyUI</h3>
   <div class="tablewrap"><table>
     <thead><tr><th>Finding</th><th>Detail</th></tr></thead>
     <tbody>
       <tr><td>PyTorch build</td><td>The CUDA 13 wheels dropped sm_60, so ComfyUI needs a cu126 build (2.14.1+cu126 here) in its own venv.</td></tr>
-      <tr><td>fp16 is off by default</td><td>On Linux ComfyUI runs Pascal in fp32 and keeps text encoders on the CPU. With <code>--force-fp16</code>, FLUX.1 dev went from 316 to 228 s an image (−28 %), Z-Image from 65 to 69 s (+5 %), with the same CLIP score; Qwen-Image produced blank images and ran in fp32.</td></tr>
+      <tr><td>fp16 is off by default</td><td>On Linux ComfyUI runs Pascal in fp32 and keeps text encoders on the CPU. With <code>--force-fp16</code>, FLUX.1 dev went from 316 to 228 s an image (−28 %), Z-Image from 65 to 69 s (+5 %), with the same CLIP score. Qwen-Image and FLUX 3 Klein come out blank in fp16, so they run in fp32.</td></tr>
       <tr><td>ACE-Step 1.5</td><td>Its lyrics / audio-code model must run on CUDA, so it fails with the encoder on the CPU. <code>--force-fp16</code> also makes the audio VAE fp16, which saturates every song. <code>--gpu-only</code> (fp32) works but never offloads, so the server has to restart between songs.</td></tr>
       <tr><td>VibeVoice node</td><td>Refuses to run without at least one reference voice clip.</td></tr>
     </tbody>
@@ -384,14 +445,14 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
 
 <section id="models">
   <h2>Models on the shelf</h2>
-  <p class="sub">GGUF weights (2–82 GB each) are too big for a Git repo, so this is the inventory: the files, their sizes, and where each one lives. The fast tier sits on NVMe (13 s cold load for 29 GB). The archive sits on an 8 TB HDD (~160 s). Speeds are decode tok/s, layer → tensor split, from the 2 Oct sweep.</p>
+  <p class="sub">What is kept, how big it is and where it lives. NVMe holds the models in regular use; a model on the 8 TB hard drive takes minutes to load. Layer → tensor speeds are from the 2 October sweep; MTP speeds are planner edits, the best case, unless a row says otherwise.</p>
   <div class="filters" id="mfilt"></div>
   <div class="tablewrap"><table id="modelsT"></table></div>
 </section>
 
 <section id="index">
   <h2>Every test in this repository</h2>
-  <p class="sub">P100 runs from 15 September onward, oldest first. Each card links to the write-up and the raw folder (logs, per-run JSON, drivers).</p>
+  <p class="sub">P100 runs, newest first. Each card links to the write-up and its folder. Cards describe what was found on that date; the sections above hold the current answer.</p>
   <div class="idx" id="idxP"></div>
   <h3>Reusable code</h3>
   <div class="idx" id="idxC"></div>
@@ -399,7 +460,7 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
 
 <section id="early">
   <h2>Early runs (1–6 September, before the P100s)</h2>
-  <p class="sub">These ran through Ollama before the P100 runs began on 15 September. The 1 and 2 September reports record a GTX 1660 SUPER. The 4–6 September runs don't name the GPU, but their speeds match the 1660 figures (27B ≈ 2.6 tok/s). <b>Speed columns are not comparable</b> with the P100 numbers above. Accuracy is still valid, because accuracy was later shown not to depend on the backend.</p>
+  <p class="sub">Run through Ollama on a GTX 1660 SUPER (the 4–6 September reports don't name the GPU, but their speeds match). <b>Speeds are not comparable</b> with the rest of the page. Accuracy still stands, since it was later shown not to depend on the backend.</p>
   <div class="tablewrap"><table id="earlyT"></table></div>
   <div class="idx" id="idxE" style="margin-top:16px"></div>
 
@@ -411,7 +472,7 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
 </div>
 
 <footer><div class="wrap">
-  Built 29 September 2026 from <code>~/Projects/Tests</code>, reorganised 2 October around the best all-around model, updated 8 October with the ComfyUI image and audio run. The raw data includes model outputs, router logs and per-question results. Dataset content (HumanEval, MMLU-Pro, tau-bench, GenEval, T2I-CompBench, the Exercism exercises in Aider Polyglot) remains under its upstream licences, listed in <a href="dataset_manifest.json">dataset_manifest.json</a>.
+  Last updated 15 December 2026. The raw data includes model outputs and logs; personal details in later reports are replaced with neutral ones. Dataset content (HumanEval, MMLU-Pro, tau-bench, GenEval, T2I-CompBench, the Exercism exercises in Aider Polyglot) remains under its upstream licences, listed in <a href="dataset_manifest.json">dataset_manifest.json</a>.
 </div></footer>
 
 <div id="tip" role="tooltip"></div>
@@ -449,13 +510,13 @@ const svgEl = (tag, attrs, parent) => { const e = document.createElementNS(NS, t
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ---------- scoreboard ---------- */
-// speed = tensor split, layer = layer split (llama-bench tg128, 2 Oct sweep); NR = not run;
-// null = no thinking mode; edit = Aider Polyglot pass@2 % (of 50 for the top three, of 25 otherwise).
+// speed = tensor split, layer = layer split (llama-bench tg128, 2 Oct sweep); lo = layer only; NR = not run;
+// null = no thinking mode; edit = Aider Polyglot pass@2 %; on = editing score is with thinking on.
 const NR = "nr";
 const SCORE = [
-  {name:"qwen3.6-27b-abliterated", note:"incumbent · Q5_K_P", speed:18.8, layer:11.1, quick:71.4, think:87.1, code:96.3, edit:56, editN:"28/50", hl:true},
-  {name:"qwen3.6-35b-a3b", note:"MoE · UD-Q6_K · AIOS planner", speed:67.7, layer:54.0, quick:NR, think:NR, code:NR, edit:48, editN:"24/50"},
-  {name:"devstral-patched", note:"production :8080 · Q8_0", speed:22.3, layer:12.9, quick:58.6, think:null, code:84.8, edit:16, editN:"4/25"},
+  {name:"qwen3.6-27b-abliterated", note:"Q5_K_P", speed:18.8, layer:11.1, quick:71.4, think:87.1, code:96.3, edit:56, editN:"28/50", hl:true},
+  {name:"qwen3.6-35b-a3b", note:"MoE · UD-Q6_K", speed:67.7, layer:54.0, quick:NR, think:NR, code:NR, edit:48, editN:"24/50"},
+  {name:"devstral-patched", note:"Q8_0", speed:22.3, layer:12.9, quick:58.6, think:null, code:84.8, edit:16, editN:"4/25"},
   {name:"qwen3.8-27b-unsloth", note:"Q8_0", speed:18.6, layer:10.9, quick:68.6, think:77.1, ts:true, code:97.6, edit:34, editN:"17/50"},
   {name:"qwen3.8-27b-ggmlorg", note:"Q8_0 + drafters", speed:18.6, layer:10.8, quick:68.6, think:78.6, ts:true, code:95.7, edit:NR},
   {name:"qwen3.8-27b-uncensored-hauhaucs", note:"Q6_K_P", speed:17.1, layer:9.9, quick:68.6, think:82.9, ts:true, code:95.7, edit:NR},
@@ -464,8 +525,8 @@ const SCORE = [
   {name:"ornith-1.5-35b-a3b", note:"MoE · Q4_K_M", speed:67.1, layer:54.3, quick:61.4, think:81.4, ts:true, code:92.1, edit:NR},
   {name:"g9v3-39a5b", note:"MoE · Q4_K_M · own build", speed:51.1, layer:39.2, quick:67.1, think:68.6, ts:true, code:93.9, edit:NR},
   {name:"k2-horizon-7b", note:"Q8_0 · IFM fork build", speed:55.9, layer:35.0, quick:NR, think:NR, code:NR, edit:NR},
-  {name:"qwen3.8-flash-next", note:"512-expert MoE · IQ2_XXS · part in RAM", speed:19.3, layer:19.3, quick:68.6, think:87.1, fx:true, code:97.6, edit:42, editN:"21/50"},
-  {name:"qwen3.8-27b-unsloth UD-Q6_K", note:"MTP · 126k on :8080 (5 Oct)", speed:NR, layer:NR, quick:70.0, think:88.6, fx:true, code:95.7, edit:NR},
+  {name:"qwen3.8-flash-next", note:"MoE · IQ2_XXS · part in RAM", speed:19.3, layer:19.3, lo:true, quick:68.6, think:87.1, fx:true, code:97.6, edit:42, editN:"21/50"},
+  {name:"qwen3.8-27b-unsloth UD-Q6_K", note:"MTP", speed:NR, layer:NR, quick:70.0, think:88.6, fx:true, code:95.7, edit:80, editN:"20/25 with thinking on", on:true},
 ];
 const num = v => typeof v === "number" ? v : -1;
 (() => {
@@ -477,8 +538,8 @@ const num = v => typeof v === "number" ? v : -1;
     const v = r[k];
     if (v === NR) return `<td class="num"><span class="na">not run</span></td>`;
     if (v == null) return `<td class="num"><span class="na">none</span></td>`;
-    const lbl = k === "speed" ? v.toFixed(1) : k === "edit" ? `${v}%` : v.toFixed(1) + (k === "think" && r.ts ? "*" : "") + (k === "think" && r.fx ? "†" : "");
-    const tipTxt = k === "speed" ? `${esc(r.name)}: ${r.speed} tok/s tensor split, ${r.layer} layer split`
+    const lbl = k === "speed" ? v.toFixed(1) : k === "edit" ? `${v}%${r.on ? "‡" : ""}` : v.toFixed(1) + (k === "think" && r.ts ? "*" : "") + (k === "think" && r.fx ? "†" : "");
+    const tipTxt = k === "speed" ? r.lo ? `${esc(r.name)}: ${r.speed} tok/s, layer split with --fit` : `${esc(r.name)}: ${r.speed} tok/s tensor split, ${r.layer} layer split`
                  : k === "edit" ? `${esc(r.name)}: ${r.editN} solved within two tries` : "";
     return `<td class="num"${tipTxt ? ` data-tip="${tipTxt}"` : ""}><div class="cellbar ${v === best[k] ? "best" : ""}"><div class="track"><div class="fill" style="width:${100 * v / max[k]}%"></div></div><span>${lbl}</span></div></td>`;
   };
@@ -501,12 +562,12 @@ function drawScatter() {
   const y = v => m.t + (100 - v) / (100 - 82) * (H - m.t - m.b);
   [15,20,30,50,70,100].forEach(t => { svgEl("line",{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b,class:"grid"},s); svgEl("text",{x:x(t),y:H-m.b+16,"text-anchor":"middle"},s).textContent=t; });
   [84,88,92,96,100].forEach(t => { svgEl("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),class:"grid"},s); svgEl("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end"},s).textContent=t+"%"; });
-  svgEl("text",{x:(W+m.l)/2,y:H-6,"text-anchor":"middle"},s).textContent="Decode tok/s, tensor split (log scale) →";
+  svgEl("text",{x:(W+m.l)/2,y:H-6,"text-anchor":"middle"},s).textContent="Decode tok/s (log scale) →";
   svgEl("text",{x:12,y:m.t+4,transform:`rotate(-90 12 ${m.t+4})`,"text-anchor":"end"},s).textContent="HumanEval pass@1";
   const lab = {"qwen3.6-27b-abliterated":[12,18,"start"],"devstral-patched":[10,4,"start"],"gpt-oss-20b":[-10,-10,"end"],"ornith-1.5-35b-a3b":[-10,16,"end"],"g9v3-39a5b":[-10,-10,"end"],"qwen3.8-27b-unsloth":[-8,-10,"start"]};
   SCORE.filter(r => typeof r.code === "number" && typeof r.speed === "number").forEach(r => {
     const cx = x(r.speed), cy = y(r.code);
-    const tipTxt = `<b>${esc(r.name)}</b><br>${r.speed} tok/s tensor split (${r.layer} layer) · HumanEval ${r.code}%`;
+    const tipTxt = `<b>${esc(r.name)}</b><br>${r.speed} tok/s ${r.lo ? "layer split with --fit" : `tensor split (${r.layer} layer)`} · HumanEval ${r.code}%`;
     svgEl("circle",{cx,cy,r:14,fill:"transparent","data-tip":tipTxt},s);
     svgEl("circle",{cx,cy,r:r.hl?7:5.5,fill:r.hl?"var(--s2)":"var(--s1)",stroke:"var(--surface)","stroke-width":2,"pointer-events":"none"},s);
     if (lab[r.name]) { const [dx,dy,a] = lab[r.name]; svgEl("text",{x:cx+dx,y:cy+dy,"text-anchor":a,class:"lab","pointer-events":"none"},s).textContent = r.name; }
@@ -606,8 +667,8 @@ function drawPolyglot() {
   const mk = (id, n, rows) => hbars(id, rows.map(([l, p1, p2, s]) => ({label:l, v:100*p1/n, soft:100*p2/n,
     valLabel:`${p2}/${n} (${p1})`, tip:`<b>${l}</b><br>First try: ${p1}/${n}<br>Within two tries: ${p2}/${n}<br>${s} s per exercise`})),
     {max:100, unit:"%", labelW:170, soft:true, fmt:v => Math.round(v)});
-  mk("poly50", 50, [["qwen3.6-27b-abliterated",12,28,293],["qwen3.6-35b-a3b",10,24,82],["qwen3.8-flash-next",12,21,306],["qwen3.8-27b Q8",8,17,424]]);
-  mk("poly25", 25, [["qwen3.6-27b-abliterated",6,16,278],["qwen3.6-35b-a3b",4,13,88],["qwen3.8-27b Q8",5,10,442],["devstral Q8_0",1,4,183],["gpt-oss-20b",2,4,58]]);
+  mk("poly50", 50, [["qwen3.6-27b",12,28,293],["qwen3.6-35b-a3b",10,24,82],["qwen3.8-flash-next",12,21,306],["qwen3.8-27b Q8",8,17,424]]);
+  mk("poly25", 25, [["3.8-27b Q6, think",8,20,186],["qwen3.6-27b",6,16,278],["qwen3.6-35b-a3b",4,13,88],["Flash-Next, think",4,13,505],["qwen3.8-flash-next",7,11,287],["qwen3.8-27b Q8",5,10,442],["devstral Q8_0",1,4,183],["gpt-oss-20b",2,4,58]]);
 }
 function drawAll() {
   drawScatter(); drawPlanner(); drawPolyglot();
@@ -615,17 +676,22 @@ function drawAll() {
     {max:14, unit:"", series:[{name:"CUDA tok/s",color:"var(--s1)"},{name:"Vulkan tok/s",color:"var(--s2)"}]});
   groupBars("kv", [{label:"depth ~0",v:[12.88,12.72]},{label:"depth 13.4k",v:[12.26,11.13]},{label:"depth 27.8k",v:[11.68,9.75]}],
     {max:14, unit:"", series:[{name:"f16 tok/s",color:"var(--s1)"},{name:"q8_0 tok/s",color:"var(--s2)"}], labelW:110});
+  const eng = [{name:"Strata tok/s",color:"var(--s1)"},{name:"llama.cpp tok/s",color:"var(--s2)"}];
+  groupBars("q4dec", [{label:"short",v:[68.5,50.3]},{label:"2.5k–20k",v:[71.2,52.3]},{label:"20k–50k",v:[70.9,48.3]},{label:"50k–80k",v:[61.3,39.5]},{label:"117k",v:[61.0,35.1]}],
+    {max:80, unit:"", series:eng, labelW:90});
+  groupBars("q4pre", [{label:"2.5k–20k",v:[716,492]},{label:"20k–50k",v:[959,417]},{label:"50k–80k",v:[906,310]},{label:"117k",v:[971,245]}],
+    {max:1000, unit:"", series:eng, labelW:90});
   groupBars("split", [
     {label:"gpt-oss-20b",v:[67.0,100.4]},{label:"qwen3.6-35b-a3b",v:[54.0,67.7]},{label:"ornith 35b-a3b",v:[54.3,67.1]},
     {label:"k2-horizon-7b",v:[35.0,55.9]},{label:"g9v3-39a5b",v:[39.2,51.1]},{label:"devstral Q8_0",v:[12.9,22.3]},
-    {label:"qwen3.8 Q4_K_M",v:[12.4,20.5]},{label:"qwen3.8 stock Q4",v:[12.1,20.2]},{label:"qwen3.6-27b incumbent",v:[11.1,18.8]},
+    {label:"qwen3.8 Q4_K_M",v:[12.4,20.5]},{label:"qwen3.8 stock Q4",v:[12.1,20.2]},{label:"qwen3.6-27b-abliterated",v:[11.1,18.8]},
     {label:"qwen3.8 Q8_0 ggml-org",v:[10.8,18.6]},{label:"qwen3.8 Q8_0 unsloth",v:[10.9,18.6]},{label:"qwen3.8 Q6_K_P",v:[9.9,17.1]}],
     {max:110, unit:"", series:[{name:"layer tok/s",color:"var(--s2)"},{name:"tensor tok/s",color:"var(--s1)"}], labelW:190});
   groupBars("mtp", [
     {label:"qwen3.6-35b-a3b (MTP twin)",v:[66.2,111.4]},{label:"ornith 35b-a3b",v:[64.5,99.7]},
     {label:"qwen3.8 Q8_0 + MTP file",v:[18.4,49.1]},{label:"qwen3.8 Q8_0 unsloth",v:[18.6,48.8]},{label:"qwen3.8 Q4_K_M + MTP file",v:[20.4,47.1]},
     {label:"qwen3.8 Q6_K_P",v:[17.1,43.8]},{label:"qwen3.8 stock Q4",v:[20.2,43.1]},{label:"qwen3.6-27b stock (MTP)",v:[18.6,40.8]},
-    {label:"incumbent + Qwen3.8 head",v:[18.8,40.0]}],
+    {label:"qwen3.6-27b-abl. + 3.8 file",v:[18.8,40.0]}],
     {max:120, unit:"", series:[{name:"no MTP tok/s",color:"var(--s2)"},{name:"with MTP tok/s",color:"var(--s1)"}], labelW:190});
   hbars("tau", [
     {label:"qwen3.6-27b q5_k_m", v:66.1, soft:71.3, tip:"<b>qwen3.6-27b q5_k_m</b><br>Pass 66.1 % · ceiling 71.3 %<br>115 tasks · 7.80 h"},
@@ -637,45 +703,67 @@ function drawAll() {
 drawAll();
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
 
+/* ---------- clock test ---------- */
+(() => {
+  const C = [
+    ["Qwen4-35B-A3B","Strata 0.2.28","2026-12-08","Unaided","40 minutes, two nudges.","2026-12-08/qwen4-35b-a3b-dial-eval"],
+    ["Qwen4-35B-A3B","llama.cpp","2026-12-05","Unaided","70 minutes, one nudge.","2026-12-05/qwen4-35b-a3b-dial-eval"],
+    ["Flash-Next IQ3_S","Strata 0.1.43","2026-10-12","Unaided","99 minutes, no nudges. Overwrote a shared README.","2026-10-12/qwen3.8-flash-next-iq3_s-dial-eval"],
+    ["Ling-3.2-air, patched","llama.cpp","2026-12-09","With instructions","One blank dial in two hours alone; one message and 37 minutes finished all three.","2026-12-09/ling-3.2-air-dial-eval"],
+    ["Nemotron 3.5 Bolt","llama.cpp","2026-12-05","With instructions","Nothing drawn alone; two messages, 86 minutes.","2026-12-05/nemotron-3.5-bolt-dial-eval"],
+    ["Kolibri-1","llama.cpp","2026-12-07","With instructions","Plain dials alone after 13 nudges; six short messages finished them in 27 minutes.","2026-12-07/kolibri-1-dial-eval"],
+    ["Inkling 2 Mini","llama.cpp","2026-12-03","With instructions","No clock alone; 115 minutes of instructions. Ran at 6–7 tok/s, before its split was fixed.","2026-12-03/inkling-2-mini-dial-eval"],
+    ["Ling 3.0 Flash","llama.cpp fork","2026-10-29","With instructions","Nothing drawn alone; eight messages, 74 minutes.","2026-10-29/ling-3.0-flash-ad-iq3_m-dial-eval"],
+    ["GLM-4.7-Flash","llama.cpp","2026-10-12","With instructions","No visible dial alone; needed step-by-step code fixes.","2026-10-12/glm47-flash-clock"],
+    ["Ling-3.2-air, unpatched","llama.cpp","2026-12-07","Not finished","Runaway thinking in nearly every reply; no file written.","2026-12-07/ling-3.2-air-dial-eval"],
+  ];
+  const cls = {"Unaided":"ok","With instructions":"vf","Not finished":"wr"};
+  document.getElementById("clockT").innerHTML = C.map(([m,e,d,r,h,p]) => `<tr><td><b>${m}</b></td><td>${e}</td><td style="white-space:nowrap">${d}</td><td class="${cls[r]}" style="white-space:nowrap">${r}</td><td style="color:var(--text-2)">${h} <a href="${md(`results/${p}/REPORT.md`)}">Report</a></td></tr>`).join("");
+})();
+
 /* ---------- model inventory ---------- */
 const MODELS = [
-  ["qwen3.6-35b-a3b UD-Q6_K","29.3","fast","AIOS local planner (MoE). 54 → 68 tok/s; 39/40 on the pinned planner bench; best rig config; 24/50 Aider Polyglot, level with the incumbent. Not yet scored on MMLU-Pro or HumanEval."],
-  ["qwen3.6-35b-a3b UD-Q6_K, MTP version","30.0","fast","unsloth's MTP-preserving twin of the planner (<code>~/models/_mtp-dl/</code>, 2 Oct). 111 tok/s on planner edits at n-max 3."],
-  ["qwen3.6-27b-abliterated Q5_K_M","20.8","fast","The incumbent (HauhauCS Aggressive Q5_K_P). Best reasoning, editing (28/50) and tool use; 11.1 → 18.8 tok/s, ~40 with the Qwen3.8 MTP file; ~180k tokens of context headroom."],
-  ["qwen3.6-27b Q5_K_M, MTP version","19.8","fast","Stock (not abliterated) Qwen3.6-27B with its MTP head (2 Oct). 18.6 → 40.8 tok/s with MTP on planner edits. Accuracy not scored."],
-  ["devstral-patched Q8_0 (+ mmproj f16 0.9 GB)","25.1","fast","Production agent on :8080. 12.9 → 22.3 tok/s, prefill 175 → 391. Tool-template patch. 4/25 on Aider Polyglot, tied for last."],
-  ["gpt-oss-20b Q8_0","12.1","fast","67 → 100 tok/s, the fastest model here. Non-deterministic on repeats. 4/25 on Aider Polyglot."],
-  ["k2-horizon-7b Q8_0","9.6","fast","IFM K2 Horizon 7B. Needs the IFM fork build (:8083). 35 → 56 tok/s; accuracy not scored."],
-  ["qwen3.8-flash-next IQ2_XXS (2 splits)","75.2","fast","512-expert MoE, bartowski (2 Oct). 19.3 tok/s with experts in RAM via <code>--fit</code>; needs the whole machine; 128k max (256k froze the host). 97.6 HumanEval, 68.6 MMLU-Pro quick, 87.1 thinking with the anti-loop budget (78.6 without), 21/50 Aider Polyglot."],
-  ["qwen3.8-flash-next IQ2_XXS + MTP head (shard 1)","41.5","fast","The same model with ggml-org's MTP head appended (3 Oct); shard 2 is a hard link to the original. Needs the PR build <code>~/llama-cuda12-mtp</code>: 18.6 → 20.7 tok/s gated at p-min 0.75."],
-  ["qwen3.8-flash-next GSQ-RCO IQ3_S (Strata, 2 shards)","83.6","fast","ISTA-DASLab's IQ3_S on the Strata expert-offload engine, :8090 (12 Oct). 402 tok/s prompt and 35.7 tok/s decode at 128k with split 36 + stage trim (25 Oct); ~47 GiB expert arena in RAM, so it needs the whole machine. Accuracy not scored."],
-  ["Qwen3.8-27B UD-Q6_K (Unsloth, built-in MTP)","22.0","fast","Re-downloaded 5 Oct for context: 126k on :8080 with nothing on CPU, 28 tok/s with MTP. 88.6 thinking-on MMLU-Pro with the anti-loop budget. First tested 21 Sep (95.7 HumanEval / 70.0 quick) and removed as dominated by the Q8_0 on speed: Q6_K decodes ~15 % slower on GP100."],
-  ["Qwen3.8-27B Q8_0 (ggml-org)","28.6","archive","10.8 → 18.6 tok/s, 49 with the MTP file on planner edits (22.72 with DFlash, layer split); 95.7 HumanEval."],
-  ["mtp-Qwen3.8-27B Q8_0","3.2","fast","MTP draft file. Works on any Qwen3.8-27B and on the Qwen3.6-27B incumbent (95 % acceptance); the incumbent's :8080 preset uses it (4 Oct)."],
-  ["dflash-Qwen3.8-27B Q8_0","2.1","archive","DFlash draft module, 76–79 % acceptance; crashes under tensor split."],
-  ["Qwen3.8-27B Q8_0 (Unsloth)","29.0","fast","Built-in MTP head: 48.8 tok/s on planner edits. Best HumanEval (97.6), but 17/50 on Aider Polyglot, behind the incumbent (p=0.01). Copied to NVMe 2 Oct (the HDD original stays); on :8080 at 64k with 8 FFN blocks on CPU, 16.5 tok/s."],
-  ["Qwen3.8-27B-Uncensored-HauhauCS Q6_K_P","25.9","archive","9.9 → 17.1 tok/s, 43.8 with its built-in MTP head. 95.7 HumanEval / 68.6 MMLU-Pro."],
-  ["Qwen3.8-27B Q4_K_M","19.0","archive","12.4 → 20.5 tok/s, 47.1 with the MTP file (slower than Q8_0 + MTP)."],
-  ["Ornith-1.5-35B-A3B Q4_K_M","21.7","archive","MoE, 54 → 67 tok/s, 99.7 with its built-in MTP head; 37/40 pinned planner."],
-  ["G9v3-39A5B Q4_K_M","23.6","archive","MoE, 39 → 51 tok/s; needs <code>~/llama-cuda12-g9v3</code>. Cheapest KV (1.6×). Drops checks unpinned."],
-  ["Qwen3.6-35B-A3B UD-Q6_K (original)","29.3","archive","Original of the fast-tier planner copy."],
-  ["ollama: devstral-patched:latest","25.9","ollama","Original blob of the fast-tier devstral."],
-  ["ollama: qwen3.6-27b-abliterated:q5_k_m","20.8","ollama","Original blob of the incumbent."],
-  ["ollama: qwen3.8-27b-stock:q4_k_m (+128k tag)","17.7","ollama","The only unmodified Qwen3.8. 12.1 → 20.2 tok/s, 43.1 with its built-in MTP head; 93.3 HumanEval."],
-  ["ollama: qwen3.6-35b-a3b-abliterated-vl:q4_k_m","22.1","ollama","Vision + the qwen worker. Does not load on llama.cpp."],
-  ["ollama: qwen3.6-27b-opus-distill:q4_k_m","17.5","ollama","Vision GGUF. Does not load on llama.cpp."],
-  ["ollama: gemma4-e4b-abliterated:q4_k_m","6.3","ollama","Only audio-in model. Does not load on llama.cpp."],
-  ["qwen3.8-flash-next UD-IQ3_XXS","82.0","removed","Exceeds VRAM; 5.3 tok/s steady through Ollama, 70.0 MMLU-Pro."],
-  ["Qwen3.6-27B-HauhauCS-Aggressive Q8_K_P","32.0","removed","The incumbent at Q8_0 + F16: 95.7 / 71.4 / 91.4, no resolvable gain; ctx capped at ~16k."],
-  ["Qwen3.6-27B Q8_0 (Unsloth, stock)","28.6","removed","95.1 / 74.3 / 90.0, no resolvable gain; not abliterated."],
-  ["nemotron-cascade-2-30b-a3b Q4_K_M","24.7","removed","69–70 tok/s (layer) but 89.0 HumanEval / 48.6 MMLU-Pro; dominated by gpt-oss."],
-  ["glm-4.7-flash Q5_K_M","21.4","removed","84.8 / 55.7, lost both axes."],
-  ["xing4.0-29b-a4b IQ4_NL","21.2","removed","Worst measured: 83.5 HumanEval / 44.3 MMLU-Pro; needed a fork runtime."],
+  ["Qwen3.8-Flash-Next GSQ-RCO IQ3_S (2 shards)","83.6","fast","Everyday model on Strata 0.2.24, 192k window, 38–40 tok/s in agent turns. Accuracy of this quant not scored."],
+  ["Qwen4-35B-A3B UD-Q4_K_XL (2 shards)","36.2","fast","On Strata 0.2.28, 128k window, 67–70 tok/s. 11.5 GB of the file is an n-gram table kept in RAM. Accuracy not scored."],
+  ["Ling-3.2-air IQ3_M (Vultr)","59.7","fast","124B MoE, 23.5 tok/s, needs the RoPE patch for llama.cpp. About 33 GB held in RAM. Accuracy not scored."],
+  ["qwen3.6-27b-abliterated Q5_K_P","20.8","archive","Best or level on every accuracy test: 87.1 thinking-on MMLU-Pro, 28/50 Aider, 66 % tau-bench. 11.1 → 18.8 tok/s, 30 on general prompts with Qwen3.8's MTP file."],
+  ["Qwen3.8-27B UD-Q6_K (built-in MTP)","22.0","archive","88.6 thinking-on MMLU-Pro and 20/25 Aider with thinking on. 126k window at 28 tok/s."],
+  ["qwen3.6-35b-a3b UD-Q6_K","29.3","archive","MoE and AIOS planner. 54 → 68 tok/s, 24/50 Aider, 39/40 on the pinned planner bench."],
+  ["qwen3.6-35b-a3b UD-Q6_K, MTP version","30.0","archive","The same model with its MTP head: 111 tok/s on planner edits, 84 on general prompts."],
+  ["GLM-4.7-Flash Q6_K","24.8","archive","41.5 tok/s empty, 8 at 127k. Layer split only. Q6_K accuracy not scored; the Q5_K_M was weak."],
+  ["Kolibri-1 78B Q5_K_M","60.3","archive","31.5 tok/s with about 30 GB of experts in RAM; 7 minutes to load."],
+  ["Nemotron 3.5 Bolt 74B, 24GB build","22.0","archive","Fits on the cards with a 256k window at 28 tok/s."],
+  ["Inkling 2 Mini UD-Q4_K_XL","17.6","archive","Looped MoE. 38 tok/s on Strata, 30 on llama.cpp with everything but the run-once experts on card 0."],
+  ["Ling 3.0 Flash IQ3_M","61.5","archive","18.4 tok/s; its MTP head does not help."],
+  ["Qwen3.8-Flash-Next IQ2_XXS (+ MTP shard)","75.2","archive","The quant with accuracy scores: 97.6 HumanEval, 87.1 thinking-on MMLU-Pro, 21/50 Aider. 19.3 tok/s on llama.cpp, 128k limit there."],
+  ["Qwen3.8-27B Q8_0 (Unsloth, built-in MTP)","29.0","archive","97.6 HumanEval but 17/50 Aider with thinking off. 18.6 tok/s, 49 on planner edits with MTP."],
+  ["Qwen3.8-27B Q8_0 (ggml-org)","28.6","archive","10.8 → 18.6 tok/s. Used with the two draft files below."],
+  ["mtp-Qwen3.8-27B Q8_0","3.2","archive","MTP draft file. Also works on qwen3.6-27b."],
+  ["dflash-Qwen3.8-27B Q8_0","2.1","archive","DFlash draft file; crashes under tensor split."],
+  ["Qwen3.8-27B-Uncensored-HauhauCS Q6_K_P","25.9","archive","9.9 → 17.1 tok/s. 95.7 HumanEval, 68.6 quick MMLU-Pro."],
+  ["Qwen3.8-27B Q4_K_M","19.0","archive","12.4 → 20.5 tok/s."],
+  ["qwen3.6-27b stock Q5_K_M, MTP version","19.8","archive","18.6 → 40.8 tok/s with MTP on planner edits. Accuracy not scored."],
+  ["devstral-patched Q8_0","25.1","archive","12.9 → 22.3 tok/s. 4/25 Aider, tied for last; 53 % tau-bench."],
+  ["gpt-oss-20b Q8_0","12.1","archive","67 → 100 tok/s, the fastest without drafting. 4/25 Aider, tied for last; 45 % tau-bench. Does not repeat itself."],
+  ["Ornith-1.5-35B-A3B Q4_K_M","21.7","archive","MoE, 54 → 67 tok/s; 37/40 on the pinned planner bench."],
+  ["G9v3-39A5B Q4_K_M","23.6","archive","MoE, 39 → 51 tok/s; needs its own llama.cpp build."],
+  ["k2-horizon-7b Q8_0","9.6","archive","35 → 56 tok/s; needs its own fork build. Accuracy not scored."],
+  ["qwen3.8-27b-stock Q4_K_M","17.7","archive","12.1 → 20.2 tok/s; 93.3 HumanEval."],
+  ["qwen3.6-35b-a3b-abliterated-vl Q4_K_M","22.1","archive","Vision model for Ollama. Did not load on llama.cpp."],
+  ["qwen3.6-27b-opus-distill Q4_K_M","17.5","archive","Vision model for Ollama. Did not load on llama.cpp."],
+  ["gemma4-e4b-abliterated Q4_K_M","6.3","archive","The only audio-input model, for Ollama. Did not load on llama.cpp."],
+  ["qwen3.8-flash-next UD-IQ3_XXS","82.0","removed","5.3 tok/s through Ollama; replaced by the two smaller-footprint setups above."],
+  ["qwen3.6-27b-abliterated Q8_K_P","32.0","removed","No resolvable gain over Q5_K_P, and context capped at about 16k."],
+  ["Qwen3.6-27B Q8_0 (stock)","28.6","removed","No resolvable gain over Q5_K_P."],
+  ["nemotron-cascade-2-30b-a3b Q4_K_M","24.7","removed","69–70 tok/s but 89.0 HumanEval and 48.6 MMLU-Pro."],
+  ["glm-4.7-flash Q5_K_M","21.4","removed","84.8 HumanEval and 55.7 MMLU-Pro. The Q6_K above was tried later for agent use."],
+  ["xing4.0-29b-a4b IQ4_NL","21.2","removed","Lowest scores measured: 83.5 HumanEval, 44.3 MMLU-Pro."],
 ];
-const TIERS = {all:"All", fast:"Fast tier (NVMe)", archive:"Archive (HDD)", ollama:"Ollama store", removed:"Tested, removed"};
+const TIERS = {all:"All", fast:"NVMe", archive:"Hard drive", removed:"Tested, removed"};
 (() => {
   const f = document.getElementById("mfilt"), t = document.getElementById("modelsT");
   let cur = "all"; try { cur = localStorage.getItem("mtier") || "all"; } catch (e) {}
+  if (!TIERS[cur]) cur = "all";
   const render = () => {
     f.innerHTML = Object.entries(TIERS).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${v}${k === "all" ? "" : ` · ${MODELS.filter(m => m[2] === k).length}`}</button>`).join("");
     const rows = MODELS.filter(m => cur === "all" || m[2] === cur);
@@ -691,37 +779,63 @@ const IDX = [
   ["2026-09-15","qwen3.8-p100-tuning","Qwen3.8 27B tuning (Vulkan)","Vulkan flags plus num_batch 256: prefill 14× and generation +34 % over Ollama defaults (164 / 14.8 tok/s).","REPORT.md"],
   ["2026-09-15","local-model-benchmark","Ollama speed test on the P100s","10 tags, generation tok/s via Vulkan. The 35B-A3B MoE led at 62 tok/s, the 27B dense models ran at 10–12.","REPORT.md"],
   ["2026-09-17","devstral-p100-tuning","Devstral Vulkan kernel flags","Disabling integer-dot-product makes prefill 23× faster. num_batch 256 is +9 % prefill.","REPORT.md"],
-  ["2026-09-17","qwen-flash-vs-devstral","Qwen3.8 Flash Next vs Devstral","A 177B IQ3 model half on CPU manages 2.05 tok/s against devstral's 9.42.","REPORT.md"],
+  ["2026-09-17","qwen-flash-vs-devstral","Qwen3.8 Flash Next vs Devstral","Through Ollama, half on the CPU: 2.05 tok/s against devstral's 9.42. Measured again on 19 September.","REPORT.md"],
   ["2026-09-18","devstral-p100-tuning","Context and quant sweep harnesses","ctx / q6 / k-quant / prefill A/B scripts. The result logs were lost to a reboot.",null],
-  ["2026-09-19","devstral-p100-bandwidth","HBM2 bandwidth and KV cache","599 GB/s ceiling, split-mode A/B, f16 vs q8_0 KV at depth.","REPORT.md"],
+  ["2026-09-19","devstral-p100-bandwidth","HBM2 bandwidth and KV cache","599 GB/s ceiling, split-mode A/B, f16 vs q8_0 KV at depth. Its tensor-split \"deadlock\" was solved on 2 October.","REPORT.md"],
   ["2026-09-19","cuda-rerun","CUDA sm_60 rerun","CUDA is 4.3–6.6× faster than Vulkan; accuracy is backend-invariant; 3 tags cannot load.","REPORT.md"],
   ["2026-09-19","candidates","Candidates round 1","gpt-oss-20b and GLM-4.7-Flash. MXFP4 works on sm_60; gpt-oss cannot be told not to reason.","REPORT.md"],
-  ["2026-09-19","candidates-round2","Candidates round 2 + spec decoding","Ornith, Nemotron, Xing, g9v3 and Qwen3.8 quants. DFlash gives 2.09×. Includes the shelf keep/toss review.","REPORT.md"],
+  ["2026-09-19","candidates-round2","Candidates round 2 + spec decoding","Ornith, Nemotron, Xing, g9v3 and Qwen3.8 quants. DFlash gives 2.09×.","REPORT.md"],
   ["2026-09-19","qwen3.8-flash-next","Qwen3.8 Flash Next viability","An 82 GB MoE on 32 GB VRAM: 5.3 tok/s steady on distinct prompts, 0.66 cold, 70.0 MMLU-Pro. The first \"12.5 tok/s warm\" figure came from a repeated prompt and was withdrawn.","REPORT.md"],
-  ["2026-09-21","cuda-matrix","Final model matrix","65 runs, McNemar-paired comparisons, repeatability, and a context ladder. The scoreboard above comes from here.","FINAL.md"],
+  ["2026-09-21","cuda-matrix","Final model matrix","65 runs, McNemar-paired comparisons, repeatability, and a context ladder. Most of the scoreboard comes from here.","FINAL.md"],
   ["2026-09-22","devstral-tau-scripted","tau-bench retail tool use","375 tasks, ~4,000 calls, 0 parse failures, with a scripted customer.","REPORT.html"],
   ["2026-09-23","planner-bench","AIOS planner benchmark","40 one-shot grammar-constrained tasks × 9 configurations, including a size ladder and injection tasks.","RESULTS.md"],
   ["2026-09-23","tokenize-escaping","Raw vs JSON-escaped tokenization","Measures what a raw content block would save per tokenizer (22–26 % or ~4 %).","README.md"],
   ["2026-09-26","rig","Full-stack rig runs","Runs smoke, first-stack (2 h 25 min) and fixes-check. Covers planner, reviewer and reporter personas.","first-stack/REPORT.md"],
-  ["2026-09-30","qwen36-q8kp","Incumbent at Q8","Q8_K_P and a stock Q8_0 against the Q5_K_P, McNemar-paired. No resolvable gain, less context. Also: <code>--fit</code> silently offloading layers.","REPORT.md"],
-  ["2026-10-01","aider-polyglot-10h","Aider Polyglot coding","Edit files to spec in 6 languages and get the test failures back for a second try. Five models on 25 exercises, the top 3 on 50. The incumbent scored 28/50, the MoE 24/50 at 3.6× the speed, devstral 4/25.","REPORT.md"],
+  ["2026-09-30","qwen36-q8kp","qwen3.6-27b at Q8","Q8_K_P and a stock Q8_0 against the Q5_K_P, McNemar-paired. No resolvable gain, less context. Also: <code>--fit</code> silently offloading layers.","REPORT.md"],
+  ["2026-10-01","aider-polyglot-10h","Aider Polyglot coding","Edit files to spec in 6 languages and get the test failures back for a second try. Five models on 25 exercises, the top 3 on 50. qwen3.6-27b scored 28/50, the 35B-A3B MoE 24/50 at 3.6× the speed, devstral 4/25.","REPORT.md"],
   ["2026-10-02","p100-optimize","Tensor split and MTP","Tensor split works with NCCL P2P off. MTP on every model with a head: the planner twin 66 → 111 tok/s, Ornith 65 → 100, dense 27Bs to 40–49, all correct. n-gram drafting loses on MoE models.","REPORT.md"],
   ["2026-10-02","speed-sweep","Speed sweep, all local models","12 models, layer vs tensor split, one session: +24–30 % MoE, +50–60 % gpt-oss/K2, +66–73 % dense. Devstral 12.9 → 22.3 tok/s.","REPORT.md"],
   ["2026-10-02","flash-next-iq2","Flash-Next at IQ2_XXS","The 75 GB IQ2_XXS of the 512-expert MoE on llama.cpp: 19.3 tok/s on distinct prompts, against 5.3 for the IQ3_XXS through Ollama.","REPORT.md"],
-  ["2026-10-02","flash-next-full","Flash-Next full test","MMLU-Pro, HumanEval, throughput, a context ladder and 50 Aider Polyglot exercises, paired with the incumbent. 97.6 HumanEval and 68.6 MMLU-Pro quick tie it; 21/50 on editing trails 28/50 (p=0.09). Thinking ran into the 12,288 cap on 3 batches.","REPORT.md"],
+  ["2026-10-02","flash-next-full","Flash-Next full test","MMLU-Pro, HumanEval, throughput, a context ladder and 50 Aider Polyglot exercises, paired with qwen3.6-27b. 97.6 HumanEval and 68.6 MMLU-Pro quick tie it; 21/50 on editing trails 28/50 (p=0.09). Thinking ran into the 12,288 cap on 3 batches.","REPORT.md"],
   ["2026-10-02","pi-context","pi context and truncation","Every pi model sized by a full fill (ctx−1024 + 512 generated, ≥0.6 GB free per card) and checked for truncation: pi's compaction reserve raised to cover maxTokens, and router CLI flags moved out of the way of the presets.","REPORT.md"],
   ["2026-10-03","flash-next-mtp","Flash-Next + MTP head","A PR build with ggml-org's head appended to the GGUF: +11 % (18.6 → 20.7 tok/s) gated at p-min 0.75; ungated drafting is slower than none with experts in RAM.","REPORT.md"],
-  ["2026-10-04","fastest-presets","Fastest presets on :8080","Tensor split on every fast-tier preset and the Qwen3.8 MTP file on the incumbent: 9.3 → 29.6 tok/s at 112k. MTP accepts 62–65 % on general prompts, against 95–99 % on planner edits.","REPORT.md"],
+  ["2026-10-04","fastest-presets","Fastest server presets","Tensor split on every preset that supports it and the Qwen3.8 MTP file on qwen3.6-27b: 9.3 → 29.6 tok/s at 112k. MTP accepts 62–65 % on general prompts, against 95–99 % on planner edits.","REPORT.md"],
   ["2026-10-04","flash-next-antiloop","Flash-Next anti-loop preset","Qwen thinking sampling, medium effort and a 6,144-token budget on the 4 MMLU batches that looped: 0 of 8 batches at the cap (3 of 4 before), 15/20 vs 8/20, 46 → 11 min.","REPORT.md"],
   ["2026-10-04","qwen38-antiloop","Qwen3.8-27B anti-loop preset","The same fix on the dense 27B: law went from no answers to 4/5 at temp 0; the budget, not the lower effort, does the work here.","REPORT.md"],
-  ["2026-10-05","max-context","Max context per pi model","Each :8080 preset filled to ctx−1024 at a raised size: planner-MTP 54k, the incumbent 118k. The Flash-Next 256k probe froze the host and was reverted to 128k.","run.sh"],
+  ["2026-10-05","max-context","Largest context per model","Each preset filled to ctx−1024 at a raised size: qwen3.6-35b-a3b with MTP 54k, qwen3.6-27b 118k. The Flash-Next 256k probe froze the host and was reverted to 128k.","driver.log"],
   ["2026-10-05","qwen38-27b-spill","Qwen3.8-27B Q8: context by CPU spill","FFN blocks on CPU buy 64k at 16.5 tok/s (from 32.9 at 40k); 128k needs 24 blocks and runs at 8. q8_0 KV at 80k OOMs at the first prompt.","REPORT.md"],
-  ["2026-10-05","qwen38-q6k-think","Qwen3.8-27B UD-Q6_K at 126k","22 GB instead of 29: a full 128k fill with nothing on CPU, 28 tok/s at 40k and 128k alike (Q8_0: 33 on the same prompts). Production at 126k for the 0.6 GB floor.","REPORT.md"],
-  ["2026-10-05","think-fix-full","Thinking-on with the anti-loop fix","All 70 MMLU-Pro thinking questions, both 3.8s through the :8080 presets, at temp 0 and with preset sampling. UD-Q6_K 88.6 / 87.1, Flash-Next 87.1 / 84.3 (78.6 before): 70/70 answered everywhere, ties with the incumbent.","REPORT.md"],
+  ["2026-10-05","qwen38-q6k-think","Qwen3.8-27B UD-Q6_K at 126k","22 GB instead of 29: a full 128k fill with nothing on CPU, 28 tok/s at 40k and 128k alike (Q8_0: 33 on the same prompts). Served at 126k to keep 0.6 GB free.","REPORT.md"],
+  ["2026-10-05","think-fix-full","Thinking-on with the anti-loop fix","All 70 MMLU-Pro thinking questions, both 3.8s, at temp 0 and with preset sampling. UD-Q6_K 88.6 / 87.1, Flash-Next 87.1 / 84.3 (78.6 before): 70/70 answered everywhere, ties with qwen3.6-27b.","REPORT.md"],
+  ["2026-10-06","aider-polyglot-thinking","Aider Polyglot, thinking on","Qwen3.8-27B Q6_K solves 20 of the first 25, the highest rate here; Flash-Next 13. Exercises 26–50 were stopped part-way and are not scored.","REPORT.md"],
   ["2026-10-07","comfyui-image-audio","ComfyUI image and audio overnight","Six image, two sound-effect, one music and three speech models through ComfyUI on a cu126 venv. FLUX.2 klein 4B leads images at 23 s; Stable Audio 3 Medium makes a 10 s clip in 2 s; fp16 helps FLUX.1 dev and breaks Qwen-Image and ACE-Step.","REPORT.md"],
+  ["2026-10-11","glm47-flash-optimize","GLM-4.7-Flash Q6_K tuning","124k context on the cards. 41.5 tok/s empty, 28.8 at 16k, 8.0 at 127k. Tensor split is not supported for it.","REPORT.md"],
+  ["2026-10-12","glm47-flash-clock","Clock test: GLM-4.7-Flash","No visible dial alone; three after step-by-step fixes.","REPORT.md"],
+  ["2026-10-12","qwen3.8-flash-next-iq3_s-dial-eval","Clock test: Flash-Next","Three clocks unaided in 99 minutes.","REPORT.md"],
   ["2026-10-12","strata-flash-next-iq3s","Flash-Next IQ3_S on Strata","First run of the Strata expert-offload engine (sm_60 container build) under a RAM watchdog: 366 tok/s prompt, 34.9 decode at 128k, needles 3/3 at ~122k, 5.55 GiB RAM to spare on 61 GiB.","README.md"],
+  ["2026-10-22","strata-flash-next-iq3s-ram5200","Strata with faster RAM","3600 to 5200 MT/s: prompt +3 %, decode within noise. Reverted after the machine froze at idle.","README.md"],
   ["2026-10-25","strata-stagetrim","Strata: per-card weight trimming","<code>STRATA_STAGE_TRIM=1</code> with the split fixed at 39: GPU expert slots 8,789 → 9,502, GPU1 holds every expert of its layers. Prompt 375.7, decode 34.7 tok/s.","README.md"],
   ["2026-10-25","strata-split36","Strata: layer split 36 vs 39","Three more layers on the x4 card: 10,653 slots, hit rate ~93 %, prompt 401.7 (+6.9 %) and decode 35.7 (+2.9 %) tok/s. Kept.","README.md"],
+  ["2026-10-29","ling-mtp-128k","Ling 3.0 Flash: MTP on and off","17.7 tok/s with MTP, 18.4 without: a tie, with half the experts in RAM.","REPORT.md"],
+  ["2026-10-29","ling-3.0-flash-ad-iq3_m-dial-eval","Clock test: Ling 3.0 Flash","Three clocks after eight instruction messages.","REPORT.md"],
+  ["2026-11-03","strata-context-windows","Strata: windows from 131k to 262k","All load and fill. Doubling the window costs 1–3 % of decode at the same depth.","REPORT.md"],
+  ["2026-11-09","strata-optimize","Strata tuning","Decode is bound by the cards, not by missed experts. CPU share cuts short-append prompt time 28 %; a separate expert cache on card 1 is slower.","phase0/README.md"],
+  ["2026-11-24","h3-flux3","FLUX 3 Klein and H3-Image","Four image models at 1664×928. H3 takes 65 s per extra seed but about 8 minutes per new prompt.","README.md"],
+  ["2026-12-02","inkling-2-mini-load","Inkling 2 Mini: first load","The default split is wrong for a looped model; a hand split is 1.4–1.9× faster.","REPORT.md"],
+  ["2026-12-03","inkling-2-mini-speed","Inkling 2 Mini: the split","All layers and KV on one card: 25.2 tok/s at 32k instead of 10.8.","REPORT.md"],
+  ["2026-12-03","new-engines","Strata 0.2.24 and llama.cpp b12969","Inkling on both engines, and Flash-Next on old and new Strata: agent decode +10 %, short prompts +32 %.","REPORT.md"],
+  ["2026-12-03","inkling-2-mini-dial-eval","Clock test: Inkling 2 Mini","Three clocks after 115 minutes of instructions.","REPORT.md"],
+  ["2026-12-04","qwen4-setup","Qwen4-35B-A3B: first load","Fits on the cards at 64k on llama.cpp, 50–63 tok/s on short replies.","README.md"],
+  ["2026-12-04","moe-quartet-setup","Four new MoE models","Qwen4, Nemotron 3.5 Bolt, Kolibri-1 and Ling-3.2-air at 128k or more. All pass answers, tool call and a 58k needle.","README.md"],
+  ["2026-12-05","qwen4-35b-a3b-dial-eval","Clock test: Qwen4 on llama.cpp","Three clocks unaided in 70 minutes.","REPORT.md"],
+  ["2026-12-05","nemotron-3.5-bolt-dial-eval","Clock test: Nemotron 3.5 Bolt","Nothing alone; three clocks after two messages.","REPORT.md"],
+  ["2026-12-07","kolibri-1-dial-eval","Clock test: Kolibri-1","Plain dials alone; finished after six short messages.","REPORT.md"],
+  ["2026-12-07","ling-3.2-air-dial-eval","Clock test: Ling-3.2-air, unpatched","Runaway thinking; nothing written. Explained the next day by the RoPE bug.","REPORT.md"],
+  ["2026-12-08","qwen4-strata-vs-llamacpp","Qwen4: Strata against llama.cpp","Same files and requests: decode 1.4–1.7× faster, prompt reading 1.5–4×, for about 26 GiB more RAM.","README.md"],
+  ["2026-12-08","ling-rope-fix","Ling-3.2-air: the RoPE fix","Patched, it solves the problem it ran away on, 4 of 4, at no speed cost. A smaller IQ3_M is 5 % faster.","REPORT.md"],
+  ["2026-12-08","ling-speed","Ling-3.2-air: speed tries","Bigger batches read prompts 31 % faster. Nothing moved decode past 23.5 tok/s.","REPORT.md"],
+  ["2026-12-08","qwen4-35b-a3b-dial-eval","Clock test: Qwen4 on Strata","Three clocks unaided in 40 minutes.","REPORT.md"],
+  ["2026-12-09","ling-3.2-air-dial-eval","Clock test: Ling-3.2-air, patched","No runaway thinking; three clocks after one message.","REPORT.md"],
+  ["2026-12-11","qwen4-refusal-vector","Qwen4 refusal vector","Refusals on 10 borderline prompts 5 → 0, about 5 % slower. Report only; outputs not published.","REPORT.md"],
 ];
 const EARLY = [
   ["2026-09-01","local-llm-benchmark","Ollama throughput (GTX 1660)","12 tags × 12 prompts, 720 requests, with graphs.","graphs/index.html"],
@@ -734,9 +848,9 @@ const EARLY = [
 const card = ([d, dir, title, sum, main]) => {
   const p = `results/${d}/${dir}`;
   const mainLink = !main ? "" : main.endsWith(".html") ? `<a href="${p}/${main}">Open report</a>` : `<a href="${md(p + "/" + main)}">${main.split("/").pop()}</a>`;
-  return `<div class="card"><div class="d">${d}</div><div class="t">${title}</div><div class="s">${sum}</div><div class="links">${mainLink}<a href="${tree(p)}">Raw data</a></div></div>`;
+  return `<div class="card"><div class="d">${d}</div><div class="t">${title}</div><div class="s">${sum}</div><div class="links">${mainLink}<a href="${tree(p)}">Folder</a></div></div>`;
 };
-document.getElementById("idxP").innerHTML = IDX.map(card).join("");
+document.getElementById("idxP").innerHTML = [...IDX].reverse().map(card).join("");
 document.getElementById("idxE").innerHTML = EARLY.map(card).join("");
 document.getElementById("idxC").innerHTML = [
   ["rig","Full-stack rig","Controller, flow, roles, personas and scenario generator. Swappable models per config."],

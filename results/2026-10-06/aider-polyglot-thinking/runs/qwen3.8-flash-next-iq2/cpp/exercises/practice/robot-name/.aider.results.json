@@ -1,0 +1,59 @@
+{
+    "testdir": "/run/runs/qwen3.8-flash-next-iq2/cpp/exercises/practice/robot-name",
+    "testcase": "robot-name",
+    "model": "openai/qwen3.8-flash-next-iq2",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 1011.3438684940338,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 8,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 38498,
+    "completion_tokens": 7116,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "09437d6e6f7bba7e0d53dfc8b5ec52578a989bec"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "cb14e34070af0828d6604a7f08b293924fef8625"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "d67bee2500aabf864757f1c2da6294c66a7b0c2b"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "155ba98db37e0e3129ab3a5813254145ef614df7"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "a5361bf333f543bc92b306b12d2429b81e0e7275"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "c02f71c7817b76667877e1d96d0193b43c6ba7b9"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "6c8508ba073b18055905f06e63794d53f46cc59a"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "6c8508ba073b18055905f06e63794d53f46cc59a"
+        ]
+    ]
+}

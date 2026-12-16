@@ -1,0 +1,17 @@
+[2026-10-06 08:39:22] === start: models qwen3.8-flash-next-iq2 qwen3.8-27b-q6-mtp, chunks 0:25 25:50, hard end 2026-10-07 20:39:22
+[2026-10-06 08:39:22] --- qwen3.8-flash-next-iq2 [0,25)
+[2026-10-06 08:39:39] qwen3.8-flash-next-iq2: preflight OK -- {"model": "qwen3.8-flash-next-iq2", "wall_s": 16.9, "completion_tokens": 328, "reasoning_chars": 751, "content_chars": 339, "gen_tok_s": 19.64, "prefill_tok_s": 22.55, "finish": "stop", "ok": true}
+[2026-10-06 12:10:17] qwen3.8-flash-next-iq2: rc=0, 25 exercises scored
+[2026-10-06 12:10:17] --- qwen3.8-27b-q6-mtp [0,25)
+[2026-10-06 12:10:47] qwen3.8-27b-q6-mtp: preflight OK -- {"model": "qwen3.8-27b-q6-mtp", "wall_s": 29.4, "completion_tokens": 485, "reasoning_chars": 1078, "content_chars": 339, "gen_tok_s": 36.35, "prefill_tok_s": 47.7, "finish": "stop", "ok": true}
+[2026-10-06 13:28:23] qwen3.8-27b-q6-mtp: rc=0, 25 exercises scored
+[2026-10-06 13:28:24] --- qwen3.8-flash-next-iq2 [25,50)
+[2026-10-06 13:28:26] === stopped after chunk [0,25) at the owner's request; 25-50 resumes 21:00 (timer polyglot-think-resume)
+[2026-10-06 13:28:26]   qwen3.8-27b-q6-mtp: 25 exercises
+[2026-10-06 13:28:26]   qwen3.8-flash-next-iq2: 25 exercises
+[2026-10-06 21:00:07] === start: models qwen3.8-flash-next-iq2 qwen3.8-27b-q6-mtp, chunks 25:50, hard end 2026-10-08 09:00:07
+[2026-10-06 21:00:07] --- qwen3.8-flash-next-iq2 [25,50)
+[2026-10-06 21:00:29] qwen3.8-flash-next-iq2: preflight OK -- {"model": "qwen3.8-flash-next-iq2", "wall_s": 21.8, "completion_tokens": 328, "reasoning_chars": 751, "content_chars": 339, "gen_tok_s": 18.24, "prefill_tok_s": 20.28, "finish": "stop", "ok": true}
+[2026-10-07 05:14:06] === stopped at the owner's request during flash-next [25,50) (exercise 31 java/rational-numbers in progress, not scored); cpp/meetup hit a 600s client-timeout retry loop (26223s)
+[2026-10-07 05:14:06]   qwen3.8-27b-q6-mtp: 25 exercises
+[2026-10-07 05:14:07]   qwen3.8-flash-next-iq2: 31 exercises

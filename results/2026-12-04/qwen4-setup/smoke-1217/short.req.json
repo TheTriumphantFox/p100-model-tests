@@ -1,0 +1,11 @@
+{
+  "model": "qwen4-35b-a3b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "In two sentences: why does a GFCI trip when current leaks to ground?"
+    }
+  ],
+  "max_tokens": 1500,
+  "reasoning_effort": "low"
+}

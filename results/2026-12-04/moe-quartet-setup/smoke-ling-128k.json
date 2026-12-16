@@ -1,0 +1,86 @@
+[
+ {
+  "test": "arith",
+  "ok": true,
+  "wall_s": 3.9,
+  "prompt_tokens": 36,
+  "prefill_tok_s": 26.6,
+  "gen_tokens": 41,
+  "decode_tok_s": 15.6,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 44,
+  "answer": "391",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "code",
+  "ok": true,
+  "wall_s": 8.8,
+  "prompt_tokens": 32,
+  "prefill_tok_s": 27.4,
+  "gen_tokens": 157,
+  "decode_tok_s": 20.6,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 269,
+  "answer": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True\n```",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "tool_call",
+  "ok": true,
+  "wall_s": 6.3,
+  "prompt_tokens": 239,
+  "prefill_tok_s": 76.0,
+  "gen_tokens": 60,
+  "decode_tok_s": 19.3,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 135,
+  "answer": "Let me check the current weather in Springfield for you!\n",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Springfield\"}"
+    },
+    "id": "wbb7XxtJZpLF2VIjCbSAIDHhzquHktNf"
+   }
+  ],
+  "finish": "tool_calls"
+ },
+ {
+  "test": "vision",
+  "ok": true,
+  "wall_s": 6.2,
+  "prompt_tokens": 142,
+  "prefill_tok_s": 53.8,
+  "gen_tokens": 66,
+  "decode_tok_s": 18.7,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 177,
+  "answer": "On the left is a red circle, and the number on the right is 47.",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "needle_32k",
+  "ok": true,
+  "wall_s": 505.8,
+  "prompt_tokens": 59060,
+  "prefill_tok_s": 117.4,
+  "gen_tokens": 53,
+  "decode_tok_s": 18.7,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 152,
+  "answer": "6142",
+  "tool_calls": null,
+  "finish": "stop"
+ }
+]

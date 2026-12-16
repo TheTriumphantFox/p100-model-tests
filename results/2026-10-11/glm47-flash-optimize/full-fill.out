@@ -1,0 +1,1 @@
+{"label": "full-124k-b2048-ub1024", "depth": 126840, "prefill_tps": 37.7, "decode_tps": 8.02, "n_gen": 128, "peak_mib": [15768, 15783], "min_free_mib": [616, 601], "wall_s": 3377.3}

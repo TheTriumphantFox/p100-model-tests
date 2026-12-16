@@ -1,0 +1,122 @@
+=== THINKING ===
+We need 8-digit permutations of 1..8 divisible by 22, i.e., divisible by 2 and 11.
+
+Divisible by 2: last digit even (2,4,6,8).
+Divisible by 11: alternating sum divisible by 11. Sum of digits = 36. If S_odd positions (positions 1,3,5,7) sum = A, even positions sum = 36 - A. Alternating sum = A - (36-A) = 2A - 36 ≡ 0 mod 11 → 2A ≡ 36 mod 11 → 2A ≡ 3 mod 11 → A ≡ 3*6 = 18 ≡ 7 mod 11 (since 2*6=12≡1, inverse of 2 is 6). So A ≡ 7 mod 11. A ranges from 1+2+3+4=10 to 5+6+7+8=26. So A = 18? 18 mod 11 = 7. Yes A=18. Also A=7 too small, A=29 too big. So A = 18.
+
+So we need partitions of {1..8} into two sets of 4 each, with odd-position set summing 18, and last digit (position 8, even position) even.
+
+Count: choose 4-subset for odd positions summing 18; the remaining 4 go to even positions. Then arrange odd positions in 4! ways, even positions 4! ways, but last digit must be even.
+
+Number of 4-subsets of {1..8} with sum 18: Let's count. Total sum 36, so complement also sums 18. Number of 4-subsets summing 18: known to be 8? Let's compute.
+
+4-subsets of 1..8 with sum 18. Let's enumerate.
+
+Subsets of size 4 from 1-8, sum 18. Total number of 4-subsets = 70; sums range 10..26, symmetric around 18. Number with sum 18 is the max. Let's count.
+
+Let me enumerate systematically. Choose a<b<c<d, sum 18.
+
+Start a=1: b+c+d = 17 with 2≤b<c<d≤8.
+ b=2: c+d=15, c<d≤8, c>2: (7,8) → c=7,d=8 valid. Also c=7 only? c+d=15 with c<d≤8: (7,8). c must be >2. So {1,2,7,8}.
+ b=3: c+d=14, c>3, d≤8: (6,8) → c=6,d=8; (7,7) no. So {1,3,6,8}. Also c+d=14 with c=5,d=9 invalid. So {1,3,6,8}.
+ b=4: c+d=13, c>4: (5,8),(6,7) → {1,4,5,8}, {1,4,6,7}.
+ b=5: c+d=12, c>5: c≥6: (6,6) no... c=6,d=6 invalid. Hmm c+d=12 with 5<c<d≤8: (4,8) no c must >5. c=6,d=6 invalid; c=5 invalid. So none? Wait c could be 6, d=6 no. So none. Hmm but what about c=4? no c>b=5. So none.
+ Hmm, wait, c+d=12 with c<d, both >5, ≤8: options (6,6) invalid. So none.
+ a=1 done: {1,2,7,8},{1,3,6,8},{1,4,5,8},{1,4,6,7}. Also check b=2 with c+d=15: (7,8) only. b=3: c+d=14: (6,8) and (7,7) no. So 4 subsets.
+
+Hmm wait, also a=1, b=2: c+d=15: c=7,d=8. Yes.
+
+a=2: b+c+d=16, 3≤b<c<d≤8.
+ b=3: c+d=13, c>3: (5,8),(6,7) → {2,3,5,8},{2,3,6,7}.
+ b=4: c+d=12, c>4: (5,7) → {2,4,5,7}; (4,8) no c>4 so c=5,d=7; c=6,d=6 no. So {2,4,5,7}.
+ Hmm also c+d=12 with c=4? no. So one.
+ b=5: c+d=11, c>5: c≥6: (6,5) no; need c<d, c>5: c=6,d=5 no. Hmm c+d=11 with 5<c<d≤8: none? c=6,d=5 no. Actually pairs: (3,8),(4,7),(5,6) — all have c ≤5. So none.
+ So a=2: 3 subsets.
+
+a=3: b+c+d=15, 4≤b<c<d≤8.
+ b=4: c+d=11, c>4: (5,6) → {3,4,5,6}. c=3? no. Also c+d=11: (3,8) no. So {3,4,5,6}. Hmm also (4,7) no c>4 → c=5,d=6 only? c+d=11 with c>4: c=5,d=6. Yes.
+ Wait c+d=11: pairs (5,6) only with c>4 and d≤8? c=4 not allowed (c>b=4). So yes one.
+ b=5: c+d=10, c>5: c≥6: (6,4) no. pairs: (4,6),(3,7),(2,8) — none with c>5 except... c=6,d=4 no. Hmm c+d=10 with 5<c<d≤8: c=6,d=4 invalid. So none. Hmm wait c=6,d=4 no. So none.
+ Hmm, but c could be 6 and d=4 — no. So none.
+ a=3: 1 subset.
+
+a=4: b+c+d=14 with 5≤b<c<d≤8: min b+c+d=5+6+7=18>14. None.
+
+Total: 4+3+1 = 8 subsets. Good, 8 subsets.
+
+Now for each subset assignment, count arrangements. Odd positions: 4 positions with the chosen subset, 4! = 24 arrangements. Even positions: 4 positions with complement set; position 8 must be even digit.
+
+Wait, but we also need the constraint that position 8 digit is even. The even-position set is the complement of the odd-position set. Among the 4 even positions (2,4,6,8), we need position 8 to hold an even digit.
+
+For each 4-subset T (complement, the even-position set), the number of even digits in T: we need at least one even digit. Number of arrangements: (number of even digits in T) × 3! for the rest? Actually: choose digit for position 8: must be even, from T: k choices where k = number of even digits in T. Then remaining 3 digits in positions 2,4,6: 3! = 6. So 6k.
+
+Total N = 24 × sum over the 8 subsets T (complements) of 6k(T) = 24*6* sum k = 144 * sum k.
+
+Note sum over the 8 subsets S of k(complement). Complement of S has 4 digits; number of even digits in complement = 4 - (number of even digits in S). Even digits are 2,4,6,8 (4 of them), odd 1,3,5,7.
+
+So sum over 8 subsets S of (4 - e(S)) where e(S) = number of even digits in S.
+
+Sum of 4 over 8 subsets = 32. Need sum of e(S) over the 8 subsets.
+
+List the 8 subsets:
+1. {1,2,7,8}: evens: 2,8 → e=2
+2. {1,3,6,8}: 6,8 → e=2
+3. {1,4,5,8}: 4,8 → e=2
+4. {1,4,6,7}: 4,6 → e=2
+5. {2,3,5,8}: 2,8 → e=2
+6. {2,3,6,7}: 2,6 → e=2
+7. {2,4,5,7}: 2,4 → e=2
+8. {3,4,5,6}: 4,6 → e=2
+
+All e=2! Sum = 16. So sum k = 32 - 16 = 16.
+
+N = 144 * 16 = 2304.
+
+Hmm, let's double check: each subset has exactly 2 even and 2 odd digits, sum 18. Interesting.
+
+So N = 2304. Difference from 2025: 2304 - 2025 = 279.
+
+Let me verify count more carefully with alternative reasoning. Total count: number of permutations with odd-position sum 18 = 8 subsets × 4! × 4! = 8×24×24 = 4608. Among these, need last digit even. By symmetry-ish, probability last digit even... Let's compute directly: for each subset pair, count.
+
+Actually let's verify: with even-position set T having k even digits, count of valid arrangements = 6k (as computed: choose position 8 from k even digits, then arrange remaining 3 digits of T in positions 2,4,6 in 3! ways). Total even-position arrangements = 24. So fraction k/4.
+
+Sum over 8 subsets: 24 × sum(6k) = 24 × 6 × 16 = 2304. Yes.
+
+So answer 279.
+
+Double-check divisibility by 11 condition: alternating sum from left: d1 - d2 + d3 - d4 + d5 - d6 + d7 - d8. Sum of odd positions = A, even = 36 - A. Alternating = A - (36 - A) = 2A - 36. Need ≡ 0 mod 11: 2A - 36 ≡ 0 → 2A ≡ 36 ≡ 3 mod 11 → A ≡ 7 mod 11 (multiply by 6: A ≡ 18 ≡ 7). A between 10 and 26, A ≡ 7 mod 11: A = 18 (18 mod 11 = 7). Also A = 29 out of range, A=7 out. So A=18. Good.
+
+Answer: 279.
+
+=== ANSWER ===
+## Setting Up
+
+We need permutations of $1,\dots,8$ divisible by $22 = 2 \cdot 11$.
+
+**Divisibility by 11.** Let $A$ be the sum of the digits in odd positions. The even positions sum to $36-A$, so the alternating sum is
+$$A - (36-A) = 2A - 36 \equiv 0 \pmod{11} \implies 2A \equiv 3 \pmod{11} \implies A \equiv 7 \pmod{11}.$$
+Since $10 \le A \le 26$, the only possibility is $A = 18$.
+
+**Divisibility by 2.** The last digit (position 8, an even position) must be even.
+
+## Counting
+
+First, find the 4-element subsets of $\{1,\dots,8\}$ with sum $18$:
+
+$$\{1,2,7,8\},\ \{1,3,6,8\},\ \{1,4,5,8\},\ \{1,4,6,7\},$$
+$$\{2,3,5,8\},\ \{2,3,6,7\},\ \{2,4,5,7\},\ \{3,4,5,6\}.$$
+
+That's **8** subsets — and note each contains exactly **two even** and **two odd** digits.
+
+For each such subset $S$ (odd positions), the complementary set $T$ occupies the even positions $\{2,4,6,8\}$, and position 8 must receive an even digit.
+
+- Odd positions: $4! = 24$ arrangements.
+- Even positions: choose the digit for position 8 from the even digits of $T$ (there are $k$ of them), then arrange the rest: $k \cdot 3! = 6k$.
+
+Here $k = 4 - e(S)$ where $e(S)=2$ always, so $k = 2$ for all 8 subsets.
+
+$$N = 8 \times 24 \times (2 \cdot 6) = 8 \times 24 \times 12 = 2304.$$
+
+## Answer
+
+$$N - 2025 = 2304 - 2025 = \boxed{279}$$

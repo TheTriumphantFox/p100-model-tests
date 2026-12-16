@@ -1,0 +1,11 @@
+{
+  "model": "qwen4-35b-a3b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Write a Python function is_prime(n) and nothing else."
+    }
+  ],
+  "max_tokens": 1500,
+  "reasoning_effort": "low"
+}

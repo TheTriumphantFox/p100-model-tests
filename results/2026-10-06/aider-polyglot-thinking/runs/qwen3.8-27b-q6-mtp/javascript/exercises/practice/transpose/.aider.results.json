@@ -1,0 +1,35 @@
+{
+    "testdir": "/run/runs/qwen3.8-27b-q6-mtp/javascript/exercises/practice/transpose",
+    "testcase": "transpose",
+    "model": "openai/qwen3.8-27b-q6-mtp",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 275.5142230987549,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 4559,
+    "completion_tokens": 6330,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "d4b5797151db110675f884a98244fcbe31a4da07"
+        ],
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "655230cc0f2ce651209c7d97056ad943af364b74"
+        ]
+    ]
+}

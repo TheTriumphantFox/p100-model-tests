@@ -1,0 +1,7 @@
+bogus effort -> 500 {"error":{"code":500,"message":"\n------------\nWhile executing CallExpression at line 9, column 32 in source:\n..._map -%}↵            {{- raise_exception(\"Un
+{'effort': 'low', 'rep': 0, 'completion_tokens': 3126, 'reasoning_chars': 7937, 'answer_chars': 1117, 'wall_s': 116.5, 'decode_tps': 27.0, 'finish': 'stop', 'error': None}
+{'effort': 'low', 'rep': 1, 'completion_tokens': 2478, 'reasoning_chars': 6704, 'answer_chars': 875, 'wall_s': 91.8, 'decode_tps': 27.0, 'finish': 'stop', 'error': None}
+{'effort': 'medium', 'rep': 0, 'completion_tokens': 6000, 'reasoning_chars': 18068, 'answer_chars': 0, 'wall_s': 224.2, 'decode_tps': 26.9, 'finish': 'length', 'error': None}
+{'effort': 'medium', 'rep': 1, 'completion_tokens': 4181, 'reasoning_chars': 11532, 'answer_chars': 1178, 'wall_s': 155.4, 'decode_tps': 26.9, 'finish': 'stop', 'error': None}
+{'effort': 'high', 'rep': 0, 'completion_tokens': 6000, 'reasoning_chars': 17962, 'answer_chars': 0, 'wall_s': 224.3, 'decode_tps': 26.8, 'finish': 'length', 'error': None}
+{'effort': 'high', 'rep': 1, 'completion_tokens': 6000, 'reasoning_chars': 18741, 'answer_chars': 0, 'wall_s': 223.6, 'decode_tps': 26.8, 'finish': 'length', 'error': None}

@@ -1,0 +1,13 @@
+ggml_cuda_init: found 2 CUDA devices (Total VRAM: 32538 MiB):
+  Device 0: Tesla P100-PCIE-16GB, compute capability 6.0, VMM: yes, VRAM: 16269 MiB
+  Device 1: Tesla P100-PCIE-16GB, compute capability 6.0, VMM: yes, VRAM: 16269 MiB
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 681.21 MiB on device 0: cudaMalloc failed: out of memory
+ggml_gallocr_reserve_n_impl: failed to allocate CUDA0 buffer of size 714301312
+graph_reserve: failed to allocate compute buffers
+| model                          |       size |     params | backend    | ngl |  fa | ts           |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | ------------ | --------------: | -------------------: |
+| inkling2_loop ?B Q8_0          |  16.41 GiB |    26.07 B | CUDA       |  99 |   1 | 1.00/1.00    |            tg64 |         18.03 ± 0.01 |
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 126.00 MiB on device 0: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 132120576
+llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache
+llama_bench: error: failed to create context with model '/home/hm/models/inkling-2-mini/Inkling-2-Mini-UD-Q4_K_XL.gguf'

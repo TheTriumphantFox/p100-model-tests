@@ -1,0 +1,27 @@
+[2026-10-06 16:10:49] model=openai/qwen3.8-27b-q6-mtp range=[0,25) deadline=00:39:22 est=420s/exercise
+[2026-10-06 16:12:07] #  0 PASS [True] javascript/exercises/practice/zipper 78s tok=2259
+[2026-10-06 16:17:07] #  1 PASS [False, True] java/exercises/practice/rest-api 300s tok=8944
+[2026-10-06 16:20:44] #  2 PASS [True] go/exercises/practice/pov 218s tok=5115
+[2026-10-06 16:28:39] #  3 PASS [False, True] python/exercises/practice/sgf-parsing 475s tok=14360
+[2026-10-06 16:31:32] #  4 PASS [False, True] rust/exercises/practice/wordy 173s tok=3392
+[2026-10-06 16:36:07] #  5 PASS [False, True] cpp/exercises/practice/queen-attack 275s tok=4669
+[2026-10-06 16:36:36] #  6 PASS [True] javascript/exercises/practice/triangle 29s tok=869
+[2026-10-06 16:40:41] #  7 fail [False, False] java/exercises/practice/bowling 245s tok=7181
+[2026-10-06 16:42:33] #  8 fail [False, False] go/exercises/practice/palindrome-products 111s tok=1864
+[2026-10-06 16:46:03] #  9 PASS [False, True] python/exercises/practice/dominoes 210s tok=6615
+[2026-10-06 16:53:05] # 10 PASS [False, True] rust/exercises/practice/doubly-linked-list 421s tok=12424
+[2026-10-06 16:57:41] # 11 PASS [False, True] javascript/exercises/practice/transpose 277s tok=6330
+[2026-10-06 16:59:45] # 12 PASS [True] java/exercises/practice/react 124s tok=3736
+[2026-10-06 17:05:53] # 13 PASS [False, True] cpp/exercises/practice/robot-name 368s tok=6964
+[2026-10-06 17:06:44] # 14 PASS [True] go/exercises/practice/crypto-square 51s tok=1499
+[2026-10-06 17:08:18] # 15 fail [False, False] javascript/exercises/practice/resistor-color-trio 94s tok=2587
+[2026-10-06 17:09:24] # 16 PASS [True] python/exercises/practice/food-chain 66s tok=2158
+[2026-10-06 17:10:20] # 17 PASS [True] java/exercises/practice/bottle-song 57s tok=1865
+[2026-10-06 17:11:27] # 18 fail [False, False] rust/exercises/practice/accumulate 67s tok=1176
+[2026-10-06 17:14:30] # 19 PASS [False, True] go/exercises/practice/book-store 182s tok=4252
+[2026-10-06 17:19:50] # 20 fail [False, False] javascript/exercises/practice/two-bucket 320s tok=9780
+[2026-10-06 17:23:28] # 21 PASS [True] java/exercises/practice/ledger 218s tok=5834
+[2026-10-06 17:25:43] # 22 PASS [False, True] cpp/exercises/practice/diamond 136s tok=2966
+[2026-10-06 17:26:53] # 23 PASS [False, True] python/exercises/practice/grade-school 69s tok=1778
+[2026-10-06 17:28:20] # 24 PASS [False, True] javascript/exercises/practice/palindrome-products 87s tok=2042
+[2026-10-06 17:28:20] done

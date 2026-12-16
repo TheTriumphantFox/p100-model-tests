@@ -1,0 +1,4 @@
+{"label": "b512-ub512-16k", "depth": 16248, "prefill_tps": 186.5, "decode_tps": 28.78, "n_gen": 128, "peak_mib": [15796, 15825], "min_free_mib": [588, 559], "wall_s": 91.8}
+{"label": "b2048-ub1024-16k", "depth": 16248, "prefill_tps": 205.6, "decode_tps": 28.92, "n_gen": 128, "peak_mib": [15652, 15671], "min_free_mib": [732, 713], "wall_s": 83.5}
+{"label": "b2048-ub512-16k", "depth": 16248, "prefill_tps": 186.5, "decode_tps": 28.77, "n_gen": 128, "peak_mib": [15796, 15825], "min_free_mib": [588, 559], "wall_s": 91.8}
+{"label": "full-124k-b2048-ub1024", "depth": 126840, "prefill_tps": 37.7, "decode_tps": 8.02, "n_gen": 128, "peak_mib": [15768, 15783], "min_free_mib": [616, 601], "wall_s": 3377.3}

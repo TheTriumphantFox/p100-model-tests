@@ -1,0 +1,35 @@
+{
+    "testdir": "/run/runs/qwen3.8-flash-next-iq2/python/exercises/practice/food-chain",
+    "testcase": "food-chain",
+    "model": "openai/qwen3.8-flash-next-iq2",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 219.8704149723053,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 5495,
+    "completion_tokens": 2933,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "7d2c5eb7258fbba53b946d67beeb57f617a79cfc"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "0d4a595376275cbf6ffa794fe5ea688f48a4682e"
+        ]
+    ]
+}

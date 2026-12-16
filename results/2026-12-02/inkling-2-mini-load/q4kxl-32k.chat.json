@@ -1,0 +1,70 @@
+[
+ {
+  "q": "What is 17 * 23? Answer with the number and one line of working.",
+  "content": "391\n17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3 = 340 + 51 = 391",
+  "reasoning": "The user asks: What is 17 * 23? Answer with the number and one line of working.\n\nNeed compute accurately. 17*23 = 17*20 + 17*3 = 340 + 51 = 391. Check alternative 23*17 = 23*10 + 23*7 =230+161=391. Need answer with number and one line of working. Should be concise. Maybe final: 391\n17 \u00d7 23 = 17 \u00d7 (20 + 3) = 340 + 51 = 391. That's number and one line of working. Ensure one line of working; maybe first line number then line working. User says answer with the number and one line of working. Could do:\n391\n17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3 = 340 + 51 = 391\nThis has number and one line. Good.",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 33,
+   "prompt_ms": 686.921,
+   "prompt_per_token_ms": 20.81578787878788,
+   "prompt_per_second": 48.040458800939255,
+   "predicted_n": 230,
+   "predicted_ms": 13389.91,
+   "predicted_per_token_ms": 58.47122270742358,
+   "predicted_per_second": 17.102430113421224
+  },
+  "wall": 14.1
+ },
+ {
+  "q": "Write a Python function that returns the n-th Fibonacci number iteratively.",
+  "content": "Here's an iterative implementation using a simple loop:\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Return the n-th Fibonacci number iteratively.\n\n    Convention: F(0) = 0, F(1) = 1, F(2) = 1, F(3) = 2, ...\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\n**How it works:**\n- We keep two variables, `a` and `b`, holding the current and next Fibonacci numbers.\n- Each iteration shifts the window forward: `a` becomes the old `b`, and `b` becomes the sum of the old `a` and `b`.\n- After `n` iterations, `a` holds the n-th Fibonacci number.\n\n**Examples:**\n\n```python\nprint(fibonacci(0))  # 0\nprint(fibonacci(1))  # 1\nprint(fibonacci(2))  # 1\nprint(fibonacci(10)) # 55\nprint(fibonacci(20)) # 6765\n```\n\n**Notes:**\n- Time complexity is O(n), with O(1) extra space \u2014 no recursion or stored list needed.\n- The values grow exponentially, but Python's arbitrary-precision integers handle this automatically (though large `n` will be slow due to big-number arithmetic).\n- If you use a convention where F(1) = 1 and F(2) = 1, the function above already matches that behavior for positive indices \u2014 it also adds F(0) = 0 as the standard mathematical extension.\n\nOne caveat: while this is efficient for the iteration count, if you need very large Fibonacci numbers, a fast exponentiation-by-squaring approach would be much faster \u2014 but for the iterative requirement, this is a clean, correct solution.",
+  "reasoning": "The user asks for a Python function that returns the n-th Fibonacci number iteratively. This is a straightforward coding request. Let me think about what needs to be covered:\n\n1. The function itself \u2014 iterative, not recursive\n2. How to define the Fibonacci sequence \u2014 typically F(0) = 0, F(1) = 1, or F(1) = 1, F(2) = 1\n3. Edge cases \u2014 negative n, n = 0\n4. A brief explanation\n\nLet me think about the n-th Fibonacci number convention. Common conventions:\n- F(0) = 0, F(1) = 1 (most mathematically standard)\n- F(1) = 1, F(2) = 1\n\nI'll use F(0) = 0, F(1) = 1 and note it, or I could handle it clearly.\n\nIterative approach:\n\n```python\ndef fibonacci(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n < 2:\n        return n\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n```\n\nThis works:\n- n=0 \u2192 0\n- n=1 \u2192 1\n- n=2 \u2192 a=0,b=1; loop once: a,b = 1,1; return 1 \u2713\n- n=3 \u2192 loop twice: (0,1) \u2192 (1,1) \u2192 (1,2); return 2 \u2713\n- n=4 \u2192 (1,2) \u2192 (2,3); wait let me redo:\n\nn=4: range(2, 5) \u2192 iterations for i=2,3,4 (3 iterations)\n- Start a=0,b=1\n- i=2: a,b = 1, 1\n- i=3: a,b = 1, 2\n- i=4: a,b = 2, 3\n- return 3 \u2713 (F(4) = 3 with F(0)=0)\n\nGood.\n\nAlternative approach with a simple loop counting:\n\n```python\ndef fibonacci(n):\n    if n < 0:\n        raise ValueError(...)\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\nCheck: n=0 \u2192 return 0 \u2713. n=1 \u2192 one iteration: a,b = 1, 1 \u2192 return 1 \u2713. n=2 \u2192 two iterations: (0,1)\u2192(1,1)\u2192(1,2), return 1 \u2713. n=3 \u2192 (1,2)\u2192(2,3), return 2 \u2713. This is cleaner. n=4 \u2192 (2,3)\u2192(3,5), return 3 \u2713.\n\nThis is cleaner and more elegant. I'll present this one.\n\nShould I use `range(n)` or handle n as int? Maybe mention type hints and docstring.\n\nEdge cases:\n- Negative n: raise ValueError (standard Fibonacci isn't defined for negative indices in this simple context; though mathematically there are extensions, raising is reasonable)\n- n = 0: return 0\n- n = 1: return 1\n\nFormat: A code block with the function, brief explanation, example usage, maybe a note about convention and complexity. Should be concise. Not overly long. Use markdown since this is code \u2014 appropriate for a chat interface rendering markdown.\n\nI could also mention the convention (F(0)=0, F(1)=1) and that if they prefer F(1)=1, F(2)=1 they can adjust.\n\nLength: keep it moderate \u2014 code plus short explanation and example. Maybe 150-250 words with code.",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 18,
+   "prompt_ms": 391.556,
+   "prompt_per_token_ms": 21.75311111111111,
+   "prompt_per_second": 45.97043590188887,
+   "predicted_n": 1377,
+   "predicted_ms": 105249.346,
+   "predicted_per_token_ms": 76.48935029069767,
+   "predicted_per_second": 13.073715441424214
+  },
+  "wall": 105.7
+ },
+ {
+  "q": "In two sentences, why does a GFCI outlet trip?",
+  "content": "A GFCI outlet trips when it senses an imbalance between current leaving on the hot conductor and returning on the neutral, meaning some current is leaking to ground or through a person. That leakage is treated as a shock hazard, so the outlet opens the circuit to disconnect power.",
+  "reasoning": "The user asks: \"In two sentences, why does a GFCI outlet trip?\" Need answer in two sentences. Need be accurate. GFCI = ground fault circuit interrupter. Trips due to imbalance between hot and neutral current indicating leakage to ground (fault) or person. It senses small current imbalance (typically 4-6 mA) and opens circuit to prevent shock. Need exactly two sentences. Avoid overclaim. Mention not every trip means wiring fault; can be moisture, damaged cord, load fault, imbalance. Need two sentences only. Ensure no extra sentences. Draft: \"A GFCI outlet trips when it senses an imbalance between the current going out on the hot conductor and returning on the neutral, meaning some current is leaking to ground or through a person. That leakage is treated as a shock/fire hazard, so the outlet quickly opens the circuit to disconnect power.\" That's two sentences. Good. Check punctuation: sentence 1 has comma, semicolon? It's one sentence with \"meaning\" clause. Fine. Need final only two sentences.",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 16,
+   "prompt_ms": 376.128,
+   "prompt_per_token_ms": 23.508,
+   "prompt_per_second": 42.53871022630594,
+   "predicted_n": 301,
+   "predicted_ms": 18143.873,
+   "predicted_per_token_ms": 60.47957666666667,
+   "predicted_per_second": 16.534507268652067
+  },
+  "wall": 18.6
+ },
+ {
+  "q": "List the planets of the solar system in order from the sun.",
+  "content": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+  "reasoning": "The user asks to list planets of solar system in order from the Sun. This is a factual astronomy question. Need answer concise. Need ensure order includes eight planets. Possibly mention dwarf planet Pluto not planet. Provide from closest to farthest: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. Keep simple. No need extra. Need be careful if user expects same language English. Respond in English. Could mention \"inward to outward\". Ensure no claim about Pluto. Final only.",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 16,
+   "prompt_ms": 367.562,
+   "prompt_per_token_ms": 22.972625,
+   "prompt_per_second": 43.530071117253684,
+   "predicted_n": 142,
+   "predicted_ms": 8213.894,
+   "predicted_per_token_ms": 58.25456737588652,
+   "predicted_per_second": 17.166035987316125
+  },
+  "wall": 8.6
+ }
+]

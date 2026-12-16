@@ -1,0 +1,35 @@
+{
+    "testdir": "/run/runs/qwen3.8-27b-q6-mtp/go/exercises/practice/palindrome-products",
+    "testcase": "palindrome-products",
+    "model": "openai/qwen3.8-27b-q6-mtp",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 111.08081102371216,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 3504,
+    "completion_tokens": 1864,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "1f12378f9d7c1ab44ddba5d60dcba1d673f4f7fd"
+        ],
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "f9cf1c1eb32535801d60d4f87272a9675bf29c77"
+        ]
+    ]
+}
