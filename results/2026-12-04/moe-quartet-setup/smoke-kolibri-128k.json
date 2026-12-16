@@ -1,0 +1,71 @@
+[
+ {
+  "test": "arith",
+  "ok": true,
+  "wall_s": 12.2,
+  "prompt_tokens": 66,
+  "prefill_tok_s": 53.2,
+  "gen_tokens": 347,
+  "decode_tok_s": 31.7,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 872,
+  "answer": "391",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "code",
+  "ok": true,
+  "wall_s": 39.9,
+  "prompt_tokens": 29,
+  "prefill_tok_s": 70.3,
+  "gen_tokens": 1245,
+  "decode_tok_s": 31.5,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 4247,
+  "answer": "```python\ndef is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "tool_call",
+  "ok": true,
+  "wall_s": 3.8,
+  "prompt_tokens": 198,
+  "prefill_tok_s": 100.2,
+  "gen_tokens": 59,
+  "decode_tok_s": 31.9,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 114,
+  "answer": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\n  \"city\": \"Springfield\"\n}"
+    },
+    "id": "PuTA31tnCKEKZXUgkCFiI07N5aWO9rWu"
+   }
+  ],
+  "finish": "tool_calls"
+ },
+ {
+  "test": "needle_32k",
+  "ok": true,
+  "wall_s": 317.6,
+  "prompt_tokens": 56470,
+  "prefill_tok_s": 179.7,
+  "gen_tokens": 97,
+  "decode_tok_s": 28.0,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 297,
+  "answer": "6142",
+  "tool_calls": null,
+  "finish": "stop"
+ }
+]

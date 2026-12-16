@@ -1,0 +1,11 @@
+A/B start 5:19 AM, config /home/hm/AI/Strata-0.2.28/terminal/strata-qwen4-35b-a3b-ud-q4_k_xl.json
+L1 loaded in 14 s; VRAM 14339 MiB 15353 MiB; MemAvailable 56.3 GiB
+L1 bench exit 0 5:42 AM; peak VRAM so far 14379 MiB 15405 MiB
+S1 loaded in 36 s; VRAM 13437 MiB 14789 MiB; MemAvailable 30.5 GiB
+S1 bench exit 0 5:52 AM; peak VRAM so far 13581 MiB 14879 MiB
+S2 loaded in 28 s; VRAM 13437 MiB 14789 MiB; MemAvailable 30.5 GiB
+S2 bench exit 0 5:59 AM; peak VRAM so far 13575 MiB 14873 MiB
+L2 loaded in 23 s; VRAM 14339 MiB 15353 MiB; MemAvailable 56.7 GiB
+L2 bench exit 0 6:16 AM; peak VRAM so far 14357 MiB 15405 MiB
+A/B done 6:16 AM
+restored: strata.service active 6:16 AM

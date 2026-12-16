@@ -1,0 +1,400 @@
+=== THINKING ===
+We need to count the number of permutations of the digits 1 through 8 (forming 8-digit numbers) that are divisible by 22.
+
+A number is divisible by 22 if and only if it's divisible by both 2 and 11.
+
+**Divisibility by 2:** The last digit must be even. So the last digit must be one of {2, 4, 6, 8}.
+
+**Divisibility by 11:** The alternating sum of digits must be divisible by 11.
+
+For an 8-digit number $d_1 d_2 d_3 d_4 d_5 d_6 d_7 d_8$, the alternating sum is:
+$$S = d_1 - d_2 + d_3 - d_4 + d_5 - d_6 + d_7 - d_8$$
+
+The sum of all digits 1 through 8 is 36.
+
+Let $O = d_1 + d_3 + d_5 + d_7$ (sum of digits in odd positions) and $E = d_2 + d_4 + d_6 + d_8$ (sum of digits in even positions).
+
+Then $O + E = 36$ and $S = O - E$.
+
+For divisibility by 11, we need $S \equiv 0 \pmod{11}$.
+
+$S = O - E = O - (36 - O) = 2O - 36$.
+
+So $2O - 36 \equiv 0 \pmod{11}$, which gives $2O \equiv 36 \equiv 3 \pmod{11}$.
+
+Since $2 \cdot 6 = 12 \equiv 1 \pmod{11}$, the inverse of 2 mod 11 is 6.
+
+$O \equiv 6 \cdot 3 = 18 \equiv 7 \pmod{11}$.
+
+Since $O$ is the sum of 4 distinct digits from {1,...,8}, we have $O \geq 1+2+3+4 = 10$ and $O \leq 5+6+7+8 = 26$.
+
+So $O$ can be 11, 18, or ... let me list: $O \equiv 7 \pmod{11}$ means $O = 7, 18, 29, ...$
+
+In range [10, 26], only $O = 18$ works.
+
+So we need the sum of digits in odd positions to equal 18.
+
+Now, we need:
+1. The digits in positions 1, 3, 5, 7 sum to 18.
+2. The last digit (position 8, which is an even position) is even.
+
+Wait, let me re-check. The digits in even positions (2, 4, 6, 8) sum to $36 - 18 = 18$ as well.
+
+So both the odd-position sum and even-position sum equal 18.
+
+Let me think about this differently. We need to:
+- Choose which 4 digits go in odd positions (1, 3, 5, 7) and which 4 go in even positions (2, 4, 6, 8).
+- Both sets must sum to 18.
+- The digit in position 8 must be even.
+
+First, let me find all ways to partition {1, 2, 3, 4, 5, 6, 7, 8} into two sets of 4, each summing to 18.
+
+Since the total is 36, each set sums to 18. Let me enumerate the 4-element subsets of {1,...,8} that sum to 18.
+
+Let me systematically list them. A 4-element subset $\{a, b, c, d\}$ with $a < b < c < d$ and $a+b+c+d = 18$:
+
+- Starting with 1: need three from {2,...,8} summing to 17.
+  - 1,2,c,d: c+d = 15, with 2 < c < d ≤ 8. c ≥ 3, d ≤ 8, so c ≤ 7 (since c < d ≤ 8). Possible: (7,8)→c=7,d=8 ✓. (6,9)→no. So: {1,2,7,8} ✓
+  - 1,3,c,d: c+d = 14, c ≥ 4, d ≤ 8. (6,8)✓, (5,9)→no, (7,7)→no. So: {1,3,6,8} ✓
+  - 1,4,c,d: c+d = 13, c ≥ 5, d ≤ 8. (5,8)✓, (6,7)✓. So: {1,4,5,8} ✓, {1,4,6,7} ✓
+  - 1,5,c,d: c+d = 12, c ≥ 6, d ≤ 8. (4,8)→c=4<5 no. (6,6)→no. Actually c ≥ 6: (6,6)→no. Wait: c > 5, d > c. c=6: d=6, no. c=5 is not > 5. Hmm, let me redo. We have 1,5,c,d with 5 < c < d. c+d=12. c≥6: (6,6)→no, so no valid.
+  
+  Actually wait, let me be more careful. With a < b < c < d:
+  - 1,5,c,d: need c+d=12, 5 < c < d ≤ 8. c=6: d=6, no. No valid.
+  
+  Hmm wait, c must be > 5, so c ≥ 6. If c = 6, d = 6, not valid (c < d). If c = 6, d = 6... no. So nothing.
+  
+  Actually let me recheck: 1,5,6,? → sum so far 12, need 6 more, but we already used 6. 1,5,6,7 = 19 ≠ 18. Hmm, I think I'm confusing myself.
+
+  Let me just be systematic. We need 4 distinct elements from {1,...,8} summing to 18.
+
+Let me enumerate more carefully:
+
+{1,2,7,8}: 1+2+7+8 = 18 ✓
+{1,3,6,8}: 1+3+6+8 = 18 ✓
+{1,3,7,?}: 1+3+7 = 11, need 7 more, but 7 already used. So {1,3,7,7} invalid.
+Wait, I should just be more careful.
+
+Let me list all 4-element subsets of {1,...,8} summing to 18.
+
+Total number of 4-element subsets is $\binom{8}{4} = 70$. Let me systematically find those with sum 18.
+
+If the smallest element is 1:
+  Remaining 3 elements from {2,...,8} sum to 17.
+  - If second element is 2: remaining 2 from {3,...,8} sum to 15.
+    - Pairs from {3,...,8} summing to 15: (7,8)✓. So {1,2,7,8}.
+  - If second element is 3: remaining 2 from {4,...,8} sum to 14.
+    - Pairs from {4,...,8} summing to 14: (6,8)✓. So {1,3,6,8}.
+  - If second element is 4: remaining 2 from {5,...,8} sum to 13.
+    - Pairs from {5,...,8} summing to 13: (5,8)✓, (6,7)✓. So {1,4,5,8}, {1,4,6,7}.
+  - If second element is 5: remaining 2 from {6,...,8} sum to 12.
+    - Pairs from {6,...,8} summing to 12: (4,8)→4 not available. Hmm, {6,7,8}: pairs summing to 12: none since min pair is 6+7=13. So no.
+    
+  Wait: {6,7,8}: we need 2 elements summing to 12. Available: {6,7,8}. Pairs: (6,7)=13, (6,8)=14, (7,8)=15. None equal 12. So no valid subset.
+
+If the smallest element is 2:
+  Remaining 3 from {3,...,8} sum to 16.
+  - Second element is 3: remaining 2 from {4,...,8} sum to 13.
+    - Pairs from {4,...,8} summing to 13: (5,8)✓, (6,7)✓. So {2,3,5,8}, {2,3,6,7}.
+  - Second element is 4: remaining 2 from {5,...,8} sum to 12.
+    - Pairs: (5,7)=12✓, (4,8)→4 not available. So {2,4,5,7}.
+    Wait: {5,8} = 13, {5,7} = 12✓, {6,8} = 14. So (5,7)✓. Also check {6,?}: nope. So {2,4,5,7}.
+    
+    Hmm wait: pairs from {5,6,7,8} summing to 12: (5,7)=12✓, (4,8)→4 not in set. What about (6,6)? No. So just {2,4,5,7}.
+    
+    Wait, actually I should also check (8,4) but 4 is not in {5,...,8}. So yes, just {2,4,5,7}.
+    
+  - Second element is 5: remaining 2 from {6,...,8} sum to 11.
+    - Pairs from {6,7,8}: (6,5)→no. Available pairs: (6,7)=13, (6,8)=14, (7,8)=15. None equal 11. No.
+
+If the smallest element is 3:
+  Remaining 3 from {4,...,8} sum to 15.
+  - Second element is 4: remaining 2 from {5,...,8} sum to 11.
+    - Pairs: (5,6)=11✓. So {3,4,5,6}.
+    - Also (3,8)→3 not available. So just {3,4,5,6}.
+  - Second element is 5: remaining 2 from {6,...,8} sum to 10.
+    - Pairs: (6,4)→no. (6,7)=13, (6,8)=14, (7,8)=15. None equal 10. No.
+
+If the smallest element is 4:
+  Minimum sum = 4+5+6+7 = 22 > 18. So no subsets.
+
+So the complete list of 4-element subsets summing to 18:
+1. {1, 2, 7, 8}
+2. {1, 3, 6, 8}
+3. {1, 4, 5, 8}
+4. {1, 4, 6, 7}
+5. {2, 3, 5, 8}
+6. {2, 3, 6, 7}
+7. {2, 4, 5, 7}
+8. {3, 4, 5, 6}
+
+Let me verify there are no others. The complement of each subset also sums to 18 (since total is 36). Let me check:
+- Complement of {1,2,7,8} = {3,4,5,6} → sum = 18 ✓ (this is #8)
+- Complement of {1,3,6,8} = {2,4,5,7} → sum = 18 ✓ (this is #7)
+- Complement of {1,4,5,8} = {2,3,6,7} → sum = 18 ✓ (this is #6)
+- Complement of {1,4,6,7} = {2,3,5,8} → sum = 18 ✓ (this is #5)
+
+So the 8 subsets pair up into 4 complementary pairs. Each partition of {1,...,8} into two 4-element sets summing to 18 corresponds to one of these 4 pairs.
+
+Now, for the number to be divisible by 22:
+- The 4 digits in odd positions {1,3,5,7} must be one of the subsets summing to 18.
+- The 4 digits in even positions {2,4,6,8} are the complement (also summing to 18).
+- Position 8 (which is even position) must have an even digit.
+
+Let me think about this more carefully.
+
+For each valid partition (set $A$ for odd positions, set $B$ for even positions), we need:
+- Arrange the 4 elements of $A$ in positions 1, 3, 5, 7: $4!$ ways.
+- Arrange the 4 elements of $B$ in positions 2, 4, 6, 8: but with the constraint that position 8 gets an even digit.
+
+Actually, let me think about this differently. Let's say $A$ goes to odd positions and $B$ goes to even positions.
+
+The number of arrangements = (ways to arrange $A$ in odd positions) × (ways to arrange $B$ in even positions with last digit even).
+
+For the even positions: we have 4 positions (2, 4, 6, 8) and 4 digits from set $B$. Position 8 must be even.
+
+Let me denote $e_B$ = number of even digits in set $B$. The even digits among {1,...,8} are {2, 4, 6, 8}.
+
+The number of valid arrangements in even positions = $e_B \cdot 3!$ (choose which even digit goes in position 8, then arrange the remaining 3 in positions 2, 4, 6).
+
+So for each partition, the count is $4! \cdot e_B \cdot 3!$ where $e_B$ is the number of even digits in $B$.
+
+But wait, we also have the case where $A$ and $B$ are swapped. Let me be more careful.
+
+For a partition $\{A, B\}$ where both sum to 18, we can either put $A$ in odd positions and $B$ in even, or $B$ in odd positions and $A$ in even. Both are valid for divisibility by 11.
+
+So for each partition $\{A, B\}$, the total count of valid numbers is:
+- $A$ in odd positions, $B$ in even: $4! \cdot e_B \cdot 3!$
+- $B$ in odd positions, $A$ in even: $4! \cdot e_A \cdot 3!$
+
+Total: $4! \cdot 3! \cdot (e_A + e_B) = 24 \cdot 6 \cdot (e_A + e_B) = 144 \cdot (e_A + e_B)$.
+
+Now, $e_A + e_B$ = total number of even digits in {1,...,8} = 4 (since all even digits are distributed between $A$ and $B$).
+
+Wait, that's always 4! So for every partition, the total count is $144 \cdot 4 = 576$.
+
+And there are 4 partitions (complementary pairs), so the total $N = 4 \cdot 576 = 2304$.
+
+Wait, but I need to double-check this. Let me reconsider.
+
+Actually, I realize I need to be more careful. The 8 subsets I listed represent all possible choices for the odd-position set. But since each partition is counted twice (once as $A$ for odd and once as $B$ for odd), there are only 4 distinct partitions.
+
+For each partition, I can assign either subset to odd positions. So there are $4 \times 2 = 8$ ways to choose which set goes to odd positions, corresponding to the 8 subsets.
+
+For a specific assignment (say set $A$ to odd positions, set $B$ to even positions):
+- Arrangements in odd positions: $4!$
+- Arrangements in even positions with position 8 even: need to count even digits in $B$.
+
+Let me compute $e_B$ for each of the 8 subsets placed in even positions:
+
+1. Even positions get $B = \{3,4,5,6\}$ (complement of {1,2,7,8}): even digits = {4,6}, so $e_B = 2$.
+   Count: $4! \cdot 2 \cdot 3! = 24 \cdot 2 \cdot 6 = 288$
+
+2. Even positions get $B = \{2,4,5,7\}$ (complement of {1,3,6,8}): even digits = {2,4}, so $e_B = 2$.
+   Count: $24 \cdot 2 \cdot 6 = 288$
+
+3. Even positions get $B = \{2,3,6,7\}$ (complement of {1,4,5,8}): even digits = {2,6}, so $e_B = 2$.
+   Count: $24 \cdot 2 \cdot 6 = 288$
+
+4. Even positions get $B = \{2,3,5,8\}$ (complement of {1,4,6,7}): even digits = {2,8}, so $e_B = 2$.
+   Count: $24 \cdot 2 \cdot 6 = 288$
+
+5. Even positions get $B = \{1,4,6,7\}$ (complement of {2,3,5,8}): even digits = {4,6}, so $e_B = 2$.
+   Count: $24 \cdot 2 \cdot 6 = 288$
+
+6. Even positions get $B = \{1,4,5,8\}$ (complement of {2,3,6,7}): even digits = {4,8}, so $e_B = 2$.
+   Count: $24 \cdot 2 \cdot 6 = 288$
+
+7. Even positions get $B = \{1,3,6,8\}$ (complement of {2,4,5,7}): even digits = {6,8}, so $e_B = 2$.
+   Count: $24 \cdot 2 \cdot 6 = 288$
+
+8. Even positions get $B = \{1,2,7,8\}$ (complement of {3,4,5,6}): even digits = {2,8}, so $e_B = 2$.
+   Count: $24 \cdot 2 \cdot 6 = 288$
+
+Interesting! Every case gives $e_B = 2$.
+
+Wait, is this a coincidence? Let me check: each 4-element subset of {1,...,8} that sums to 18. The even digits are {2,4,6,8} and odd digits are {1,3,5,7}.
+
+For a subset summing to 18 (which is even), it must contain an even number of odd digits (since the sum of the subset is even, and the sum of odd digits in the subset must be even for the total to be even... actually, let me think again).
+
+The sum of even digits in the subset + sum of odd digits in the subset = 18.
+
+The sum of the odd digits in the subset has the same parity as the number of odd digits. The sum of even digits is always even. So 18 = (even) + (sum of odd digits), meaning sum of odd digits is even, meaning the number of odd digits is even.
+
+So each subset has 0, 2, or 4 odd digits.
+
+If 0 odd digits: all 4 digits are even → subset = {2,4,6,8}, sum = 20 ≠ 18. Not valid.
+If 4 odd digits: all 4 digits are odd → subset = {1,3,5,7}, sum = 16 ≠ 18. Not valid.
+So each subset has exactly 2 odd digits and 2 even digits.
+
+This means both $A$ and $B$ have exactly 2 even digits each. So indeed $e_B = 2$ for every case, confirming our calculation.
+
+Therefore, $N = 8 \cdot 288 = 2304$.
+
+The difference between $N$ and 2025 is $2304 - 2025 = 279$.
+
+Wait, let me double-check this calculation.
+
+$N = 8 \cdot 4! \cdot 2 \cdot 3! = 8 \cdot 24 \cdot 2 \cdot 6 = 8 \cdot 288 = 2304$.
+
+Hmm, but let me verify this is correct by checking the logic once more.
+
+We need 8-digit numbers using digits 1-8 exactly once, divisible by 22.
+
+Divisible by 2: last digit is even.
+Divisible by 11: alternating digit sum divisible by 11.
+
+For divisibility by 11, we showed the sum of digits in odd positions must be 18 (and hence sum in even positions is also 18).
+
+The number of such arrangements:
+- Choose which 4 digits go to odd positions: must be one of the 8 subsets summing to 18.
+- Arrange those 4 digits in the 4 odd positions: $4!$ ways.
+- The remaining 4 digits go to even positions.
+- Choose which digit goes in position 8 (must be even): there are 2 choices (since the even-position set has exactly 2 even digits).
+- Arrange remaining 3 digits in positions 2, 4, 6: $3!$ ways.
+
+Total: $8 \cdot 4! \cdot 2 \cdot 3! = 8 \cdot 24 \cdot 2 \cdot 6 = 2304$.
+
+So $N = 2304$ and $N - 2025 = 279$.
+
+Hmm wait, but I should double-check whether the problem asks for $N - 2025$ or the "difference between N and 2025". The difference is $|N - 2025| = |2304 - 2025| = 279$.
+
+Actually, let me reconsider whether I've correctly enumerated all subsets. Let me recount.
+
+4-element subsets of {1,2,3,4,5,6,7,8} with sum 18:
+
+{1,2,7,8}: 18 ✓
+{1,3,6,8}: 18 ✓
+{1,4,5,8}: 18 ✓
+{1,4,6,7}: 18 ✓
+{2,3,5,8}: 18 ✓
+{2,3,6,7}: 18 ✓
+{2,4,5,7}: 18 ✓
+{3,4,5,6}: 18 ✓
+
+Let me verify I haven't missed any. 
+
+What about {1,2,6,9}? No, 9 is not available.
+{1,3,5,9}? No.
+{1,5,6,6}? No, repeated.
+
+I think my enumeration is correct. Let me count differently. The possible number of even digits in the subset is 2 (as argued). So we choose 2 from {2,4,6,8} and 2 from {1,3,5,7}.
+
+Choosing 2 even from {2,4,6,8}: $\binom{4}{2} = 6$ ways.
+Choosing 2 odd from {1,3,5,7}: $\binom{4}{2} = 6$ ways.
+Total: 36 subsets with 2 even and 2 odd digits.
+
+Among these 36, how many sum to 18?
+
+The sum of 2 chosen even digits + sum of 2 chosen odd digits = 18.
+
+Possible sums of 2 from {2,4,6,8}: 2+4=6, 2+6=8, 2+8=10, 4+6=10, 4+8=12, 6+8=14.
+Possible sums of 2 from {1,3,5,7}: 1+3=4, 1+5=6, 1+7=8, 3+5=8, 3+7=10, 5+7=12.
+
+We need even_sum + odd_sum = 18.
+
+Even sums: 6, 8, 10, 10, 12, 14
+Odd sums: 4, 6, 8, 8, 10, 12
+
+Pairs summing to 18:
+- Even sum = 6, odd sum = 12: 1 way × 1 way = 1
+- Even sum = 8, odd sum = 10: 1 way × 1 way = 1
+- Even sum = 10, odd sum = 8: 2 ways × 2 ways = 4
+- Even sum = 12, odd sum = 6: 1 way × 1 way = 1
+- Even sum = 14, odd sum = 4: 1 way × 1 way = 1
+
+Wait, let me recount.
+
+Even pairs and their sums:
+{2,4}: 6
+{2,6}: 8
+{2,8}: 10
+{4,6}: 10
+{4,8}: 12
+{6,8}: 14
+
+Odd pairs and their sums:
+{1,3}: 4
+{1,5}: 6
+{1,7}: 8
+{3,5}: 8
+{3,7}: 10
+{5,7}: 12
+
+Pairs where even_sum + odd_sum = 18:
+- even_sum = 6 (1 pair), odd_sum = 12 (1 pair: {5,7}): 1×1 = 1
+- even_sum = 8 (1 pair: {2,6}), odd_sum = 10 (1 pair: {3,7}): 1×1 = 1
+- even_sum = 10 (2 pairs: {2,8}, {4,6}), odd_sum = 8 (2 pairs: {1,7}, {3,5}): 2×2 = 4
+- even_sum = 12 (1 pair: {4,8}), odd_sum = 6 (1 pair: {1,5}): 1×1 = 1
+- even_sum = 14 (1 pair: {6,8}), odd_sum = 4 (1 pair: {1,3}): 1×1 = 1
+
+Total: 1 + 1 + 4 + 1 + 1 = 8. ✓
+
+Great, so there are indeed 8 such subsets, confirming my enumeration.
+
+Now let me verify each of the 8 subsets has exactly 2 even digits:
+1. {1,2,7,8}: even digits are 2,8 → 2 even digits ✓
+2. {1,3,6,8}: even digits are 6,8 → 2 even digits ✓
+3. {1,4,5,8}: even digits are 4,8 → 2 even digits ✓
+4. {1,4,6,7}: even digits are 4,6 → 2 even digits ✓
+5. {2,3,5,8}: even digits are 2,8 → 2 even digits ✓
+6. {2,3,6,7}: even digits are 2,6 → 2 even digits ✓
+7. {2,4,5,7}: even digits are 2,4 → 2 even digits ✓
+8. {3,4,5,6}: even digits are 4,6 → 2 even digits ✓
+
+All confirmed. And the complements also have 2 even digits each.
+
+So $N = 8 \times 24 \times 2 \times 6 = 2304$.
+
+$N - 2025 = 2304 - 2025 = 279$.
+
+The answer is $\boxed{279}$.
+
+Wait, let me just triple-check the computation $8 \cdot 24 \cdot 2 \cdot 6$:
+$8 \cdot 24 = 192$
+$192 \cdot 2 = 384$
+$384 \cdot 6 = 2304$
+
+Yes, $N = 2304$.
+
+$2304 - 2025 = 279$.
+
+The answer is 279.
+
+=== ANSWER ===
+Looking at this problem, I need to count 8-digit permutations of {1,2,...,8} divisible by 22, meaning divisible by both 2 and 11.
+
+## Setting Up the Divisibility Conditions
+
+**Divisibility by 2:** The last digit must be even (one of {2, 4, 6, 8}).
+
+**Divisibility by 11:** The alternating sum $S = d_1 - d_2 + d_3 - d_4 + d_5 - d_6 + d_7 - d_8$ must be divisible by 11.
+
+Let $O$ = sum of digits in odd positions and $E$ = sum in even positions. Since $O + E = 36$ and $S = 2O - 36$, I need $2O - 36 \equiv 0 \pmod{11}$, giving $O \equiv 7 \pmod{11}$.
+
+Since $10 \leq O \leq 26$, the only solution is **$O = 18$** (and $E = 18$).
+
+## Finding Valid Partitions
+
+I need 4-element subsets of {1,...,8} summing to 18. Since the sum is even, each subset must contain an even number of odd digits. Checking: 0 or 4 odd digits are impossible (would give sums 20 or 16), so **each subset has exactly 2 even and 2 odd digits**.
+
+Systematically enumerating, I find **8 subsets** summing to 18:
+$$\{1,2,7,8\},\ \{1,3,6,8\},\ \{1,4,5,8\},\ \{1,4,6,7\},\ \{2,3,5,8\},\ \{2,3,6,7\},\ \{2,4,5,7\},\ \{3,4,5,6\}$$
+
+## Counting Valid Arrangements
+
+For each of the 8 choices of digits for odd positions:
+- **Odd positions (1,3,5,7):** Arrange the 4 chosen digits in $4! = 24$ ways.
+- **Even positions (2,4,6,8):** The complement set has exactly **2 even digits** (verified for all cases).
+  - Position 8 must be even: **2 choices**
+  - Remaining 3 digits in positions 2, 4, 6: $3! = 6$ ways
+
+**Count per partition choice:** $24 \times 2 \times 6 = 288$
+
+## Computing N
+
+$$N = 8 \times 288 = 2304$$
+
+## Final Answer
+
+$$N - 2025 = 2304 - 2025 = \boxed{279}$$

@@ -1,0 +1,4 @@
+{"model": "qwen3.8-flash-next-iq2", "wall_s": 19.9, "completion_tokens": 328, "reasoning_chars": 751, "content_chars": 339, "gen_tok_s": 18.38, "prefill_tok_s": 20.57, "finish": "stop", "ok": true}
+{"model": "qwen3.8-flash-next-iq2", "wall_s": 16.9, "completion_tokens": 328, "reasoning_chars": 751, "content_chars": 339, "gen_tok_s": 19.64, "prefill_tok_s": 22.55, "finish": "stop", "ok": true}
+{"model": "qwen3.8-27b-q6-mtp", "wall_s": 29.4, "completion_tokens": 485, "reasoning_chars": 1078, "content_chars": 339, "gen_tok_s": 36.35, "prefill_tok_s": 47.7, "finish": "stop", "ok": true}
+{"model": "qwen3.8-flash-next-iq2", "wall_s": 21.8, "completion_tokens": 328, "reasoning_chars": 751, "content_chars": 339, "gen_tok_s": 18.24, "prefill_tok_s": 20.28, "finish": "stop", "ok": true}

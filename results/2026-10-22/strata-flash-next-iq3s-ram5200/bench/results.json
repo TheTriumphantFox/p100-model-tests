@@ -1,0 +1,166 @@
+[
+  {
+    "label": "warmup",
+    "expected_prompt_tokens": null,
+    "request_sha256": "b63e57873441a996a529b246a66cf12de70a7c671777f99329354d5c195f788f",
+    "client_ttft_s": 0.4400790419999794,
+    "client_elapsed_s": 0.5446656300000541,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 19,
+      "completion_tokens": 2,
+      "total_tokens": 21,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "engine": {
+      "projection": null,
+      "time": 1792716902.1128216,
+      "duration_s": 0.5,
+      "finish": "stop",
+      "prompt_tokens": 19,
+      "reused": 0,
+      "output_tokens": 2,
+      "prompt_total": 19,
+      "prompt_read": 19,
+      "reasoning_recoveries": 0,
+      "reasoning_repeat_coverage": 0.0,
+      "engine_generated": 2,
+      "prompt_ms": 394.7,
+      "decode_ms": 148.1,
+      "decode_tok_s": 13.5,
+      "hit_rate": 0.581,
+      "pcie_share": 0.135,
+      "ram_blobs": 0,
+      "file_blobs": 0,
+      "file_mb": 0,
+      "drafts_offered": 3,
+      "drafts_accepted": 3
+    },
+    "text": "READY"
+  },
+  {
+    "label": "tokens-127736-run-1",
+    "expected_prompt_tokens": 127736,
+    "request_sha256": "701d8b2e58b3f93154f32b842895b3d31e1cbc4cb9e19c434e0f5425f5dea934",
+    "client_ttft_s": 338.69471565799995,
+    "client_elapsed_s": 345.80078095399995,
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 127736,
+      "completion_tokens": 256,
+      "total_tokens": 127992,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "engine": {
+      "projection": null,
+      "time": 1792716903.3716826,
+      "duration_s": 345.8,
+      "finish": "length",
+      "prompt_tokens": 127736,
+      "reused": 0,
+      "output_tokens": 256,
+      "prompt_total": 127736,
+      "prompt_read": 127736,
+      "reasoning_recoveries": 0,
+      "reasoning_repeat_coverage": 0.0,
+      "engine_generated": 256,
+      "prompt_ms": 338611.2,
+      "decode_ms": 7142.7,
+      "decode_tok_s": 35.8,
+      "hit_rate": 0.881,
+      "pcie_share": 0.03,
+      "ram_blobs": 0,
+      "file_blobs": 0,
+      "file_mb": 0,
+      "drafts_offered": 206,
+      "drafts_accepted": 150
+    },
+    "text": "This synthetic Python module presents a fascinating case study in algorithmic redundancy, mathematical pattern recognition, and software engineering anti-patterns. At first glance, the code appears to be a massive collection of unique functions, each performing a specific arithmetic operation. However, a deeper analysis reveals that these functions are not independent entities but rather instances of a single, parameterized linear congruential generator (LCG) formula, unrolled into thousands of static definitions. This structure offers a rich opportunity to discuss deterministic integer transforms, modulo arithmetic, and the critical importance of maintainability in software design.\n\n### The Mathematical Core: Linear Congruential Transforms\n\nEvery function in the module follows the exact same structural template:\n`return (value * A + B) % M`\n\nHere, `value` is the input integer, `A` is a multiplier, `B` is an additive constant, and `M` is the modulus, which is consistently set to `100003`. This is the standard form of a linear congruential generator, a class of algorithms used to produce a sequence of pseudo-randomized numbers. In this specific module, the parameters `A` and `B` are not random; they are derived deterministically from the function\u2019s name"
+  },
+  {
+    "label": "tokens-127736-run-2",
+    "expected_prompt_tokens": 127736,
+    "request_sha256": "292089d7975584b534d5e3f8438feae2cbcb8479ec1b6cbbb183159d1f81ee51",
+    "client_ttft_s": 338.2786696039998,
+    "client_elapsed_s": 345.06485599300004,
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 127736,
+      "completion_tokens": 256,
+      "total_tokens": 127992,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "engine": {
+      "projection": null,
+      "time": 1792717249.8286917,
+      "duration_s": 345.0,
+      "finish": "length",
+      "prompt_tokens": 127736,
+      "reused": 0,
+      "output_tokens": 256,
+      "prompt_total": 127736,
+      "prompt_read": 127736,
+      "reasoning_recoveries": 0,
+      "reasoning_repeat_coverage": 0.0,
+      "engine_generated": 256,
+      "prompt_ms": 338196.3,
+      "decode_ms": 6822.2,
+      "decode_tok_s": 37.5,
+      "hit_rate": 0.917,
+      "pcie_share": 0.02,
+      "ram_blobs": 0,
+      "file_blobs": 0,
+      "file_mb": 0,
+      "drafts_offered": 217,
+      "drafts_accepted": 159
+    },
+    "text": "This synthetic Python module presents a fascinating case study in code generation, algorithmic uniformity, and the tension between explicitness and maintainability. The module consists of thousands of functions, each named `task_XXXXX`, where `XXXXX` is a zero-padded integer index. Each function accepts a single integer argument `value` and returns an integer result derived from a linear transformation followed by a modulo operation.\n\n### The Mathematical Core: Deterministic Linear Transforms\n\nAt the heart of every function in this module is the formula:\n$$ f(x) = (x \\cdot a + b) \\pmod m $$\nwhere $m = 100003$. This is a classic **Linear Congruential Generator (LCG)** step, often used in pseudo-random number generation, hashing, and cryptographic primitives. The constants $a$ (the multiplier) and $b$ (the increment) vary per function, but they follow a strict, deterministic pattern based on the function's index.\n\nFor the first block of functions (indices 0 to 96), the multiplier $a$ is simply $\\text{index} + 1$, and the increment $b$ is equal to the index. For example, `task_"
+  },
+  {
+    "label": "tokens-127736-run-3",
+    "expected_prompt_tokens": 127736,
+    "request_sha256": "3d277fa83711e31c5c0656b8a57282dc0d83569f9bd324c8ec638a762d8a30b9",
+    "client_ttft_s": 339.3968629699998,
+    "client_elapsed_s": 347.0028916289998,
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 127736,
+      "completion_tokens": 256,
+      "total_tokens": 127992,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "engine": {
+      "projection": null,
+      "time": 1792717595.558649,
+      "duration_s": 347.0,
+      "finish": "length",
+      "prompt_tokens": 127736,
+      "reused": 0,
+      "output_tokens": 256,
+      "prompt_total": 127736,
+      "prompt_read": 127736,
+      "reasoning_recoveries": 0,
+      "reasoning_repeat_coverage": 0.0,
+      "engine_generated": 256,
+      "prompt_ms": 339314.0,
+      "decode_ms": 7643.3,
+      "decode_tok_s": 33.5,
+      "hit_rate": 0.916,
+      "pcie_share": 0.02,
+      "ram_blobs": 0,
+      "file_blobs": 0,
+      "file_mb": 0,
+      "drafts_offered": 225,
+      "drafts_accepted": 140
+    },
+    "text": "This synthetic Python module presents a highly repetitive, yet structurally coherent, collection of functions that perform deterministic integer transforms. At first glance, the code appears to be a brute-force enumeration of linear congruential generators or simple affine transformations. However, a deeper analysis reveals a specific pattern in the coefficients and constants, suggesting this module is likely generated programmatically for benchmarking, fuzzing, or cryptographic testing purposes.\n\n### The Mathematical Structure: Affine Transformations\n\nEach function in the module follows the signature `def task_XXXXX(value: int) -> int`. The body of every function executes the same mathematical operation:\n$$ f(x) = (a \\cdot x + b) \\pmod{100003} $$\n\nHere, $100003$ is the modulus. It is crucial to note that $100003$ is a prime number. In modular arithmetic, working with a prime modulus ensures that the ring of integers modulo $p$ is a field, meaning every non-zero element has a multiplicative inverse. This property is fundamental in cryptography and random number generation.\n\nThe coefficients $a$ (the multiplier) and $b$ (the addend) vary across the functions.\n-"
+  }
+]

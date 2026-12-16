@@ -1,0 +1,86 @@
+[
+ {
+  "test": "arith",
+  "ok": true,
+  "wall_s": 0.8,
+  "prompt_tokens": 38,
+  "prefill_tok_s": 72.3,
+  "gen_tokens": 17,
+  "decode_tok_s": 50.2,
+  "draft_accepted": 9,
+  "draft_n": 14,
+  "reasoning_chars": 14,
+  "answer": "391",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "code",
+  "ok": true,
+  "wall_s": 4.6,
+  "prompt_tokens": 29,
+  "prefill_tok_s": 99.2,
+  "gen_tokens": 263,
+  "decode_tok_s": 60.5,
+  "draft_accepted": 155,
+  "draft_n": 214,
+  "reasoning_chars": 467,
+  "answer": "```python\ndef is_prime(n):\n    \"\"\"Return True if n is a prime number, False otherwise.\"\"\"\n    if not isinstance(n, int):\n        raise TypeError(\"n must be an integer\")\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = ",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "tool_call",
+  "ok": true,
+  "wall_s": 1.3,
+  "prompt_tokens": 179,
+  "prefill_tok_s": 262.1,
+  "gen_tokens": 37,
+  "decode_tok_s": 59.3,
+  "draft_accepted": 21,
+  "draft_n": 30,
+  "reasoning_chars": 37,
+  "answer": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Springfield\"}"
+    },
+    "id": "FFoxFUqHRbqVVMu5yNwEMPND8wQWRc4b"
+   }
+  ],
+  "finish": "tool_calls"
+ },
+ {
+  "test": "vision",
+  "ok": true,
+  "wall_s": 1.9,
+  "prompt_tokens": 131,
+  "prefill_tok_s": 196.5,
+  "gen_tokens": 74,
+  "decode_tok_s": 60.1,
+  "draft_accepted": 44,
+  "draft_n": 60,
+  "reasoning_chars": 215,
+  "answer": "The shape on the left is a red circle, and the number on the right is 47.",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "needle_32k",
+  "ok": true,
+  "wall_s": 138.5,
+  "prompt_tokens": 59683,
+  "prefill_tok_s": 432.8,
+  "gen_tokens": 23,
+  "decode_tok_s": 42.0,
+  "draft_accepted": 12,
+  "draft_n": 20,
+  "reasoning_chars": 55,
+  "answer": "6142",
+  "tool_calls": null,
+  "finish": "stop"
+ }
+]

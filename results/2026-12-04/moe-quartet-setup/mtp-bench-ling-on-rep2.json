@@ -1,0 +1,80 @@
+[
+ {
+  "prompt": "code",
+  "rep": 0,
+  "mode": "off",
+  "wall_s": 42.9,
+  "gen_tokens": 1025,
+  "decode_tok_s": 24.8,
+  "draft_n": 828,
+  "draft_accepted": 610,
+  "finish": "stop",
+  "reasoning_chars": 786,
+  "answer_head": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"Least-Recently-Used (LRU) cache with O(1) get and put.\n\n    Internally wraps an OrderedDi"
+ },
+ {
+  "prompt": "prose",
+  "rep": 0,
+  "mode": "off",
+  "wall_s": 32.5,
+  "gen_tokens": 655,
+  "decode_tok_s": 21.1,
+  "draft_n": 604,
+  "draft_accepted": 352,
+  "finish": "stop",
+  "reasoning_chars": 1001,
+  "answer_head": "## What a GFCI Outlet Does\nA GFCI (Ground Fault Circuit Interrupter) outlet is a life-saving device that constantly compares the amount of electricity flowing o"
+ },
+ {
+  "prompt": "json",
+  "rep": 0,
+  "mode": "off",
+  "wall_s": 67.2,
+  "gen_tokens": 1500,
+  "decode_tok_s": 22.9,
+  "draft_n": 1269,
+  "draft_accepted": 864,
+  "finish": "length",
+  "reasoning_chars": 3778,
+  "answer_head": "[\n  {\n    \"name\": \"Spider Plant\",\n    \"latin_name\": \"Chlorophytum comosum\",\n    \"light\": \"bright\",\n    \"water_days\": 7,\n    \"pet_safe\": true\n  },\n  {\n    \"name\""
+ },
+ {
+  "prompt": "code",
+  "rep": 1,
+  "mode": "off",
+  "wall_s": 39.5,
+  "gen_tokens": 907,
+  "decode_tok_s": 23.9,
+  "draft_n": 738,
+  "draft_accepted": 537,
+  "finish": "stop",
+  "reasoning_chars": 763,
+  "answer_head": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"A Least Recently Used (LRU) cache implemented with OrderedDict.\"\"\"\n\n    def __init__(self"
+ },
+ {
+  "prompt": "prose",
+  "rep": 1,
+  "mode": "off",
+  "wall_s": 37.4,
+  "gen_tokens": 744,
+  "decode_tok_s": 20.7,
+  "draft_n": 716,
+  "draft_accepted": 385,
+  "finish": "stop",
+  "reasoning_chars": 1636,
+  "answer_head": "# Understanding Your GFCI Outlet\n\n**What It Does**\nA GFCI (Ground Fault Circuit Interrupter) outlet is a life-saving device that constantly monitors the electri"
+ },
+ {
+  "prompt": "json",
+  "rep": 1,
+  "mode": "off",
+  "wall_s": 39.3,
+  "gen_tokens": 922,
+  "decode_tok_s": 24.5,
+  "draft_n": 722,
+  "draft_accepted": 560,
+  "finish": "stop",
+  "reasoning_chars": 1251,
+  "answer_head": "```json\n[\n  {\"name\": \"Snake Plant\", \"latin_name\": \"Sansevieria trifasciata\", \"light\": \"low\", \"water_days\": 14, \"pet_safe\": false},\n  {\"name\": \"Golden Pothos\", \""
+ }
+]

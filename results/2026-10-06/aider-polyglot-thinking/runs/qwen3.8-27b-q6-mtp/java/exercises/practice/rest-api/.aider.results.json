@@ -1,0 +1,35 @@
+{
+    "testdir": "/run/runs/qwen3.8-27b-q6-mtp/java/exercises/practice/rest-api",
+    "testcase": "rest-api",
+    "model": "openai/qwen3.8-27b-q6-mtp",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 295.4831027984619,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 8068,
+    "completion_tokens": 8944,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "c34f34985f66e51754d136464ebbc6bffdbb5252"
+        ],
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "25f98a6cdcd3ea7f22f9229048ef806f108ec83d"
+        ]
+    ]
+}

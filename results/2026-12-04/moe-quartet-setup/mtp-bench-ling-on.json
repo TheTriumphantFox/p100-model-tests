@@ -1,0 +1,80 @@
+[
+ {
+  "prompt": "code",
+  "rep": 0,
+  "mode": "on",
+  "wall_s": 40.5,
+  "gen_tokens": 928,
+  "decode_tok_s": 24.0,
+  "draft_n": 754,
+  "draft_accepted": 550,
+  "finish": "stop",
+  "reasoning_chars": 541,
+  "answer_head": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"Least Recently Used (LRU) cache with O(1) get and put.\n\n    Internally backed by an Order"
+ },
+ {
+  "prompt": "prose",
+  "rep": 0,
+  "mode": "on",
+  "wall_s": 59.2,
+  "gen_tokens": 1180,
+  "decode_tok_s": 20.5,
+  "draft_n": 1144,
+  "draft_accepted": 608,
+  "finish": "stop",
+  "reasoning_chars": 3132,
+  "answer_head": "## What a GFCI Does\n\nA GFCI (Ground Fault Circuit Interrupter) is a lifesaver that watches the electricity flowing through your outlet. It constantly compares t"
+ },
+ {
+  "prompt": "json",
+  "rep": 0,
+  "mode": "on",
+  "wall_s": 37.1,
+  "gen_tokens": 866,
+  "decode_tok_s": 24.5,
+  "draft_n": 698,
+  "draft_accepted": 517,
+  "finish": "stop",
+  "reasoning_chars": 1079,
+  "answer_head": "```json\n[\n  {\"name\": \"Snake Plant\", \"latin_name\": \"Sansevieria trifasciata\", \"light\": \"low\", \"water_days\": 14, \"pet_safe\": false},\n  {\"name\": \"Pothos\", \"latin_n"
+ },
+ {
+  "prompt": "code",
+  "rep": 1,
+  "mode": "on",
+  "wall_s": 38.6,
+  "gen_tokens": 902,
+  "decode_tok_s": 24.3,
+  "draft_n": 728,
+  "draft_accepted": 537,
+  "finish": "stop",
+  "reasoning_chars": 626,
+  "answer_head": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"A Least Recently Used (LRU) cache with O(1) get and put.\n\n    Attributes:\n        capacit"
+ },
+ {
+  "prompt": "prose",
+  "rep": 1,
+  "mode": "on",
+  "wall_s": 26.5,
+  "gen_tokens": 552,
+  "decode_tok_s": 22.0,
+  "draft_n": 502,
+  "draft_accepted": 300,
+  "finish": "stop",
+  "reasoning_chars": 838,
+  "answer_head": "**What a GFCI Does**\nA GFCI (Ground Fault Circuit Interrupter) outlet is a lifesaving device that monitors the flow of electricity. If it senses that current is"
+ },
+ {
+  "prompt": "json",
+  "rep": 1,
+  "mode": "on",
+  "wall_s": 37.5,
+  "gen_tokens": 935,
+  "decode_tok_s": 26.0,
+  "draft_n": 716,
+  "draft_accepted": 576,
+  "finish": "stop",
+  "reasoning_chars": 1263,
+  "answer_head": "```json\n[\n  {\"name\": \"Spider Plant\", \"latin_name\": \"Chlorophytum comosum\", \"light\": \"bright\", \"water_days\": 7, \"pet_safe\": true},\n  {\"name\": \"Snake Plant\", \"lat"
+ }
+]

@@ -1,0 +1,51 @@
+{
+    "testdir": "/run/runs/qwen3.8-27b-q6-mtp/cpp/exercises/practice/robot-name",
+    "testcase": "robot-name",
+    "model": "openai/qwen3.8-27b-q6-mtp",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 361.3502788543701,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 4,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 20723,
+    "completion_tokens": 6964,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "ef017f607484210d039efec6f0f2433417501941"
+        ],
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "34d4153cb038808453aa5f16069eb57eabfb3a12"
+        ],
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "e81476c962cf1f53f270cab7ecf783c8d9ba4689"
+        ],
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "ca58693fe97a0660e0d3dbe373a81c4b228e1608"
+        ],
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "d9a35390623738728897f273cba975fafc227447"
+        ],
+        [
+            "cc4eb2a08960fafd74df4c23c2de7b5185804dc5",
+            "1b649c5e2422d8bce0cc7cdcbaa531aede64d297"
+        ]
+    ]
+}

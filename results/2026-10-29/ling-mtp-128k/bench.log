@@ -1,0 +1,9 @@
+{"preset": "ling-3.0-flash-iq3_m", "event": "loaded", "load_s": 0.0}
+{"preset": "ling-3.0-flash-iq3_m", "test": "short-code", "prompt_n": 4, "cache_n": 49, "prefill_tps": 21.32, "gen_n": 512, "decode_tps": 18.83, "draft_n": 574, "draft_accepted": 319, "wall_s": 27.4, "gpu_mib": ["15529", "13621"], "finish": "length"}
+{"preset": "ling-3.0-flash-iq3_m", "test": "short-prose", "prompt_n": 43, "cache_n": 8, "prefill_tps": 18.68, "gen_n": 512, "decode_tps": 18.05, "draft_n": 583, "draft_accepted": 316, "wall_s": 30.7, "gpu_mib": ["15529", "13621"], "finish": "length"}
+{"preset": "ling-3.0-flash-iq3_m", "test": "short-list", "prompt_n": 33, "cache_n": 8, "prefill_tps": 24.99, "gen_n": 512, "decode_tps": 16.28, "draft_n": 695, "draft_accepted": 279, "wall_s": 32.8, "gpu_mib": ["15529", "13621"], "finish": "length"}
+{"preset": "ling-3.0-flash-iq3_m-nomtp", "event": "loaded", "load_s": 22.0}
+{"preset": "ling-3.0-flash-iq3_m-nomtp", "test": "short-code", "prompt_n": 53, "cache_n": 0, "prefill_tps": 15.04, "gen_n": 512, "decode_tps": 17.16, "draft_n": null, "draft_accepted": null, "wall_s": 33.3, "gpu_mib": ["14077", "14097"], "finish": "length"}
+{"preset": "ling-3.0-flash-iq3_m-nomtp", "test": "short-prose", "prompt_n": 43, "cache_n": 8, "prefill_tps": 22.01, "gen_n": 512, "decode_tps": 18.56, "draft_n": null, "draft_accepted": null, "wall_s": 29.6, "gpu_mib": ["14077", "14097"], "finish": "length"}
+{"preset": "ling-3.0-flash-iq3_m-nomtp", "test": "short-list", "prompt_n": 33, "cache_n": 8, "prefill_tps": 22.63, "gen_n": 512, "decode_tps": 19.6, "draft_n": null, "draft_accepted": null, "wall_s": 27.7, "gpu_mib": ["14077", "14097"], "finish": "length"}
+{"event": "done"}

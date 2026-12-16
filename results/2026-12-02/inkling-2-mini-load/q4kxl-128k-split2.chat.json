@@ -1,0 +1,70 @@
+[
+ {
+  "q": "What is 17 * 23? Answer with the number and one line of working.",
+  "content": "391\n17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3 = 340 + 51 = 391",
+  "reasoning": "The user wants the product 17 * 23 and one line of working. Calculate: 17*23 = 17*20 + 17*3 = 340 + 51 = 391. Alternatively 23*10=230, +23*7=161 total 391. Need answer with number and one line of working. Constraint: one line of working. Could answer: 391\nWorking: 17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3 = 340 + 51 = 391. That's number plus one line. Ensure final has number and one line. No extra. Need be careful exactly one line of working. Could format:\n391\n17 \u00d7 23 = 340 + 51 = 391\nThat's one line of working. Good.",
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 33,
+   "prompt_ms": 608.178,
+   "prompt_per_token_ms": 18.429636363636362,
+   "prompt_per_second": 54.26043033454022,
+   "predicted_n": 205,
+   "predicted_ms": 8822.181,
+   "predicted_per_token_ms": 43.24598529411765,
+   "predicted_per_second": 23.123533738425905
+  },
+  "wall": 9.4
+ },
+ {
+  "q": "Write a Python function that returns the n-th Fibonacci number iteratively.",
+  "content": "```python\ndef fibonacci(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\n**How it works:**\n\n- Uses the standard convention `fib(0) = 0` and `fib(1) = 1`.\n- Maintains two variables, `a` and `b`, holding the current and next Fibonacci numbers.\n- Each iteration shifts the values forward (`a` takes `b`'s old value, `b` takes their sum).\n- After `n` iterations, `a` holds the n-th Fibonacci number.\n\n**Example:**\n\n```python\nfor i in range(10):\n    print(fibonacci(i))\n# Output: 0 1 1 2 3 5 8 13 21 34\n```\n\n**Complexity:** O(n) time and O(1) extra space, since it avoids recursion (and its stack depth limits) and the exponential blowup of a naive recursive approach.\n\nOne note: Python integers handle arbitrarily large values, so this works for large `n` without overflow \u2014 though for very large `n` it will get slow, in which case you'd want a fast-doubling approach instead.",
+  "reasoning": "The user wants a Python function that returns the n-th Fibonacci number iteratively. This is a straightforward coding task. Let me think about the details.\n\nFibonacci sequence: 0, 1, 1, 2, 3, 5, 8, 13, ...\n\nThe n-th Fibonacci number. Convention question: is fib(0) = 0, fib(1) = 1? That's the standard. I should handle that. Also negative n? Typically not needed; could raise ValueError for negative inputs.\n\nIterative implementation:\n```python\ndef fibonacci(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\nCheck: n=0 \u2192 loop runs 0 times, return 0. n=1 \u2192 one iteration: a,b = 1, 1; return 1. n=2 \u2192 iterations: first a,b=(1,1), second a,b=(1,2); return 1. n=3 \u2192 return 2. Correct.\n\nAlternatively:\n```python\ndef fibonacci(n):\n    if n < 0:\n        raise ValueError(...)\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\nYes.\n\nOr alternative with a while loop. The iterative for-loop version is cleanest.\n\nI should provide a brief explanation, example usage, and maybe mention complexity (O(n) time, O(1) space). Maybe mention the alternative convention where fib(1)=1, fib(2)=1, but keep it simple.\n\nFormat: code block with the function, short explanation, example calls, brief note on complexity. Keep it concise. No need for headers. Maybe a small note about the convention (fib(0)=0). Keep the response reasonably compact \u2014 this is a simple coding request.",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 18,
+   "prompt_ms": 342.775,
+   "prompt_per_token_ms": 19.043055555555554,
+   "prompt_per_second": 52.51258113923128,
+   "predicted_n": 811,
+   "predicted_ms": 37071.729,
+   "predicted_per_token_ms": 45.76756666666667,
+   "predicted_per_second": 21.849533913025745
+  },
+  "wall": 37.4
+ },
+ {
+  "q": "In two sentences, why does a GFCI outlet trip?",
+  "content": "A GFCI outlet trips when it detects an imbalance between current leaving on the hot wire and returning on the neutral, meaning some current is leaking to ground. That ground fault\u2014such as from a person touching a live part, damaged insulation, moisture, or a wiring defect\u2014makes the outlet shut off quickly to reduce the risk of shock.",
+  "reasoning": "The user asks: \"In two sentences, why does a GFCI outlet trip?\" Need answer in two sentences. Need think content: GFCI = ground fault circuit interrupter. It trips when it detects imbalance in current between hot and neutral conductors (current > small amount, e.g., 4-6 mA), indicating current is escaping through a path to ground (a person, fault, damaged insulation, wet objects). It shuts off quickly to prevent shock. Need exactly two sentences. Ensure no extra. We can answer: \"A GFCI outlet trips when it senses that the current flowing out through the hot conductor does not equal the current returning on the neutral, meaning some current is leaking to ground. That imbalance\u2014often from a person touching a live part, damaged insulation, moisture, or a wiring fault\u2014is treated as a ground fault, and the outlet trips shut to prevent electrical shock.\" That's two sentences. Need maybe mention trip is automatic. Good. Need final only. Ensure exactly two sentences. Count: sentence 1 ends after ground. sentence 2 ends after shock. Good. Could include GFCI definition? Not necessary. Two sentences exactly. Ensure no semicolon causing one? Semicolons still one sentence. Use two full stops. Let's craft cleanly.",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 16,
+   "prompt_ms": 338.503,
+   "prompt_per_token_ms": 21.1564375,
+   "prompt_per_second": 47.26693707293584,
+   "predicted_n": 366,
+   "predicted_ms": 16213.869,
+   "predicted_per_token_ms": 44.42155890410959,
+   "predicted_per_second": 22.511591773684614
+  },
+  "wall": 16.6
+ },
+ {
+  "q": "List the planets of the solar system in order from the sun.",
+  "content": "From the Sun outward, the eight planets are:\n\n1. Mercury  \n2. Venus  \n3. Earth  \n4. Mars  \n5. Jupiter  \n6. Saturn  \n7. Uranus  \n8. Neptune  \n\nPluto is no longer classified as a planet; it is a dwarf planet.",
+  "reasoning": "The user asks for a simple factual listing of the planets of the solar system in order from the Sun. This is a standard astronomical fact: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. I should provide it clearly, perhaps note that Pluto is no longer classified as a planet (dwarf planet), since that's a common point of confusion, but keep it concise. No need for tools beyond thinking already used. Answer directly.",
+  "timings": {
+   "cache_n": 12,
+   "prompt_n": 16,
+   "prompt_ms": 323.392,
+   "prompt_per_token_ms": 20.212,
+   "prompt_per_second": 49.475559073817536,
+   "predicted_n": 170,
+   "predicted_ms": 7377.233,
+   "predicted_per_token_ms": 43.65226627218935,
+   "predicted_per_second": 22.908318064510098
+  },
+  "wall": 7.7
+ }
+]

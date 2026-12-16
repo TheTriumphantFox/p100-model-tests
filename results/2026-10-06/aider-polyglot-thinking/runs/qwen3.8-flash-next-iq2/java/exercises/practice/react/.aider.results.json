@@ -1,0 +1,35 @@
+{
+    "testdir": "/run/runs/qwen3.8-flash-next-iq2/java/exercises/practice/react",
+    "testcase": "react",
+    "model": "openai/qwen3.8-flash-next-iq2",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 543.5415725708008,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 3948,
+    "completion_tokens": 8653,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "f56825e2bd984e6c831e6ef6c259ff4fa7708a2a"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "9fde4ad5193676a10cfd3c3f2d8b5b36030555cd"
+        ]
+    ]
+}

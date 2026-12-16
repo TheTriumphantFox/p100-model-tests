@@ -1,0 +1,117 @@
+=== THINKING ===
+We need 8-digit permutations of digits 1-8 divisible by 22, i.e., divisible by 2 and 11.
+
+Divisibility by 2: last digit even.
+Divisibility by 11: alternating sum of digits divisible by 11.
+
+Sum of digits 1..8 = 36. Let S_odd positions (positions 1,3,5,7) sum = A, S_even = B, A+B=36. 11 | (A - B) = A - (36 - A) = 2A - 36. So 2A ≡ 36 mod 11 → 2A ≡ 3 mod 11 → A ≡ 3 * 6 = 18 ≡ 7 mod 11 (since 2^{-1}=6 mod 11). So A ≡ 7 mod 11. A ranges from 1+2+3+4=10 to 5+6+7+8=26. So A = 18. (7 is too small, 28 too big.) Wait A ≡ 7 mod 11 gives A = 18 (since 7 or 18 or 28). A=18.
+
+So we need: choose 4 digits for odd positions summing to 18, arrange: 4! ways each for odd positions, and even positions get the complement summing to 18 too, arranged with last digit even constraint.
+
+Count: Number of ways = sum over subsets S of size 4 with sum 18 (assign to odd positions) times (number of arrangements of even-position digits in positions 2,4,6,8 with position 8 even).
+
+Actually let's count: choose subset A for positions 1,3,5,7 (sum 18), complement B for positions 2,4,6,8 (sum 36-18=18). Number of arrangements: 4! for A positions. For B: need position 8 digit even, i.e., the digit at position 8 must be even. Count number of permutations of B with last element even = (# even digits in B) * 3!.
+
+So total N = Σ_{A} 24 * 6 * e(B) where e(B) = number of even digits in B.
+
+Wait, careful: 3! = 6 arrangements of the other three even positions. So N = Σ 24 * 6 * e(B) = 144 Σ e(B).
+
+Now need subsets A of size 4 from {1..8} with sum 18, and e(B) = number of even digits in complement.
+
+Even digits: 2,4,6,8. Odd: 1,3,5,7.
+
+Let A contain k even digits and 4-k odd digits. Then B contains 4-k even digits, so e(B) = 4-k.
+
+We need Σ over valid A of (4-k) = Σ (4-k) where k = #evens in A.
+
+Alternatively N = 144 * Σ_{A valid} e(B). Let's count subsets A of size 4 with sum 18, categorized by number of even elements k. Then Σ e(B) = Σ (4-k).
+
+Let's enumerate. Even digits E={2,4,6,8}, odd O={1,3,5,7}. A has k evens and 4-k odds, with 4-k ≤ 4, k ≤ 4.
+
+Sum of chosen evens + sum of chosen odds = 18.
+
+Let's denote choosing k evens from E and 4-k odds from O.
+
+Case k=0: all 4 odds: sum = 1+3+5+7 = 16 ≠ 18. So 0.
+Case k=4: all 4 evens: 2+4+6+8 = 20 ≠ 18. 0.
+Case k=1: 1 even, 3 odds. Odds chosen: sum of 3 of {1,3,5,7} = 16 - omitted. Possible sums: omit 1 → 15; omit 3 → 13; omit 5 → 11; omit 7 → 9. Evens: 2,4,6,8. Need even + odd-sum = 18 → even = 18 - odds.
+ - odds=15 → even=3, not even digit? 3 is odd, not in E. No.
+ - odds=13 → even=5, no.
+ - odds=11 → even=7, no.
+ - odds=9 → even=9, no.
+ So 0? Hmm, but wait: odd sum is odd, even sum is even, so total is odd... 18 is even. So k=1 gives odd total, impossible. Right! Parity: sum of A = 18 even. Sum of odds chosen: number of odd digits in A is 4-k, their sum has parity = (4-k) mod 2. Sum of evens is even. So need 4-k even → k even. So k ∈ {0,2,4}.
+
+Case k=2: 2 evens + 2 odds, sum 18.
+Pairs of odds from {1,3,5,7}: sums: 1+3=4, 1+5=6, 1+7=8, 3+5=8, 3+7=10, 5+7=12.
+Pairs of evens from {2,4,6,8}: 2+4=6, 2+6=8, 2+8=10, 4+6=10, 4+8=12, 6+8=14.
+
+Need odd-pair + even-pair = 18.
+For each odd pair sum s, need even pair sum 18-s.
+- s=4 (pair {1,3}): need even pair sum 14 → {6,8}. 1 way.
+- s=6 ({1,5}): need 12 → {4,8}. 1 way.
+- s=8 ({1,7}): need 10 → {2,8},{4,6}: 2 ways.
+- s=8 ({3,5}): need 10 → 2 ways.
+- s=10 ({3,7}): need 8 → {2,6}: 1 way.
+- s=12 ({5,7}): need 6 → {2,4}: 1 way.
+
+Total subsets: 1+1+2+2+1+1 = 8.
+
+So there are 8 valid subsets A. All with k=2, so e(B) = 4-2 = 2.
+
+Thus N = 144 * Σ e(B) = 144 * 8 * 2 = 2304.
+
+Hmm wait, let me double check formula. N = Σ_A [4! * (number of arrangements of B in positions 2,4,6,8 with position 8 even)].
+
+Number of arrangements of B's 4 digits into positions 2,4,6,8 with position 8 being even digit: choose which even digit goes to position 8: e(B) choices, then arrange remaining 3 digits in positions 2,4,6: 3! = 6. So count = 6*e(B).
+
+Total N = Σ_A 24 * 6 * e(B) = Σ 144 * 2 = 8 * 288 = 2304.
+
+N = 2304. Difference N - 2025 = 279.
+
+Let me sanity check with alternative counting. Total count of permutations divisible by 11: 8 subsets? Let's count: number of A subsets with sum 18 is 8, giving 8 * 4! * 4! = 8*576 = 4608 permutations divisible by 11. Among these, divisible by 2 as well: fraction... last digit even. Hmm, 2304 = 4608/2. Makes sense by symmetry? Let's verify: symmetry swapping even and odd digits? Actually there's a symmetry: map each digit d → 9-d. This maps even digits to odd digits and reverses... hmm, position parity preserved. Under d→9-d, a permutation with A sum 18 maps to A' sum = 36 - 18 = 18. And last digit even ↔ last digit odd. So exactly half of the 4608 divisible-by-11 numbers are even. So 2304.
+
+Thus answer 2304 - 2025 = 279.
+
+=== ANSWER ===
+## Setting Up
+
+We need 8‑digit permutations of $1,\dots,8$ divisible by $22 = 2\cdot 11$.
+
+**Divisibility by 11.** Let $A$ be the sum of digits in odd positions (1,3,5,7) and $B$ the sum in even positions. Then $A+B = 36$, and we need
+$$11 \mid A - B = 2A - 36 \implies 2A \equiv 3 \pmod{11} \implies A \equiv 7 \pmod{11}.$$
+Since $10 \le A \le 26$, we must have $A = 18$ (and then $B = 18$ too).
+
+**Divisibility by 2.** The last digit (an even-position digit) must be even.
+
+## Counting subsets
+
+Since the even digits are $\{2,4,6,8\}$ and odd digits $\{1,3,5,7\}$, the sum of $A$ is even, so $A$ must contain an even number of odd digits, i.e. an even number $k$ of even digits.
+
+- $k=0$: all four odds sum to $16 \ne 18$.
+- $k=4$: all four evens sum to $20 \ne 18$.
+- $k=2$: choose 2 odds and 2 evens summing to 18:
+
+| odd pair (sum) | needed even sum | even pairs |
+|---|---|---|
+| $\{1,3\}=4$ | 14 | $\{6,8\}$ — 1 |
+| $\{1,5\}=6$ | 12 | $\{4,8\}$ — 1 |
+| $\{1,7\}=8$ | 10 | $\{2,8\},\{4,6\}$ — 2 |
+| $\{3,5\}=8$ | 10 | $\{2,8\},\{4,6\}$ — 2 |
+| $\{3,7\}=10$ | 8 | $\{2,6\}$ — 1 |
+| $\{5,7\}=12$ | 6 | $\{2,4\}$ — 1 |
+
+Total: $8$ valid sets $A$. Each such set leaves a complement $B$ containing exactly $2$ even digits.
+
+## Arranging
+
+For each valid set $A$:
+- Odd positions: $4! = 24$ arrangements.
+- Even positions: the last position must hold an even digit, so $2$ choices for it, then $3! = 6$ for the rest: $12$ arrangements.
+
+$$N = 8 \cdot 24 \cdot 12 = 2304.$$
+
+**Check:** There are $8\cdot 4!\cdot 4! = 4608$ permutations divisible by 11. The map $d \mapsto 9-d$ preserves the divisibility-by-11 condition while swapping parity of the last digit, so exactly half are even: $4608/2 = 2304$. ✓
+
+## Answer
+
+$$N - 2025 = 2304 - 2025 = \boxed{279}$$

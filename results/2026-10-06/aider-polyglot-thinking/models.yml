@@ -1,0 +1,17 @@
+# Thinking ON. Everything else as the 2026-10-01 thinking-off run (whole format, temp 0).
+# Reasoning effort (medium) and the 6144-token thinking budget come from the :8080 presets
+# in ~/llama-cuda12/models.ini, exactly as in llm-benchmarks/2026-10-05/think-fix-full leg A.
+# max_tokens 12288 = 6144 thinking + room for the whole-file answer (thinking-off used 4096).
+- name: openai/qwen3.8-27b-q6-mtp
+  edit_format: whole
+  use_temperature: true
+  extra_params:
+    max_tokens: 12288
+    extra_body: {"chat_template_kwargs": {"enable_thinking": true}}
+
+- name: openai/qwen3.8-flash-next-iq2
+  edit_format: whole
+  use_temperature: true
+  extra_params:
+    max_tokens: 12288
+    extra_body: {"chat_template_kwargs": {"enable_thinking": true}}

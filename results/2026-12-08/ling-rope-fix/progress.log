@@ -1,0 +1,28 @@
+7:28 PM waiting for Minecraft to close and the cards to be empty
+8:02 PM cards free, starting
+8:02 PM old-bartowski: loading
+8:10 PM old-bartowski: loaded in 495s, VRAM 15036 MiB/15207 MiB, RAM used 40 GiB
+8:11 PM old-bartowski short: finish=length tokens=900 repeat=0.0% decode=22.54 prompt=37.1 correct=None wall=41.4s
+8:12 PM old-bartowski short: finish=length tokens=900 repeat=0.0% decode=22.41 prompt=38.1 correct=None wall=41.4s
+8:24 PM old-bartowski aime: finish=length tokens=16384 repeat=6.5% decode=22.09 prompt=55.1 correct=False wall=743.8s
+8:28 PM old-bartowski longdoc: finish=stop tokens=576 repeat=0.0% decode=21.56 prompt=124.1 correct=None wall=217.1s
+8:28 PM old-bartowski: done
+8:28 PM fix-bartowski: loading
+8:36 PM fix-bartowski: loaded in 495s, VRAM 15036 MiB/15207 MiB, RAM used 41 GiB
+8:37 PM fix-bartowski short: finish=length tokens=900 repeat=0.0% decode=22.27 prompt=36.7 correct=None wall=41.9s
+8:37 PM fix-bartowski short: finish=stop tokens=712 repeat=0.0% decode=22.2 prompt=37.7 correct=None wall=33.3s
+8:42 PM fix-bartowski aime: finish=stop tokens=6245 repeat=1.5% decode=22.25 prompt=55.1 correct=True wall=282.9s
+8:44 PM fix-bartowski aime: finish=stop tokens=2743 repeat=0.1% decode=22.24 prompt=57.4 correct=True wall=125.3s
+8:48 PM fix-bartowski longdoc: finish=stop tokens=684 repeat=0.0% decode=21.39 prompt=124.2 correct=None wall=222.2s
+8:48 PM fix-bartowski: done
+8:48 PM fix-vultr: loading
+8:53 PM fix-vultr: loaded in 330s, VRAM 14990 MiB/14953 MiB, RAM used 33 GiB
+8:54 PM fix-vultr short: finish=length tokens=900 repeat=0.0% decode=23.5 prompt=39.1 correct=None wall=39.6s
+8:55 PM fix-vultr short: finish=stop tokens=889 repeat=0.0% decode=23.55 prompt=41.0 correct=None wall=38.9s
+8:57 PM fix-vultr aime: finish=stop tokens=3185 repeat=0.0% decode=23.56 prompt=63.8 correct=True wall=137.1s
+9:02 PM fix-vultr aime: finish=stop tokens=7530 repeat=2.3% decode=23.35 prompt=62.7 correct=True wall=324.3s
+9:06 PM fix-vultr longdoc: finish=stop tokens=1322 repeat=0.0% decode=22.39 prompt=136.1 correct=None wall=232.5s
+9:06 PM fix-vultr: done
+9:06 PM starting Flash-Next again
+9:06 PM Flash-Next up
+9:06 PM ALL DONE

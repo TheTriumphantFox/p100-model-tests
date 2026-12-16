@@ -1,0 +1,35 @@
+{
+    "testdir": "/run/runs/qwen3.8-flash-next-iq2/rust/exercises/practice/accumulate",
+    "testcase": "accumulate",
+    "model": "openai/qwen3.8-flash-next-iq2",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 532.9126245975494,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 6908,
+    "completion_tokens": 6443,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "0268a8d80affc79378f2325220b3bc33aa141729"
+        ],
+        [
+            "0460705de6d460f3ddb3fb05eeb0dce449b149b9",
+            "51603b79833e86f49b4c86fd34db901c4bc2ecb5"
+        ]
+    ]
+}
