@@ -1,0 +1,49 @@
+{
+ "tokenizer": "/home/hm/AI/q4e-test/qdata/prep/tokenizer",
+ "model_name": "qwen4-35b-a3b-ud-q4_k_xl",
+ "family": "qwen4",
+ "port": 8080,
+ "gpu": "0,1",
+ "drafting": "mtp",
+ "lib_dirs": [
+  "/home/hm/AI/q4e-test/cuda12-lib"
+ ],
+ "exe": "/home/hm/AI/q4e-test/scream/engine-q4e/build/q4e",
+ "cwd": "/home/hm/AI/q4e-test/scream/engine-q4e",
+ "log": "/home/hm/Projects/Tests/qwen4/2026-12-15/three-engines/engine-Q.log",
+ "vision": {
+  "exe": "/home/hm/AI/q4e-test/qdata/strata-v0.2.9/build-vision/bin/strata-vision",
+  "mmproj": "/home/hm/AI/q4e-test/models-q4e/mmproj-F16.gguf",
+  "model": "/home/hm/AI/q4e-test/models-q4e/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "gpu": false,
+  "max_tokens": 1024,
+  "cuda_device": 0
+ },
+ "args": [
+  "--native",
+  "/home/hm/AI/q4e-test/models-q4e/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "--mtp",
+  "nextn",
+  "--draft-vocab",
+  "/home/hm/AI/q4e-test/scream/engine/data/draft_vocab_sl.bin",
+  "--max-context",
+  "131072",
+  "--spec",
+  "2",
+  "--lookup",
+  "15",
+  "--conversation-cache-mib",
+  "0",
+  "--vision"
+ ],
+ "env": {
+  "Q4E_KV_KEEP_TIER_MIB": "1870",
+  "Q4E_PF_CHUNK": "4096",
+  "Q4E_KV_MIN_CACHE": "20480",
+  "Q4E_PF_HCSPLIT": "1",
+  "Q4E_PF_TSKIP": "1",
+  "Q4E_PF_GDNSIDE": "2",
+  "Q4E_SELR": "2",
+  "Q4E_XCHG": "host"
+ }
+}

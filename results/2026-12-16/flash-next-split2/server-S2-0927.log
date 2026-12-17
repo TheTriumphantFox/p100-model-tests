@@ -1,0 +1,31 @@
+loading the model (the first start takes a minute or two) ...
+[strata] layer split across GPUs [0, 1] (auto)
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] still starting (20 s) - please wait ...
+[strata] still starting (40 s) - please wait ...
+Traceback (most recent call last):
+  File "/home/hm/AI/split2-test/strata-v0.2.9/serve/server.py", line 9609, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/hm/AI/split2-test/strata-v0.2.9/serve/server.py", line 9297, in main
+    engine = StrataEngine(exe, engine_args(cfg) + (effort_end or []), cwd=cfg.get("cwd"), log=cfg.get("log"),
+                          env=env, lazy=lazy)
+  File "/home/hm/AI/split2-test/strata-v0.2.9/serve/server.py", line 1152, in __init__
+    raise EngineDied(why + (f" (see {log})" if log else "") + note +
+                     start_failure_hint(log, log_start) + tail)
+EngineDied: the engine exited before it was ready (see /home/hm/AI/split2-test/logs/engine-S2.log)
+the engine process ended: exit code 1
+the engine log's last lines:
+  [strata] 2026-12-16 09:27:24 engine started: /home/hm/AI/split2-test/scream/build/split/strata-split-2 --serve --native /home/hm/AI/split2-test/models/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf --mtp /home/hm/AI/split2-test/prep/mtp-rt --draft-vocab /home/hm/AI/split2-test/scream/engine/data/draft_vocab_sl.bin --max-context 196608 --spec 4 --lookup 15 --conversation-cache-mib 2000 --batch 1 --layer-split auto
+  fnx vram: prosto po "zacetek": 16006 od 16269 MiB
+  gguf: 771 dense/small tensors converted to Q8_0/F32 at load (the file's routed experts keep their types)
+  fnx: 14599 of 24576 routed experts (29.0 GiB) in RAM, ranked by /home/hm/AI/split2-test/scream/engine/data/expert-routes.bin
+  fnx: FNX_EXPERT_DYN_GIB: 5006 experts (9.8 GiB) permanent in VRAM with no host copy, 4971 (10.0 GiB) dynamic (by pool: 1728 of 3445, 1962 of 4366, 897 of 1782, 384 of 384); RAM holds 39.0 GiB of experts
+  fnx: weights read in 9.1 s of reading (48.2 GB from the disk at 5.33 GB/s, 0.1 GB from the page cache), placed in 19.3 s
+  fnx vram: prosto po "model": 4370 od 16269 MiB
+  fnx: draft layer experts q2_0
+  fnx vram: prosto po "plast ugibanja": 3536 od 16269 MiB
+  fnx: HOSTRING build: the cards exchange through page-locked host memory; peer access is never enabled, no peer probe, IOMMU and BAR1 checks skipped
+  fnx: FNX_PREFETCH: the next layer's guessed experts copied ahead, 6 a row, in windows of 4 rows and more
+  sfnx: failed: FNX_EXPERT_DYN_GIB: VRAM short by 203 MiB on a card (489 slots): raise FNX_EXPERT_RAM_GIB by about 1 GiB

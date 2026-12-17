@@ -1,0 +1,45 @@
+ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+strata-vision: model files loaded in 0.6 s
+strata-vision: on the CPU, 6 threads, no warm-up
+[strata] 2026-12-15 21:51:53 engine started: /home/hm/AI/q4e-test/scream/engine-q4e/build/q4e --serve --native /home/hm/AI/q4e-test/models-q4e/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --mtp nextn --draft-vocab /home/hm/AI/q4e-test/scream/engine/data/draft_vocab_sl.bin --max-context 131072 --spec 2 --lookup 15 --conversation-cache-mib 0 --vision --layer-split auto
+q4e: token and PLE tables in own memory (11.8 GB) in 1.8 s
+q4e: layers 0-7 loaded
+q4e: layers 0-15 loaded
+q4e: layers 0-23 loaded
+q4e: layers 0-31 loaded
+q4e: layers 0-39 loaded
+q4e: K/V: 3.13 GB free on the cards, 0.09 GB pooled keys, 1 slots (0.00 GB the extra ones beside slot 0), 1.96 GB kept
+q4e: K/V for 131072 positions (11 layers): in host memory, a cache of 95176 on the cards
+q4e: exchange through page-locked host memory, one CUDA graph a card a token
+q4e: drafter: the MTP layer, 49146 draft tokens
+q4e: prompts of 33+ tokens in chunks of 4096 (1.30 GB a card, 0.26 GB left), the MTP layer's cache too
+q4e: Q4E_PF_HCSPLIT=1: the read's mixers over each card's own rows (after PLE layer 1)
+q4e: GB free on the cards after: weights and K/V 1.92, drafter 1.87, token graph 1.86, window graphs 1.58, MTP graphs 1.56, reader 0.26
+q4e serve: 250 MB free on the cards when serving
+q4e serve: loaded in 21.6 s, spec 2, lookup 15, max context 131072
+q4e serve: prompt 25 = 0 reused + 25 read in 94 ms (265.2 tok/s), 17 generated in 154 ms (110.1 tok/s), 9 windows, drafts 8 of 17, stop
+q4e serve: prompt 36 = 0 reused + 36 read in 124 ms (290.4 tok/s), 512 generated in 4286 ms (119.5 tok/s), 283 windows, drafts 228 of 408, length
+q4e: slot 0's conversation (547 tokens, 41.3 MB a card) parked in 12.0 ms; 1 parked, 0.04 GB
+q4e serve: prompt 41 = 0 reused + 41 read in 129 ms (318.3 tok/s), 512 generated in 3648 ms (140.3 tok/s), 222 windows, drafts 289 of 394, length
+q4e: slot 0's conversation (552 tokens, 41.4 MB a card) parked in 12.6 ms; 2 parked, 0.08 GB
+q4e serve: prompt 45 = 0 reused + 45 read in 131 ms (343.5 tok/s), 512 generated in 4384 ms (116.8 tok/s), 305 windows, drafts 206 of 380, length
+q4e: slot 0's conversation (556 tokens, 41.4 MB a card) parked in 11.6 ms; 3 parked, 0.12 GB
+q4e serve: prompt 44 = 0 reused + 44 read in 130 ms (338.0 tok/s), 512 generated in 4387 ms (116.7 tok/s), 304 windows, drafts 207 of 384, length
+q4e: slot 0's conversation (555 tokens, 41.4 MB a card) parked in 12.0 ms; 4 parked, 0.17 GB
+q4e serve: prompt 36 = 0 reused + 36 read in 123 ms (292.1 tok/s), 512 generated in 3383 ms (151.3 tok/s), 224 windows, drafts 287 of 375, length
+q4e: slot 0's conversation (547 tokens, 41.3 MB a card) parked in 11.5 ms; 5 parked, 0.21 GB
+q4e serve: prompt 41 = 0 reused + 41 read in 129 ms (317.6 tok/s), 512 generated in 3459 ms (148.0 tok/s), 238 windows, drafts 273 of 359, length
+q4e: slot 0's conversation (552 tokens, 41.4 MB a card) parked in 11.5 ms; 6 parked, 0.25 GB
+q4e serve: prompt 45 = 0 reused + 45 read in 131 ms (342.5 tok/s), 512 generated in 3832 ms (133.6 tok/s), 273 windows, drafts 238 of 365, length
+q4e: slot 0's conversation (556 tokens, 41.4 MB a card) parked in 11.5 ms; 7 parked, 0.29 GB
+q4e serve: prompt 44 = 0 reused + 44 read in 131 ms (337.0 tok/s), 512 generated in 3768 ms (135.9 tok/s), 273 windows, drafts 238 of 349, length
+q4e: slot 0's conversation (555 tokens, 41.4 MB a card) parked in 11.6 ms; 8 parked, 0.33 GB
+q4e: slot 0's conversation (2825 tokens, its prompt, 75.0 MB a card) parked in 17.0 ms; 9 parked, 0.41 GB
+q4e serve: prompt 2826 = 0 reused + 2826 read in 1596 ms (1770.4 tok/s), 2776 generated in 9048 ms (306.8 tok/s), 185 windows, drafts 2591 of 2673, stop
+q4e: slot 0's conversation (5602 tokens, 116.0 MB a card) parked in 23.3 ms; 10 parked, 0.52 GB
+q4e: slot 0's conversation (2825 tokens, its prompt, 75.0 MB a card) parked in 16.5 ms; 11 parked, 0.60 GB
+q4e serve: prompt 2826 = 0 reused + 2826 read in 1597 ms (1769.6 tok/s), 2776 generated in 9041 ms (307.0 tok/s), 185 windows, drafts 2591 of 2673, stop
