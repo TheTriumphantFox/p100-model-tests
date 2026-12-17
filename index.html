@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/cWKUNA/3miRmf+rwvIHw/iBpFhOgao9o4KLNZgIPEg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y56lS2UYLAkTxPq58CNc5y8zZO+w2gIxmV9ulfdwzlg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -146,21 +146,21 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
     <div class="tile"><div class="v">28<small>/50</small></div><div class="l">Aider Polyglot exercises solved by qwen3.6-27b-abliterated, the best of the four models run on 50 (thinking off)</div></div>
     <div class="tile"><div class="v">20<small>/25</small></div><div class="l">solved by Qwen3.8-27B Q6_K with thinking on. qwen3.6-27b got 16 of the same 25 with thinking off (p=0.29)</div></div>
     <div class="tile"><div class="v">38–40 <small>tok/s</small></div><div class="l">Flash-Next on Strata in agent turns: an 84 GB model on 32 GB of VRAM</div></div>
-    <div class="tile"><div class="v">67–70 <small>tok/s</small></div><div class="l">Qwen4-35B-A3B on Strata, and still about 60 at 117k tokens deep</div></div>
+    <div class="tile"><div class="v">123 <small>tok/s</small></div><div class="l">Qwen4-35B-A3B on the q4e engine, 1.8× our Strata setup, and 307 tok/s on code edits</div></div>
     <div class="tile"><div class="v">+24–73 %</div><div class="l">decode speed from tensor split on 12 models that fit on the cards</div></div>
     <div class="tile"><div class="v">0 <small>/ 375</small></div><div class="l">tau-bench tasks with a tool-call parse failure, across about 4,000 calls</div></div>
   </div>
 </header>
 
 <section id="standing">
-  <h2>Where things stand (15 December)</h2>
+  <h2>Where things stand (17 December)</h2>
   <p class="sub">Models are judged on all-around use: accuracy, editing, tool use, speed and context together. The AIOS planner tests have their own goal and their own section.</p>
   <div class="verdict">
     <ul>
       <li><b>Everyday model:</b> <code>Qwen3.8-Flash-Next</code> IQ3_S on the Strata engine, with a 192k window. It runs agent turns at 38–40 tok/s and still decodes at about 33 on a 128k prompt. This quant has no accuracy score; the scores below are from the smaller IQ2_XXS.</li>
       <li><b>Best measured accuracy:</b> <code>qwen3.6-27b-abliterated</code> and <code>Qwen3.8-27B</code> UD-Q6_K, which tests cannot separate. They tie on thinking-on MMLU-Pro (87.1 and 88.6). On editing, the Q6_K with thinking on leads 20 to 16 of 25, which is not significant. Only the 3.6 has a tool-use score (66 % on tau-bench, the best full run).</li>
       <li><b>Accuracy for the least time:</b> <code>qwen3.6-35b-a3b</code>. It is level with qwen3.6-27b on editing (24 and 28 of 50, p=0.45) at 3.6× the speed.</li>
-      <li><b>Fastest new model:</b> <code>Qwen4-35B-A3B</code> on Strata. It also passed the clock test without help, twice. No accuracy benchmark yet.</li>
+      <li><b>Fastest new model:</b> <code>Qwen4-35B-A3B</code> on the q4e engine: 123 tok/s writing, 307 on code edits, a 23-turn coding session in 229 s against 389–393 s on Strata 0.2.28. It also passed the clock test without help, twice (on llama.cpp and Strata). No accuracy benchmark yet.</li>
       <li><b>Images:</b> <code>MiniMax H3-Image</code> for looks, <code>FLUX.2 klein 4B</code> for speed. <a href="#comfy">Details</a></li>
       <li><b>Not measured yet:</b> accuracy of Flash-Next IQ3_S and of every model added since October; MMLU-Pro, HumanEval and tau-bench for qwen3.6-35b-a3b; thinking-on editing past the first 25 exercises.</li>
     </ul>
@@ -251,8 +251,10 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
     <thead><tr><th>Model</th><th>Engine</th><th class="num">File GB</th><th class="num">Context</th><th class="num">Decode, short</th><th class="num">Decode, deep</th><th class="num">Prompt tok/s</th></tr></thead>
     <tbody>
       <tr class="hl"><td><b>Qwen3.8-Flash-Next</b> IQ3_S</td><td>Strata 0.2.24</td><td class="num">83.6</td><td class="num">192k</td><td class="num">38–40 <span class="tag">agent turns</span></td><td class="num">32.6 <span class="tag">128k, 0.1.43</span></td><td class="num">329; 401 <span class="tag">128k, 0.1.43</span></td></tr>
-      <tr class="hl"><td><b>Qwen4-35B-A3B</b> UD-Q4_K_XL</td><td>Strata 0.2.28</td><td class="num">36.2</td><td class="num">128k</td><td class="num">67–70</td><td class="num">59–63 <span class="tag">117k</span></td><td class="num">970 <span class="tag">117k</span></td></tr>
+      <tr class="hl"><td><b>Qwen4-35B-A3B</b> UD-Q4_K_XL</td><td>q4e (Scream-P100 64a73ef)</td><td class="num">36.2</td><td class="num">128k</td><td class="num">123; 142 <span class="tag">temp 1.0; 0</span></td><td class="num"><span class="na">not run</span></td><td class="num">1,700 <span class="tag">113k</span></td></tr>
+      <tr><td>Qwen4-35B-A3B UD-Q4_K_XL</td><td>Strata 0.2.28</td><td class="num">36.2</td><td class="num">128k</td><td class="num">67–70</td><td class="num">59–63 <span class="tag">117k</span></td><td class="num">970 <span class="tag">117k</span></td></tr>
       <tr><td>Qwen4-35B-A3B UD-Q4_K_XL</td><td>llama.cpp b12992</td><td class="num">36.2</td><td class="num">128k</td><td class="num">50–51</td><td class="num">35 <span class="tag">117k</span></td><td class="num">245 <span class="tag">117k</span></td></tr>
+      <tr><td>Qwen3.8-Flash-Next IQ3_S</td><td>strata-split-2 (Scream-P100)</td><td class="num">83.6</td><td class="num">192k</td><td class="num">34–35 <span class="tag">agent turns</span></td><td class="num"><span class="na">not run</span></td><td class="num">910 <span class="tag">113k</span></td></tr>
       <tr><td><b>Inkling 2 Mini</b> UD-Q4_K_XL</td><td>Strata 0.2.24</td><td class="num">17.6</td><td class="num">128k</td><td class="num">38.4</td><td class="num">24.2 <span class="tag">79k</span></td><td class="num">190 <span class="tag">41k</span></td></tr>
       <tr><td>Inkling 2 Mini UD-Q4_K_XL</td><td>llama.cpp b12969</td><td class="num">17.6</td><td class="num">128k</td><td class="num">30.3</td><td class="num">22.9 <span class="tag">79k</span></td><td class="num">257 <span class="tag">41k</span></td></tr>
       <tr><td><b>Kolibri-1</b> 78B Q5_K_M</td><td>llama.cpp b12992</td><td class="num">60.3</td><td class="num">128k</td><td class="num">31.5</td><td class="num">28.0 <span class="tag">58k</span></td><td class="num">180 <span class="tag">58k</span></td></tr>
@@ -285,6 +287,8 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
       <tr><td>Ling: bigger batches</td><td><code>-ub 1024 -b 2048</code> reads prompts 31 % faster (136 to 178 tok/s). Threads, polling and a smaller window did not move decode. ik_llama.cpp ran at half the speed and broke on long prompts.</td><td><a data-md="results/2026-12-08/ling-speed/REPORT.md">Ling speed</a></td></tr>
       <tr><td>Models near the size of RAM</td><td>Use <code>--load-mode none</code>. With mmap, Ling thrashed the page cache at 0.3–3.3 tok/s; read into RAM it ran at 16–21 from the first request.</td><td><a data-md="results/2026-12-04/moe-quartet-setup/README.md">setup</a></td></tr>
       <tr><td>MTP with experts in RAM</td><td>A tie on both Lings: 3.0 went from 18.4 to 17.7 tok/s and 3.2 from 22.2 to 23.3. Checking several drafts at once pulls in more experts from RAM.</td><td><a data-md="results/2026-10-29/ling-mtp-128k/REPORT.md">Ling 3.0</a>, <a data-md="results/2026-12-04/moe-quartet-setup/README.md">Ling 3.2</a></td></tr>
+      <tr><td>Qwen4: the q4e engine</td><td>Against Strata 0.2.28 on the same file, two fresh starts each: writing 123 against 69 tok/s, code edits 307 against 111, a 23-turn coding session 229 s against 389–393 s, every check passed. It fills both cards. Strata 0.2.32 tied our 0.2.28; the zzzprojectpage P100 kernels came second (96–105 tok/s).</td><td><a data-md="results/2026-12-15/qwen4-three-engines/README.md">three engines</a></td></tr>
+      <tr><td>Flash-Next: the split engine</td><td><code>strata-split-2</code> reads a 113k prompt in 124 s against 247 s and runs the 23-step coding session in 547 s against 910–921 s, but edits at 27 against 57 tok/s and waits 6 to 7 s on small steps. Over 286 real turns the estimate is a tie (175 against 174 min), so Strata 0.2.24 stays.</td><td><a data-md="results/2026-12-16/flash-next-split2/README.md">split engine</a></td></tr>
       <tr><td>Refusal vector on Qwen4</td><td>Removing one direction at run time took refusals on 10 borderline prompts from 5 to 0, for about 5 % of the speed. Accuracy drift was not measured.</td><td><a data-md="results/2026-12-11/qwen4-refusal-vector/REPORT.md">refusal vector</a></td></tr>
     </tbody></table></div>
 </section>
@@ -472,7 +476,7 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
 </div>
 
 <footer><div class="wrap">
-  Last updated 15 December 2026. The raw data includes model outputs and logs; personal details in later reports are replaced with neutral ones. Dataset content (HumanEval, MMLU-Pro, tau-bench, GenEval, T2I-CompBench, the Exercism exercises in Aider Polyglot) remains under its upstream licences, listed in <a href="dataset_manifest.json">dataset_manifest.json</a>.
+  Last updated 17 December 2026. The raw data includes model outputs and logs; personal details in later reports are replaced with neutral ones. Dataset content (HumanEval, MMLU-Pro, tau-bench, GenEval, T2I-CompBench, the Exercism exercises in Aider Polyglot) remains under its upstream licences, listed in <a href="dataset_manifest.json">dataset_manifest.json</a>.
 </div></footer>
 
 <div id="tip" role="tooltip"></div>
@@ -724,7 +728,7 @@ let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(dra
 /* ---------- model inventory ---------- */
 const MODELS = [
   ["Qwen3.8-Flash-Next GSQ-RCO IQ3_S (2 shards)","83.6","fast","Everyday model on Strata 0.2.24, 192k window, 38–40 tok/s in agent turns. Accuracy of this quant not scored."],
-  ["Qwen4-35B-A3B UD-Q4_K_XL (2 shards)","36.2","fast","On Strata 0.2.28, 128k window, 67–70 tok/s. 11.5 GB of the file is an n-gram table kept in RAM. Accuracy not scored."],
+  ["Qwen4-35B-A3B UD-Q4_K_XL (2 shards)","36.2","fast","On q4e since 16 December, 128k window, 123 tok/s (307 on edits), both cards full. The uncensored twin stays on Strata 0.2.28 at 67–70 tok/s. Accuracy not scored."],
   ["Ling-3.2-air IQ3_M (Vultr)","59.7","fast","124B MoE, 23.5 tok/s, needs the RoPE patch for llama.cpp. About 33 GB held in RAM. Accuracy not scored."],
   ["qwen3.6-27b-abliterated Q5_K_P","20.8","archive","Best or level on every accuracy test: 87.1 thinking-on MMLU-Pro, 28/50 Aider, 66 % tau-bench. 11.1 → 18.8 tok/s, 30 on general prompts with Qwen3.8's MTP file."],
   ["Qwen3.8-27B UD-Q6_K (built-in MTP)","22.0","archive","88.6 thinking-on MMLU-Pro and 20/25 Aider with thinking on. 126k window at 28 tok/s."],
@@ -836,6 +840,8 @@ const IDX = [
   ["2026-12-08","qwen4-35b-a3b-dial-eval","Clock test: Qwen4 on Strata","Three clocks unaided in 40 minutes.","REPORT.md"],
   ["2026-12-09","ling-3.2-air-dial-eval","Clock test: Ling-3.2-air, patched","No runaway thinking; three clocks after one message.","REPORT.md"],
   ["2026-12-11","qwen4-refusal-vector","Qwen4 refusal vector","Refusals on 10 borderline prompts 5 → 0, about 5 % slower. Report only; outputs not published.","REPORT.md"],
+  ["2026-12-15","qwen4-three-engines","Qwen4: q4e, Strata 0.2.32 and P100 kernels","q4e writes 1.8× and edits 2.8× as fast as our Strata 0.2.28, coding session 229 s against 389–393 s, all checks passed. Strata 0.2.32 a tie.","README.md"],
+  ["2026-12-16","flash-next-split2","Flash-Next on the P100 split engine","Big prompts read twice as fast, but edits at half speed and small steps wait 6–7 s. Estimated over 286 real turns: a tie, so the live setup stays.","README.md"],
 ];
 const EARLY = [
   ["2026-09-01","local-llm-benchmark","Ollama throughput (GTX 1660)","12 tags × 12 prompts, 720 requests, with graphs.","graphs/index.html"],

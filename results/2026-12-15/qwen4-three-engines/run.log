@@ -1,0 +1,94 @@
+9:51:52 PM run --quick: Q N M K1 K2 ; cards 7 MiB 7 MiB
+9:52:16 PM Q-2151 up in 24 s; VRAM 16031 MiB 16031 MiB; RAM available 34.0 GiB
+9:53:10 PM Q-2151 bench exit 0
+9:53:39 PM N-2153 up in 23 s; VRAM 13441 MiB 14793 MiB; RAM available 31.6 GiB
+9:55:36 PM N-2153 bench exit 0
+9:56:04 PM M-2155 up in 22 s; VRAM 13437 MiB 14789 MiB; RAM available 31.3 GiB
+9:58:01 PM M-2155 bench exit 0
+9:58:20 PM K1-2158 up in 13 s; VRAM 15673 MiB 7 MiB; RAM available 31.9 GiB
+9:59:39 PM K1-2158 bench exit 0
+10:00:03 PM K2-2159 up in 19 s; VRAM 11869 MiB 14307 MiB; RAM available 30.5 GiB
+10:01:08 PM K2-2159 bench exit 0
+10:01:12 PM all arms done
+stopping the other models: strata-qwen4.service llama-nemotron.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+10:01:19 PM restored: strata.service active
+10:01:32 PM run --quick: K2 K3 ; cards 7 MiB 7 MiB
+10:01:51 PM K2-2201 up in 19 s; VRAM 11875 MiB 14487 MiB; RAM available 30.1 GiB
+10:03:10 PM K2-2201 bench exit 0
+10:03:29 PM K3-2203 up in 13 s; VRAM 15789 MiB 7 MiB; RAM available 31.5 GiB
+10:04:49 PM K3-2203 bench exit 0
+10:04:54 PM all arms done
+stopping the other models: strata-qwen4.service llama-nemotron.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+10:05:01 PM restored: strata.service active
+10:05:13 PM run : B Q K1 K2 M N N M K2 K1 Q B ; cards 7 MiB 7 MiB
+10:05:33 PM B-2205 up in 20 s; VRAM 13437 MiB 14789 MiB; RAM available 31.2 GiB
+10:15:50 PM B-2205 bench exit 0
+CHECKED B
+10:16:19 PM Q-2215 up in 23 s; VRAM 16031 MiB 16031 MiB; RAM available 34.0 GiB
+10:22:13 PM Q-2215 bench exit 0
+CHECKED Q
+10:22:31 PM K1-2222 up in 12 s; VRAM 15673 MiB 7 MiB; RAM available 31.9 GiB
+10:31:11 PM K1-2222 bench exit 0
+CHECKED K1
+10:31:36 PM K2-2231 up in 19 s; VRAM 11869 MiB 14477 MiB; RAM available 30.2 GiB
+10:39:21 PM K2-2231 bench exit 0
+CHECKED K2
+10:39:48 PM M-2239 up in 21 s; VRAM 13437 MiB 14789 MiB; RAM available 31.3 GiB
+10:50:01 PM M-2239 bench exit 0
+CHECKED M
+10:50:27 PM N-2250 up in 20 s; VRAM 13441 MiB 14793 MiB; RAM available 31.5 GiB
+11:00:39 PM N-2250 bench exit 0
+CHECKED N
+11:01:05 PM N-2300 up in 20 s; VRAM 13441 MiB 14793 MiB; RAM available 31.5 GiB
+11:09:30 PM N-2300 bench exit 0
+11:09:57 PM M-2309 up in 21 s; VRAM 13437 MiB 14789 MiB; RAM available 32.0 GiB
+11:18:21 PM M-2309 bench exit 0
+11:18:45 PM K2-2318 up in 19 s; VRAM 11875 MiB 14487 MiB; RAM available 30.3 GiB
+11:25:18 PM K2-2318 bench exit 0
+11:25:35 PM K1-2325 up in 12 s; VRAM 15673 MiB 7 MiB; RAM available 31.8 GiB
+11:32:30 PM K1-2325 bench exit 0
+11:32:57 PM Q-2332 up in 22 s; VRAM 16031 MiB 16031 MiB; RAM available 33.8 GiB
+11:37:40 PM Q-2332 bench exit 0
+11:38:07 PM B-2337 up in 21 s; VRAM 13437 MiB 14789 MiB; RAM available 31.2 GiB
+11:46:35 PM B-2337 bench exit 0
+11:46:40 PM all arms done
+stopping the other models: strata-qwen4.service llama-nemotron.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+11:46:47 PM restored: strata.service active
+11:51:04 PM run --quick: B Q Q4 K2 ; cards 7 MiB 7 MiB
+11:51:26 PM B-2351 up in 22 s; VRAM 13437 MiB 14789 MiB; RAM available 31.3 GiB
+11:52:40 PM B-2351 bench exit 0
+11:53:09 PM Q-2352 up in 23 s; VRAM 16031 MiB 16031 MiB; RAM available 33.9 GiB
+11:53:53 PM Q-2352 bench exit 0
+11:54:19 PM Q4-2353 up in 20 s; VRAM 16095 MiB 16095 MiB; RAM available 34.2 GiB
+11:55:06 PM Q4-2353 bench exit 0
+11:55:31 PM K2-2355 up in 19 s; VRAM 11875 MiB 14487 MiB; RAM available 30.3 GiB
+11:56:30 PM K2-2355 bench exit 0
+11:56:36 PM all arms done
+stopping the other models: strata-qwen4.service llama-nemotron.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+11:56:43 PM restored: strata.service active
+11:56:49 PM run --quick: Q4 ; cards 7 MiB 7 MiB
+11:57:10 PM Q4-2356 up in 21 s; VRAM 16095 MiB 16095 MiB; RAM available 33.6 GiB
+11:58:04 PM Q4-2356 bench exit 0
+11:58:10 PM all arms done
+stopping the other models: strata-qwen4.service llama-nemotron.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+11:58:17 PM restored: strata.service active

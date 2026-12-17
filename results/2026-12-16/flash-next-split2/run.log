@@ -1,0 +1,99 @@
+9:24:15 AM run --loadonly: S ; cards 7 MiB 7 MiB; RAM 59943 MiB; cap 57G
+9:25:03 AM RAM floor: 1280 MiB available, killed split2-S-0924
+9:25:03 AM S-0924 FAILED to start after 48 s: [strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] still starting (20 s) - please wait ...
+[strata] still starting (40 s) - please wait ...
+9:25:07 AM all arms done
+stopping the other models: q4e-qwen4.service llama-nemotron.service strata-qwen4.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+9:25:15 AM restored: strata.service active
+9:25:55 AM run --loadonly: S2 ; cards 7 MiB 7 MiB; RAM 60175 MiB; cap 58G
+9:26:59 AM S2-0925 FAILED to start after 64 s:   fnx: FNX_FOLD 7: a window's small launches folded into their neighbours
+  fnx: warm: verify 1 rows done
+  sfnx: failed: instantiate: out of memory
+9:27:03 AM all arms done
+stopping the other models: q4e-qwen4.service llama-nemotron.service strata-qwen4.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+9:27:10 AM restored: strata.service active
+9:27:24 AM run --loadonly: S2 ; cards 7 MiB 7 MiB; RAM 60273 MiB; cap 58G
+9:28:20 AM S2-0927 FAILED to start after 56 s:   fnx: HOSTRING build: the cards exchange through page-locked host memory; peer access is never enabled, no peer probe, IOMMU and BAR1 checks skipped
+  fnx: FNX_PREFETCH: the next layer's guessed experts copied ahead, 6 a row, in windows of 4 rows and more
+  sfnx: failed: FNX_EXPERT_DYN_GIB: VRAM short by 203 MiB on a card (489 slots): raise FNX_EXPERT_RAM_GIB by about 1 GiB
+9:28:24 AM all arms done
+stopping the other models: q4e-qwen4.service llama-nemotron.service strata-qwen4.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+9:28:31 AM restored: strata.service active
+9:28:41 AM run --loadonly: S2 ; cards 7 MiB 7 MiB; RAM 60229 MiB; cap 58G
+9:29:45 AM S2-0928 first answer 64 s after start; VRAM 15903 MiB 15903 MiB; RAM available 14644 MiB; {"id": "chatcmpl-786ba29fc4d74dbc9c8e46b8", "object": "chat.completion", "created": 1797431382, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants 17 * 23 calculated and just the number as the answer.\
+9:29:54 AM all arms done
+stopping the other models: q4e-qwen4.service llama-nemotron.service strata-qwen4.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+9:30:01 AM restored: strata.service active
+9:30:15 AM run --quick: S2 L ; cards 7 MiB 7 MiB; RAM 60431 MiB; cap 58G
+9:31:18 AM S2-0930 first answer 63 s after start; VRAM 15903 MiB 15903 MiB; RAM available 14698 MiB; {"id": "chatcmpl-f7e61a80928449a9b73d6145", "object": "chat.completion", "created": 1797431475, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants the product of 17 and 23, just the number.\n\n17 × 23
+9:40:23 AM S2-0930 bench exit 0; RAM available 13900 MiB
+9:41:16 AM L-0940 first answer 44 s after start; VRAM 15215 MiB 15101 MiB; RAM available 17763 MiB; {"id": "chatcmpl-a7245dc2c6b04682bcd41f67", "object": "chat.completion", "created": 1797432073, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants just the result of 17 * 23.\n\n17 * 23 = 17 * 20 + 17 
+9:49:38 AM L-0940 bench exit 0; RAM available 16563 MiB
+stopping the other models: q4e-qwen4.service llama-nemotron.service strata-qwen4.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+9:49:53 AM restored: strata.service active
+9:49:58 AM run --tune: S3 S4 S2 L ; cards 7 MiB 7 MiB; RAM 60245 MiB; cap 58G
+9:51:02 AM S3-0949 first answer 64 s after start; VRAM 15903 MiB 15903 MiB; RAM available 14652 MiB; {"id": "chatcmpl-e49db64d6d964d2daa41dc3e", "object": "chat.completion", "created": 1797432659, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants just the number result of 17 * 23.\n\n17 * 23 = 391\n"
+9:57:57 AM S3-0949 bench exit 0; RAM available 14081 MiB
+9:59:08 AM S4-0958 first answer 63 s after start; VRAM 15903 MiB 15903 MiB; RAM available 14585 MiB; {"id": "chatcmpl-9aca3a506fe54b47ac2c9276", "object": "chat.completion", "created": 1797433145, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants the product of 17 and 23, just the number.\n\n17 × 23
+10:05:29 AM S4-0958 bench exit 0; RAM available 13961 MiB
+10:06:41 AM S2-1005 first answer 64 s after start; VRAM 15903 MiB 15903 MiB; RAM available 14638 MiB; {"id": "chatcmpl-e31fa7a0fe554df99a6128fc", "object": "chat.completion", "created": 1797433598, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants just the number result of 17 * 23.\n\n17 * 23 = 391\n"
+10:13:32 AM S2-1005 bench exit 0; RAM available 14082 MiB
+10:14:25 AM L-1013 first answer 44 s after start; VRAM 15215 MiB 15101 MiB; RAM available 17819 MiB; {"id": "chatcmpl-6523d5ce9ef943f9b5d791cf", "object": "chat.completion", "created": 1797434062, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants the result of 17 * 23, just the number.\n\n17 * 23 = 3
+10:22:30 AM L-1013 bench exit 0; RAM available 16368 MiB
+10:22:38 AM all arms done
+stopping the other models: q4e-qwen4.service llama-nemotron.service strata-qwen4.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+10:22:45 AM restored: strata.service active
+10:23:06 AM run --loadonly: S5 ; cards 7 MiB 7 MiB; RAM 60250 MiB; cap 58G
+10:24:11 AM S5-1023 first answer 65 s after start; VRAM 15903 MiB 15903 MiB; RAM available 13628 MiB; {"id": "chatcmpl-52874867ad874bb499b5396e", "object": "chat.completion", "created": 1797434647, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants me to calculate 17 * 23 and give just the number.\n\n1
+PICTURE 14.4 s: A red circle is on the left and 47 is on the right.
+10:24:26 AM after picture: RAM available 13616 MiB
+10:24:34 AM all arms done
+stopping the other models: q4e-qwen4.service llama-nemotron.service strata-qwen4.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+10:24:41 AM restored: strata.service active
+7:00:03 PM run : S5 L S5 L ; cards 7 MiB 7 MiB; RAM 59995 MiB; cap 58G
+7:01:10 PM S5-1900 first answer 67 s after start; VRAM 15903 MiB 15903 MiB; RAM available 13401 MiB; {"id": "chatcmpl-6eb51d36db5f4500855ecce3", "object": "chat.completion", "created": 1797465666, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants the product of 17 and 23. Let me calculate: 17 × 23 =
+7:18:53 PM S5-1900 bench exit 0; RAM available 12439 MiB
+CHECKED S5
+7:19:47 PM L-1919 first answer 45 s after start; VRAM 15215 MiB 15101 MiB; RAM available 17862 MiB; {"id": "chatcmpl-50e5aa2639694ef1b35fb8b1", "object": "chat.completion", "created": 1797466784, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants the result of 17 * 23.\n\n17 * 23 = 17 * 20 + 17 * 3 =
+7:43:40 PM L-1919 bench exit 0; RAM available 12505 MiB
+CHECKED L
+7:44:55 PM S5-1943 first answer 66 s after start; VRAM 15903 MiB 15903 MiB; RAM available 13521 MiB; {"id": "chatcmpl-15e367343ff948118df720da", "object": "chat.completion", "created": 1797468291, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants the result of 17 * 23.\n\n17 * 23 = 17 * 20 + 17 * 3 =
+7:59:41 PM S5-1943 bench exit 0; RAM available 12537 MiB
+8:00:35 PM L-1959 first answer 45 s after start; VRAM 15215 MiB 15101 MiB; RAM available 17852 MiB; {"id": "chatcmpl-f4af5c1d32f547e6927aab84", "object": "chat.completion", "created": 1797469232, "model": "qwen3.8-flash-next-iq3_s", "choices": [{"index": 0, "message": {"role": "assistant", "content": "391", "reasoning_content": "The user wants the result of 17 * 23, just the number.\n\n17 * 23 = 1
+8:19:43 PM L-1959 bench exit 0; RAM available 12560 MiB
+8:19:51 PM all arms done
+stopping the other models: q4e-qwen4.service llama-nemotron.service strata-qwen4.service llama-ling.service llama-inkling.service llama-kolibri.service
+starting strata.service
+strata is up on :8090 after 5 s
+  card 0, 7 MiB
+  card 1, 7 MiB
+8:19:58 PM restored: strata.service active

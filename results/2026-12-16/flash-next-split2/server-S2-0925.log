@@ -1,0 +1,39 @@
+loading the model (the first start takes a minute or two) ...
+[strata] layer split across GPUs [0, 1] (auto)
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] starting the engine: reading the model's weights ...
+[strata] still starting (20 s) - please wait ...
+[strata] still starting (40 s) - please wait ...
+Traceback (most recent call last):
+  File "/home/hm/AI/split2-test/strata-v0.2.9/serve/server.py", line 9609, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/hm/AI/split2-test/strata-v0.2.9/serve/server.py", line 9297, in main
+    engine = StrataEngine(exe, engine_args(cfg) + (effort_end or []), cwd=cfg.get("cwd"), log=cfg.get("log"),
+                          env=env, lazy=lazy)
+  File "/home/hm/AI/split2-test/strata-v0.2.9/serve/server.py", line 1152, in __init__
+    raise EngineDied(why + (f" (see {log})" if log else "") + note +
+                     start_failure_hint(log, log_start) + tail)
+EngineDied: the engine exited before it was ready (see /home/hm/AI/split2-test/logs/engine-S2.log)
+the engine process ended: exit code 1
+the engine log's last lines:
+  fnx: arena: card 0: 510 MiB free after its arena
+  fnx: arena: card 1: 510 MiB free after its arena
+  fnx: FNX_PF_SP: card 0 reads hc on its ring part of a chunk's rows (passes of 2 chunks and more)
+  fnx: FNX_PF_SP: card 1 reads hc on its ring part of a chunk's rows (passes of 2 chunks and more)
+  fnx: prompt buffers in the last slots of the expert pools: 2426 MiB lent while reading, 50 MiB of it unused (card 0)
+  fnx: arena: the K/V pool's own 128 pages (24576 positions), up to 1026 (196992 positions) by lending the slots of 1962 x 0.94 MiB (1.8 GiB), 1962 x 0.94 MiB (1.8 GiB)
+  fnx vram: prosto po "pogon": 138 od 16269 MiB
+  fnx vram: prosto po "pripeta plast ugibanja": 130 od 16269 MiB
+  fnx: token_embd.weight (0.7 GB) locked in RAM in 0.0 s
+  fnx: FNX_PLE_RAM=0: per_layer_token_embd.weight (28.8 GB) read from its file through the page cache
+  fnx: RAM after the load: 8.40 GiB of converted tensors freed, swap 0 -> 0 MiB, in 0.1 s
+  fnx vram: prosto po "konec nalaganja": 130 od 16269 MiB
+  fnx: warm: prompt path (1100 tokens) ...
+  fnx: FNX_PF_JOBV 7: the prompt path's expert kernel with fitted lanes
+  fnx: warm: prompt path done
+  fnx vram: prosto po "ogrevanje: branje": 130 od 16269 MiB
+  fnx: warm: verify windows ...
+  fnx: FNX_FOLD 7: a window's small launches folded into their neighbours
+  fnx: warm: verify 1 rows done
+  sfnx: failed: instantiate: out of memory

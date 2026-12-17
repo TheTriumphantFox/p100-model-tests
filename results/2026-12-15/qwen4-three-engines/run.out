@@ -1,0 +1,13 @@
+9:51:52 PM run --quick: Q N M K1 K2 ; cards 7 MiB 7 MiB
+9:52:16 PM Q-2151 up in 24 s; VRAM 16031 MiB 16031 MiB; RAM available 34.0 GiB
+9:53:10 PM Q-2151 bench exit 0
+9:53:39 PM N-2153 up in 23 s; VRAM 13441 MiB 14793 MiB; RAM available 31.6 GiB
+9:55:36 PM N-2153 bench exit 0
+9:56:04 PM M-2155 up in 22 s; VRAM 13437 MiB 14789 MiB; RAM available 31.3 GiB
+9:58:01 PM M-2155 bench exit 0
+9:58:20 PM K1-2158 up in 13 s; VRAM 15673 MiB 7 MiB; RAM available 31.9 GiB
+9:59:39 PM K1-2158 bench exit 0
+10:00:03 PM K2-2159 up in 19 s; VRAM 11869 MiB 14307 MiB; RAM available 30.5 GiB
+10:01:08 PM K2-2159 bench exit 0
+10:01:12 PM all arms done
+10:01:19 PM restored: strata.service active

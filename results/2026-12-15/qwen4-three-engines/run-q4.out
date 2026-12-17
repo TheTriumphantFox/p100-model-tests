@@ -1,0 +1,5 @@
+11:56:49 PM run --quick: Q4 ; cards 7 MiB 7 MiB
+11:57:10 PM Q4-2356 up in 21 s; VRAM 16095 MiB 16095 MiB; RAM available 33.6 GiB
+11:58:04 PM Q4-2356 bench exit 0
+11:58:10 PM all arms done
+11:58:17 PM restored: strata.service active

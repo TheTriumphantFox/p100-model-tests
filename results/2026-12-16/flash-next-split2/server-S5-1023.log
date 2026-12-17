@@ -1,0 +1,28 @@
+loading the vision encoder ...
+loading the model (the first start takes a minute or two) ...
+[strata] layer split across GPUs [0, 1] (auto)
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] still starting (20 s) - please wait ...
+[strata] still starting (40 s) - please wait ...
+[strata] parallel requests: 1 asked, the engine runs one at a time (its log says why)
+ready: http://127.0.0.1:8093/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 196608 tokens, images on)
+       open http://127.0.0.1:8093/ in a browser to chat; close this window to stop the model
+[strata] reading the prompt: 48 of 54 tokens, 1 s so far
+[strata] thinking: 28 of max 400 tokens, 36.5 tok/s, 2 s
+[strata] thinking: 57 of max 400 tokens, 31.9 tok/s, 3 s
+[strata] done: 62 tokens in 4 s (30.7 tok/s) (stop, cancel=False)
+[strata] thinking limited to 1488 of max_tokens 2000 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 157 of 162 tokens, 10 s so far
+[strata] thinking: 1 of budget 1488 (max 2000) tokens, 4.0 tok/s, 11 s
+[strata] thinking: 22 of budget 1488 (max 2000) tokens, 21.1 tok/s, 12 s
+[strata] thinking: 63 of budget 1488 (max 2000) tokens, 30.6 tok/s, 13 s
+[strata] done: 85 tokens in 14 s (27.5 tok/s) (stop, cancel=False)
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+Exception ignored while finalizing file <_io.TextIOWrapper name=5 encoding='utf-8'>:
+Traceback (most recent call last):
+  File "/home/hm/AI/split2-test/strata-v0.2.9/serve/server.py", line 3096, in shutdown
+    self.close()
+BrokenPipeError: [Errno 32] Broken pipe
+[strata] stopped

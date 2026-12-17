@@ -1,0 +1,43 @@
+[strata] card roles: Main GPU 1, Helper GPU 0 (numbers as nvidia-smi gives them)
+loading the vision encoder ...
+loading the model (the first start takes a minute or two) ...
+[strata] layer split across GPUs [0, 1] (auto)
+[strata] Drafting: MTP (DFlash2 is for Qwen3.8-Flash-Next only)
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] loading the experts into RAM (about 24 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] experts loaded: 19.92 GiB at 4.16 GiB/s (12 s so far)
+[strata] filling the GPU's expert cache (5120 experts, 9.20 GiB of VRAM) ...
+[strata] almost ready ...
+ready: http://127.0.0.1:8093/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 131072 tokens, images on)
+       open http://127.0.0.1:8093/ in a browser to chat; close this window to stop the model
+[strata] done: 25 tokens in 0 s (108.6 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 35,870 tokens, 10 s so far
+[strata] reading the prompt: 16,384 of 35,870 tokens, 14 s so far
+[strata] reading the prompt: 32,768 of 35,870 tokens, 22 s so far
+[strata] reading the prompt: 35,865 of 35,870 tokens, 25 s so far
+[strata] reading the prompt: 35,869 of 35,870 tokens, 27 s so far
+[strata] answering: 98 of max 200 tokens, 99.5 tok/s, 28 s
+[strata] done: 99 tokens in 28 s (96.8 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 28,070 tokens, 10 s so far
+[strata] reading the prompt: 16,384 of 28,070 tokens, 15 s so far
+[strata] reading the prompt: 28,065 of 28,070 tokens, 21 s so far
+[strata] reading the prompt: 28,069 of 28,070 tokens, 22 s so far
+[strata] answering: 105 of max 200 tokens, 105.3 tok/s, 23 s
+[strata] done: 125 tokens in 24 s (108.1 tok/s) (stop, cancel=False)
+[strata] answering: 89 of max 200 tokens, 124.5 tok/s, 1 s
+[strata] done: 90 tokens in 1 s (123.2 tok/s) (stop, cancel=False)
+[strata] answering: 85 of max 200 tokens, 119.2 tok/s, 1 s
+[strata] done: 122 tokens in 1 s (119.7 tok/s) (stop, cancel=False)
+[strata] done: 54 tokens in 1 s (92.0 tok/s) (stop, cancel=False)
+[strata] answering: 95 of max 200 tokens, 113.9 tok/s, 1 s
+[strata] answering: 197 of max 200 tokens, 106.6 tok/s, 2 s
+[strata] done: 200 tokens in 2 s (104.6 tok/s) (length, cancel=False)
+[strata] answering: 74 of max 200 tokens, 113.0 tok/s, 1 s
+[strata] answering: 180 of max 200 tokens, 108.0 tok/s, 2 s
+[strata] done: 200 tokens in 2 s (107.1 tok/s) (length, cancel=False)
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped
