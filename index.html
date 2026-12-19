@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y56lS2UYLAkTxPq58CNc5y8zZO+w2gIxmV9ulfdwzlg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q1a13mIwDBV5Qox00tulexZqA+p6rpOihB00uQ8197s='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -153,14 +153,15 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
 </header>
 
 <section id="standing">
-  <h2>Where things stand (17 December)</h2>
+  <h2>Where things stand (19 December)</h2>
   <p class="sub">Models are judged on all-around use: accuracy, editing, tool use, speed and context together. The AIOS planner tests have their own goal and their own section.</p>
   <div class="verdict">
     <ul>
       <li><b>Everyday model:</b> <code>Qwen3.8-Flash-Next</code> IQ3_S on the Strata engine, with a 192k window. It runs agent turns at 38–40 tok/s and still decodes at about 33 on a 128k prompt. This quant has no accuracy score; the scores below are from the smaller IQ2_XXS.</li>
       <li><b>Best measured accuracy:</b> <code>qwen3.6-27b-abliterated</code> and <code>Qwen3.8-27B</code> UD-Q6_K, which tests cannot separate. They tie on thinking-on MMLU-Pro (87.1 and 88.6). On editing, the Q6_K with thinking on leads 20 to 16 of 25, which is not significant. Only the 3.6 has a tool-use score (66 % on tau-bench, the best full run).</li>
       <li><b>Accuracy for the least time:</b> <code>qwen3.6-35b-a3b</code>. It is level with qwen3.6-27b on editing (24 and 28 of 50, p=0.45) at 3.6× the speed.</li>
-      <li><b>Fastest new model:</b> <code>Qwen4-35B-A3B</code> on the q4e engine: 123 tok/s writing, 307 on code edits, a 23-turn coding session in 229 s against 389–393 s on Strata 0.2.28. It also passed the clock test without help, twice (on llama.cpp and Strata). No accuracy benchmark yet.</li>
+      <li><b>Fastest new model:</b> <code>Qwen4-35B-A3B</code> on the q4e engine: 123 tok/s writing, 307 on code edits, a 23-turn coding session in 229 s against 389–393 s on Strata 0.2.28. It also passed the clock test without help three times: on llama.cpp, on Strata, and as the host of a collaboration with Ling-3.2-air. On our own text its Q8 quant ties the Q4. No accuracy benchmark yet.</li>
+      <li><b>Newest models:</b> <code>Mistral 5 Nano</code> (95B-A7B preview, MXFP4, experts partly in RAM) writes at 26 tok/s; <code>Muse-Glimmer 1.5 30B</code> (dense, vision) at 14. Both passed every smoke check and the clock test without help (90 and 81 minutes).</li>
       <li><b>Images:</b> <code>MiniMax H3-Image</code> for looks, <code>FLUX.2 klein 4B</code> for speed. <a href="#comfy">Details</a></li>
       <li><b>Not measured yet:</b> accuracy of Flash-Next IQ3_S and of every model added since October; MMLU-Pro, HumanEval and tau-bench for qwen3.6-35b-a3b; thinking-on editing past the first 25 exercises.</li>
     </ul>
@@ -240,8 +241,10 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
     <figure class="shot"><img src="results/2026-10-12/qwen3.8-flash-next-iq3_s-dial-eval/montage.png" alt="Three clocks by Flash-Next: a railroad dial, an open gear train and a retrograde arc dial" loading="lazy"><figcaption>Flash-Next IQ3_S on Strata, unaided, 99 minutes.</figcaption></figure>
     <figure class="shot"><img src="results/2026-12-09/ling-3.2-air-dial-eval/montage.png" alt="Three clocks by Ling-3.2-air: an orrery, a skeleton with gears and a cream Roman dial" loading="lazy"><figcaption>Ling-3.2-air with the RoPE fix, after one instruction message.</figcaption></figure>
     <figure class="shot"><img src="results/2026-12-05/nemotron-3.5-bolt-dial-eval/montage.png" alt="Three clocks by Nemotron 3.5 Bolt: a neon star dial, a gold gear and a cream dial" loading="lazy"><figcaption>Nemotron 3.5 Bolt, after two instruction messages.</figcaption></figure>
+    <figure class="shot"><img src="results/2026-12-19/mistral-5-nano-dial-eval/montage.png" alt="Three clocks by Mistral 5 Nano: a cream railroad dial, a dark skeleton with brass wheels and a neon hexagon" loading="lazy"><figcaption>Mistral 5 Nano, unaided, 90 minutes.</figcaption></figure>
+    <figure class="shot"><img src="results/2026-12-19/muse-glimmer-1.5-30b-dial-eval/montage.png" alt="Three clocks by Muse-Glimmer 1.5: a navy lunar orbit dial, an open movement with blue, steel and gold wheels and an olive field watch" loading="lazy"><figcaption>Muse-Glimmer 1.5 30B, unaided, 81 minutes.</figcaption></figure>
   </div>
-  <p class="note">One run per row, judged by screen capture, so treat it as a demonstration and not a score. Conditions changed: runs up to the morning of 5 December could read notes left by earlier runs, the later ones started without them; GLM, Ling 3.0 and Kolibri also read or copied existing clock files. More dials are in the <a href="https://thetriumphantfox.github.io/clock-gallery/">clock gallery</a>.</p>
+  <p class="note">One run per row, judged by screen capture, so treat it as a demonstration and not a score. Conditions changed: runs up to the morning of 5 December could read notes left by earlier runs, the later ones started without them; GLM, Ling 3.0 and Kolibri also read or copied existing clock files. The 18 December run had a guest model; its time counts only the host's own work. More dials are in the <a href="https://thetriumphantfox.github.io/clock-gallery/">clock gallery</a>.</p>
 </section>
 
 <section id="moe">
@@ -259,11 +262,12 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
       <tr><td>Inkling 2 Mini UD-Q4_K_XL</td><td>llama.cpp b12969</td><td class="num">17.6</td><td class="num">128k</td><td class="num">30.3</td><td class="num">22.9 <span class="tag">79k</span></td><td class="num">257 <span class="tag">41k</span></td></tr>
       <tr><td><b>Kolibri-1</b> 78B Q5_K_M</td><td>llama.cpp b12992</td><td class="num">60.3</td><td class="num">128k</td><td class="num">31.5</td><td class="num">28.0 <span class="tag">58k</span></td><td class="num">180 <span class="tag">58k</span></td></tr>
       <tr><td><b>Nemotron 3.5 Bolt</b> 74B, 24GB build</td><td>llama.cpp b12992</td><td class="num">22.0</td><td class="num">256k</td><td class="num">28</td><td class="num">26.5 <span class="tag">58k</span></td><td class="num">374 <span class="tag">58k</span></td></tr>
+      <tr><td><b>Mistral 5 Nano</b> 95B-A7B MXFP4</td><td>llama.cpp e922afc</td><td class="num">53.4</td><td class="num">128k</td><td class="num">26.1</td><td class="num">23.9 <span class="tag">50k</span></td><td class="num">192 <span class="tag">50k</span></td></tr>
       <tr><td><b>Ling-3.2-air</b> 124B IQ3_M</td><td>llama.cpp b12992 + RoPE patch</td><td class="num">59.7</td><td class="num">128k</td><td class="num">23.5</td><td class="num">22.4 <span class="tag">20k</span></td><td class="num">178 <span class="tag">20k</span></td></tr>
       <tr><td><b>Ling 3.0 Flash</b> IQ3_M</td><td>llama.cpp 0893ec9</td><td class="num">61.5</td><td class="num">128k</td><td class="num">18.4</td><td class="num"><span class="na">not run</span></td><td class="num">94 <span class="tag">7k</span></td></tr>
       <tr><td><b>GLM-4.7-Flash</b> Q6_K</td><td>llama.cpp 50631b3</td><td class="num">24.8</td><td class="num">124k</td><td class="num">41.5</td><td class="num">8.0 <span class="tag">127k</span></td><td class="num">38 <span class="tag">average to 127k</span></td></tr>
     </tbody></table></div>
-  <p class="note">Tags give the prompt depth. Rows come from different test scripts, so compare engines within a model and read the rest as a rough guide.</p>
+  <p class="note">Tags give the prompt depth. Rows come from different test scripts, so compare engines within a model and read the rest as a rough guide. For comparison, the dense <b>Muse-Glimmer 1.5 30B</b> (UD-Q4_K_XL, 17.8 GB with vision, all on the cards) writes at 14.3 tok/s and reads prompts at about 200 tok/s at 29k. <a data-md="results/2026-12-18/muse-glimmer-1.5-smoke/README.md">Report</a></p>
 
   <h3>Strata against llama.cpp: Qwen4-35B-A3B, same files, same requests (8 December)</h3>
   <div class="legend"><span><i style="background:var(--s1)"></i>Strata 0.2.28</span><span><i style="background:var(--s2)"></i>llama.cpp b12992</span></div>
@@ -289,6 +293,9 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
       <tr><td>MTP with experts in RAM</td><td>A tie on both Lings: 3.0 went from 18.4 to 17.7 tok/s and 3.2 from 22.2 to 23.3. Checking several drafts at once pulls in more experts from RAM.</td><td><a data-md="results/2026-10-29/ling-mtp-128k/REPORT.md">Ling 3.0</a>, <a data-md="results/2026-12-04/moe-quartet-setup/README.md">Ling 3.2</a></td></tr>
       <tr><td>Qwen4: the q4e engine</td><td>Against Strata 0.2.28 on the same file, two fresh starts each: writing 123 against 69 tok/s, code edits 307 against 111, a 23-turn coding session 229 s against 389–393 s, every check passed. It fills both cards. Strata 0.2.32 tied our 0.2.28; the zzzprojectpage P100 kernels came second (96–105 tok/s).</td><td><a data-md="results/2026-12-15/qwen4-three-engines/README.md">three engines</a></td></tr>
       <tr><td>Flash-Next: the split engine</td><td><code>strata-split-2</code> reads a 113k prompt in 124 s against 247 s and runs the 23-step coding session in 547 s against 910–921 s, but edits at 27 against 57 tok/s and waits 6 to 7 s on small steps. Over 286 real turns the estimate is a tie (175 against 174 min), so Strata 0.2.24 stays.</td><td><a data-md="results/2026-12-16/flash-next-split2/README.md">split engine</a></td></tr>
+      <tr><td>Qwen4: Q8 against Q4</td><td>On the owner's own English and code, perplexity is a tie (ratio Q4/Q8 0.998 ± 0.005 and 0.993 ± 0.004); they pick a different top word 9 % and 6 % of the time. On Strata the Q8 writes at 67 tok/s against 69. The Q4 stays.</td><td><a data-md="results/2026-12-18/qwen4-q8-accuracy/README.md">Q8 accuracy</a></td></tr>
+      <tr><td>Muse-Glimmer on the P100s</td><td>Needs two workarounds on llama.cpp master e922afc: <code>GGML_CUDA_DISABLE_FUSION=1</code> (otherwise warmup aborts) and the vision encoder on the CPU (on the cards it writes "RRRR..." and damages later requests).</td><td><a data-md="results/2026-12-18/muse-glimmer-1.5-smoke/README.md">Glimmer</a></td></tr>
+      <tr><td>Mistral 5 Nano: fusion on, MTP off</td><td>It needs neither Glimmer workaround: fusion on is +9 % (26.1 against 23.8 tok/s). Its MTP head is 17–20 % slower despite 70–80 % of drafts accepted, and costs 7–9 GB more RAM, as on Ling.</td><td><a data-md="results/2026-12-18/mistral-5-nano-smoke/README.md">Nano</a></td></tr>
       <tr><td>Refusal vector on Qwen4</td><td>Removing one direction at run time took refusals on 10 borderline prompts from 5 to 0, for about 5 % of the speed. Accuracy drift was not measured.</td><td><a data-md="results/2026-12-11/qwen4-refusal-vector/REPORT.md">refusal vector</a></td></tr>
     </tbody></table></div>
 </section>
@@ -476,7 +483,7 @@ tr.grp td{background:var(--surface-2);font-weight:650;font-size:12.5px;color:var
 </div>
 
 <footer><div class="wrap">
-  Last updated 17 December 2026. The raw data includes model outputs and logs; personal details in later reports are replaced with neutral ones. Dataset content (HumanEval, MMLU-Pro, tau-bench, GenEval, T2I-CompBench, the Exercism exercises in Aider Polyglot) remains under its upstream licences, listed in <a href="dataset_manifest.json">dataset_manifest.json</a>.
+  Last updated 19 December 2026. The raw data includes model outputs and logs; personal details in later reports are replaced with neutral ones. Dataset content (HumanEval, MMLU-Pro, tau-bench, GenEval, T2I-CompBench, the Exercism exercises in Aider Polyglot) remains under its upstream licences, listed in <a href="dataset_manifest.json">dataset_manifest.json</a>.
 </div></footer>
 
 <div id="tip" role="tooltip"></div>
@@ -711,7 +718,10 @@ let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(dra
 (() => {
   const C = [
     ["Qwen4-35B-A3B","Strata 0.2.28","2026-12-08","Unaided","40 minutes, two nudges.","2026-12-08/qwen4-35b-a3b-dial-eval"],
+    ["Qwen4-35B-A3B, hosting Ling-3.2-air","q4e + llama.cpp","2026-12-18","Unaided","48 minutes of its own time plus 31 of guest turns, one nudge. First run with a second model as a read-only collaborator.","2026-12-18/qwen4-35b-a3b-agree-ling-dial-eval"],
     ["Qwen4-35B-A3B","llama.cpp","2026-12-05","Unaided","70 minutes, one nudge.","2026-12-05/qwen4-35b-a3b-dial-eval"],
+    ["Muse-Glimmer 1.5 30B","llama.cpp","2026-12-19","Unaided","81 minutes, one nudge: its first turn ended with nothing running.","2026-12-19/muse-glimmer-1.5-30b-dial-eval"],
+    ["Mistral 5 Nano","llama.cpp","2026-12-19","Unaided","90 minutes, two nudges about placement.","2026-12-19/mistral-5-nano-dial-eval"],
     ["Flash-Next IQ3_S","Strata 0.1.43","2026-10-12","Unaided","99 minutes, no nudges. Overwrote a shared README.","2026-10-12/qwen3.8-flash-next-iq3_s-dial-eval"],
     ["Ling-3.2-air, patched","llama.cpp","2026-12-09","With instructions","One blank dial in two hours alone; one message and 37 minutes finished all three.","2026-12-09/ling-3.2-air-dial-eval"],
     ["Nemotron 3.5 Bolt","llama.cpp","2026-12-05","With instructions","Nothing drawn alone; two messages, 86 minutes.","2026-12-05/nemotron-3.5-bolt-dial-eval"],
@@ -729,6 +739,8 @@ let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(dra
 const MODELS = [
   ["Qwen3.8-Flash-Next GSQ-RCO IQ3_S (2 shards)","83.6","fast","Everyday model on Strata 0.2.24, 192k window, 38–40 tok/s in agent turns. Accuracy of this quant not scored."],
   ["Qwen4-35B-A3B UD-Q4_K_XL (2 shards)","36.2","fast","On q4e since 16 December, 128k window, 123 tok/s (307 on edits), both cards full. The uncensored twin stays on Strata 0.2.28 at 67–70 tok/s. Accuracy not scored."],
+  ["Mistral 5 Nano 95B-A7B preview MXFP4 (ggml-org)","53.4","fast","MoE, 26 tok/s with experts partly in RAM, 128k window. Clock test unaided. Accuracy not scored."],
+  ["Muse-Glimmer 1.5 30B UD-Q4_K_XL + mmproj","17.8","fast","Dense 28B with vision, 14 tok/s, 128k window, about 9 GB a card. Needs fusion off and vision on the CPU. Clock test unaided. Accuracy not scored."],
   ["Ling-3.2-air IQ3_M (Vultr)","59.7","fast","124B MoE, 23.5 tok/s, needs the RoPE patch for llama.cpp. About 33 GB held in RAM. Accuracy not scored."],
   ["qwen3.6-27b-abliterated Q5_K_P","20.8","archive","Best or level on every accuracy test: 87.1 thinking-on MMLU-Pro, 28/50 Aider, 66 % tau-bench. 11.1 → 18.8 tok/s, 30 on general prompts with Qwen3.8's MTP file."],
   ["Qwen3.8-27B UD-Q6_K (built-in MTP)","22.0","archive","88.6 thinking-on MMLU-Pro and 20/25 Aider with thinking on. 126k window at 28 tok/s."],
@@ -842,6 +854,13 @@ const IDX = [
   ["2026-12-11","qwen4-refusal-vector","Qwen4 refusal vector","Refusals on 10 borderline prompts 5 → 0, about 5 % slower. Report only; outputs not published.","REPORT.md"],
   ["2026-12-15","qwen4-three-engines","Qwen4: q4e, Strata 0.2.32 and P100 kernels","q4e writes 1.8× and edits 2.8× as fast as our Strata 0.2.28, coding session 229 s against 389–393 s, all checks passed. Strata 0.2.32 a tie.","README.md"],
   ["2026-12-16","flash-next-split2","Flash-Next on the P100 split engine","Big prompts read twice as fast, but edits at half speed and small steps wait 6–7 s. Estimated over 286 real turns: a tie, so the live setup stays.","README.md"],
+  ["2026-12-18","qwen4-q8-setup","Qwen4 Q8 on Strata","The UD-Q8_K_XL loads in 30 s and writes at 67 tok/s against the Q4's 69. Test install, since deleted.","smoke.log"],
+  ["2026-12-18","qwen4-q8-accuracy","Qwen4: Q8 against Q4 on our own text","Perplexity a tie on English and code; different top word 6–9 % of the time. The Q4 stays.","README.md"],
+  ["2026-12-18","qwen4-35b-a3b-agree-ling-dial-eval","Clock test: Qwen4 hosting Ling","Three clocks unaided: 48 minutes of its own time and 31 of guest turns, with a model swap for each turn.","REPORT.md"],
+  ["2026-12-18","muse-glimmer-1.5-smoke","Muse-Glimmer 1.5 30B first run","5 of 5 checks, 14 tok/s, about 200 tok/s prompt at 29k. Needs fusion off and the vision encoder on the CPU.","README.md"],
+  ["2026-12-18","mistral-5-nano-smoke","Mistral 5 Nano first run","5 of 5 checks in every arm, 26 tok/s, 192 tok/s prompt at 50k. Fusion on +9 %, MTP 20 % slower.","README.md"],
+  ["2026-12-19","mistral-5-nano-dial-eval","Clock test: Mistral 5 Nano","Three clocks unaided in 90 minutes, two nudges about placement.","REPORT.md"],
+  ["2026-12-19","muse-glimmer-1.5-30b-dial-eval","Clock test: Muse-Glimmer 1.5 30B","Three clocks unaided in 81 minutes, one nudge.","REPORT.md"],
 ];
 const EARLY = [
   ["2026-09-01","local-llm-benchmark","Ollama throughput (GTX 1660)","12 tags × 12 prompts, 720 requests, with graphs.","graphs/index.html"],

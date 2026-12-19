@@ -1,0 +1,41 @@
+[
+ {
+  "test": "prose",
+  "wall_s": 100.5,
+  "gen_tokens": 2603,
+  "decode_tok_s": 26.19,
+  "prompt_tokens": 55,
+  "draft_n": null,
+  "draft_accepted": null,
+  "reasoning_chars": 8310,
+  "answer_chars": 3947,
+  "finish": "stop",
+  "answer_head": "A GFCI, or ground-fault circuit-interrupter, outlet protects people by watching the current going to and returning from an appliance. Under normal conditions, t"
+ },
+ {
+  "test": "code",
+  "wall_s": 111.8,
+  "gen_tokens": 2881,
+  "decode_tok_s": 26.05,
+  "prompt_tokens": 66,
+  "draft_n": null,
+  "draft_accepted": null,
+  "reasoning_chars": 7843,
+  "answer_chars": 3492,
+  "finish": "stop",
+  "answer_head": "\"\"\"A small least-recently-used (LRU) cache with usage statistics.\"\"\"\n\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"An LRU cache with a fixed max"
+ },
+ {
+  "test": "json",
+  "wall_s": 113.3,
+  "gen_tokens": 2921,
+  "decode_tok_s": 26.05,
+  "prompt_tokens": 67,
+  "draft_n": null,
+  "draft_accepted": null,
+  "reasoning_chars": 4441,
+  "answer_chars": 5400,
+  "finish": "stop",
+  "answer_head": "[\n  {\n    \"name\": \"Moonmelon Radish\",\n    \"days_to_harvest\": 28,\n    \"spacing_inches\": 2,\n    \"sun\": \"full\",\n    \"water\": \"medium\",\n    \"note\": \"Its pearl-white"
+ }
+]

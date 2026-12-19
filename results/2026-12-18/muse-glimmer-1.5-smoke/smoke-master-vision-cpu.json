@@ -1,0 +1,86 @@
+[
+ {
+  "test": "arith",
+  "ok": true,
+  "wall_s": 9.3,
+  "prompt_tokens": 166,
+  "prefill_tok_s": 60.0,
+  "gen_tokens": 94,
+  "decode_tok_s": 14.3,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 277,
+  "answer": "391",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "code",
+  "ok": true,
+  "wall_s": 85.8,
+  "prompt_tokens": 27,
+  "prefill_tok_s": 24.8,
+  "gen_tokens": 1211,
+  "decode_tok_s": 14.3,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 4545,
+  "answer": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "tool_call",
+  "ok": true,
+  "wall_s": 11.8,
+  "prompt_tokens": 672,
+  "prefill_tok_s": 105.7,
+  "gen_tokens": 79,
+  "decode_tok_s": 14.3,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 50,
+  "answer": "I'll check the current weather for Springfield.",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Springfield\"}"
+    },
+    "id": "hp2UaHDWwuUvazSjfXIqgn4XjQVUP69g"
+   }
+  ],
+  "finish": "tool_calls"
+ },
+ {
+  "test": "vision",
+  "ok": true,
+  "wall_s": 32.9,
+  "prompt_tokens": 304,
+  "prefill_tok_s": 44.4,
+  "gen_tokens": 374,
+  "decode_tok_s": 14.3,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 1439,
+  "answer": "The shape on the left is a red circle, and the number on the right is 47.",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "needle_20k",
+  "ok": true,
+  "wall_s": 176.6,
+  "prompt_tokens": 29196,
+  "prefill_tok_s": 196.9,
+  "gen_tokens": 394,
+  "decode_tok_s": 13.9,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 1596,
+  "answer": "6142",
+  "tool_calls": null,
+  "finish": "stop"
+ }
+]

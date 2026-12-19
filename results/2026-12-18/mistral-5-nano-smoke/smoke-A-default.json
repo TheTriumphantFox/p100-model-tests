@@ -1,0 +1,86 @@
+[
+ {
+  "test": "arith",
+  "ok": true,
+  "wall_s": 1.9,
+  "prompt_tokens": 29,
+  "prefill_tok_s": 52.6,
+  "gen_tokens": 33,
+  "decode_tok_s": 23.4,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 78,
+  "answer": "391",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "code",
+  "ok": true,
+  "wall_s": 21.6,
+  "prompt_tokens": 35,
+  "prefill_tok_s": 57.3,
+  "gen_tokens": 490,
+  "decode_tok_s": 23.4,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 1480,
+  "answer": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    divisor = 3\n    while divisor * divisor <= n:\n        if n % divisor == 0:\n            return False\n        divisor += 2\n    return True",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "tool_call",
+  "ok": true,
+  "wall_s": 5.5,
+  "prompt_tokens": 89,
+  "prefill_tok_s": 67.3,
+  "gen_tokens": 103,
+  "decode_tok_s": 24.3,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 375,
+  "answer": "",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\"city\": \"Springfield\"}"
+    },
+    "id": "q5VbCGlTE6dv8sCSkTKebtw1C09a0be0"
+   }
+  ],
+  "finish": "tool_calls"
+ },
+ {
+  "test": "vision",
+  "ok": true,
+  "wall_s": 7.6,
+  "prompt_tokens": 189,
+  "prefill_tok_s": 41.5,
+  "gen_tokens": 74,
+  "decode_tok_s": 24.2,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 233,
+  "answer": "A red circle is on the left, and the number 47 is on the right.",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "needle_32k",
+  "ok": true,
+  "wall_s": 264.2,
+  "prompt_tokens": 49961,
+  "prefill_tok_s": 191.9,
+  "gen_tokens": 86,
+  "decode_tok_s": 22.1,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 357,
+  "answer": "6142",
+  "tool_calls": null,
+  "finish": "stop"
+ }
+]

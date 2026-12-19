@@ -1,0 +1,41 @@
+[
+ {
+  "test": "prose",
+  "wall_s": 95.9,
+  "gen_tokens": 2441,
+  "decode_tok_s": 25.77,
+  "prompt_tokens": 55,
+  "draft_n": null,
+  "draft_accepted": null,
+  "reasoning_chars": 8215,
+  "answer_chars": 3206,
+  "finish": "stop",
+  "answer_head": "A GFCI outlet protects people, not just equipment. Inside the outlet, a sensor compares the current flowing out on the hot wire with the current returning on th"
+ },
+ {
+  "test": "code",
+  "wall_s": 132.0,
+  "gen_tokens": 3346,
+  "decode_tok_s": 25.6,
+  "prompt_tokens": 66,
+  "draft_n": null,
+  "draft_accepted": null,
+  "reasoning_chars": 9402,
+  "answer_chars": 3971,
+  "finish": "stop",
+  "answer_head": "\"\"\"A simple least-recently-used cache with usage statistics.\"\"\"\n\nfrom collections import OrderedDict\nfrom typing import Any, Generic, Hashable, Optional, TypeVa"
+ },
+ {
+  "test": "json",
+  "wall_s": 115.9,
+  "gen_tokens": 2941,
+  "decode_tok_s": 25.65,
+  "prompt_tokens": 67,
+  "draft_n": null,
+  "draft_accepted": null,
+  "reasoning_chars": 4854,
+  "answer_chars": 5219,
+  "finish": "stop",
+  "answer_head": "[\n  {\n    \"name\": \"Moon Ribbon\",\n    \"days_to_harvest\": 60,\n    \"spacing_inches\": 12,\n    \"sun\": \"full\",\n    \"water\": \"medium\",\n    \"note\": \"Its silvery pods ta"
+ }
+]

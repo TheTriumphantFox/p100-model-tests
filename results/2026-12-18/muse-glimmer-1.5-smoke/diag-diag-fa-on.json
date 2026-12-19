@@ -1,0 +1,38 @@
+[
+ {
+  "target": 1000,
+  "prompt_tokens": 1172,
+  "prefill_tok_s": 126.5,
+  "ok": false,
+  "answer": "",
+  "reasoning_head": "Log 0: the nickel crew moved 695 crates past the delta gate.\nLog 1: the meadow crew moved 371 crates past the cedar gate",
+  "wall_s": 51.1
+ },
+ {
+  "target": 2000,
+  "prompt_tokens": 2031,
+  "prefill_tok_s": 166.0,
+  "ok": false,
+  "answer": "",
+  "reasoning_head": "Log 0: the orchard crew moved 60 crates past the pewter gate.\nLog 1: the island crew moved 731 crates past the fjord gat",
+  "wall_s": 54.3
+ },
+ {
+  "target": 3000,
+  "prompt_tokens": 3041,
+  "prefill_tok_s": 178.7,
+  "ok": false,
+  "answer": "",
+  "reasoning_head": "Log 0: the ember crew moved 329 crates past the cedar gate.\n... many logs ...\nNote: the vault code for the east wing is ",
+  "wall_s": 59.2
+ },
+ {
+  "target": 8000,
+  "prompt_tokens": 8085,
+  "prefill_tok_s": 197.6,
+  "ok": false,
+  "answer": "",
+  "reasoning_head": "Log 0: the lantern crew moved 60 crates past the kestrel gate.\nLog 1: the cedar crew moved 366 crates past the raven gat",
+  "wall_s": 83.3
+ }
+]
