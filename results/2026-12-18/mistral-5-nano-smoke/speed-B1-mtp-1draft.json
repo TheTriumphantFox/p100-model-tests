@@ -1,0 +1,41 @@
+[
+ {
+  "test": "prose",
+  "wall_s": 232.9,
+  "gen_tokens": 4368,
+  "decode_tok_s": 18.87,
+  "prompt_tokens": 55,
+  "draft_n": 2184,
+  "draft_accepted": 1549,
+  "reasoning_chars": 15137,
+  "answer_chars": 3591,
+  "finish": "stop",
+  "answer_head": "A GFCI outlet, or ground-fault circuit interrupter, watches the current going out on the hot wire and returning on the neutral wire. In normal operation, those "
+ },
+ {
+  "test": "code",
+  "wall_s": 172.6,
+  "gen_tokens": 3491,
+  "decode_tok_s": 20.39,
+  "prompt_tokens": 66,
+  "draft_n": 1745,
+  "draft_accepted": 1394,
+  "reasoning_chars": 9767,
+  "answer_chars": 3855,
+  "finish": "stop",
+  "answer_head": "\"\"\"A size-bounded LRU cache with hit and miss counters.\"\"\"\n\nfrom collections import OrderedDict\nfrom typing import Generic, Hashable, Optional, TypeVar\n\nK = Typ"
+ },
+ {
+  "test": "json",
+  "wall_s": 137.3,
+  "gen_tokens": 2780,
+  "decode_tok_s": 20.46,
+  "prompt_tokens": 67,
+  "draft_n": 1390,
+  "draft_accepted": 1113,
+  "reasoning_chars": 4334,
+  "answer_chars": 5017,
+  "finish": "stop",
+  "answer_head": "[\n  {\n    \"name\": \"Comet Cabbage\",\n    \"days_to_harvest\": 65,\n    \"spacing_inches\": 18,\n    \"sun\": \"full\",\n    \"water\": \"medium\",\n    \"note\": \"Forms silver-gree"
+ }
+]

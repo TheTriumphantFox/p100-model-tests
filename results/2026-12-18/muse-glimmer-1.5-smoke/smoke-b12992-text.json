@@ -1,0 +1,61 @@
+[
+ {
+  "test": "arith",
+  "ok": true,
+  "wall_s": 8.2,
+  "prompt_tokens": 166,
+  "prefill_tok_s": 59.8,
+  "gen_tokens": 78,
+  "decode_tok_s": 14.2,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 253,
+  "answer": "391",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "code",
+  "ok": true,
+  "wall_s": 58.6,
+  "prompt_tokens": 27,
+  "prefill_tok_s": 24.9,
+  "gen_tokens": 810,
+  "decode_tok_s": 14.1,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 2775,
+  "answer": "def is_prime(n):\n    if n < 2:\n        return False\n    if n % 2 == 0:\n        return n == 2\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+  "tool_calls": null,
+  "finish": "stop"
+ },
+ {
+  "test": "tool_call",
+  "ok": true,
+  "wall_s": 12.1,
+  "prompt_tokens": 672,
+  "prefill_tok_s": 105.3,
+  "gen_tokens": 81,
+  "decode_tok_s": 14.1,
+  "draft_accepted": null,
+  "draft_n": null,
+  "reasoning_chars": 58,
+  "answer": "I'll check the current weather for Springfield.",
+  "tool_calls": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\"city\":\"Springfield\"}"
+    },
+    "id": "smM7Im4DlyGO5INmmWUVo8f7oZI7L7nz"
+   }
+  ],
+  "finish": "tool_calls"
+ },
+ {
+  "test": "needle_24k",
+  "ok": false,
+  "error": "<HTTPError 400: 'Bad Request'>"
+ }
+]

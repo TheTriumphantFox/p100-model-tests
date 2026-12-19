@@ -1,0 +1,41 @@
+[
+ {
+  "test": "prose",
+  "wall_s": 90.9,
+  "gen_tokens": 2150,
+  "decode_tok_s": 23.99,
+  "prompt_tokens": 55,
+  "draft_n": null,
+  "draft_accepted": null,
+  "reasoning_chars": 7130,
+  "answer_chars": 2903,
+  "finish": "stop",
+  "answer_head": "A ground-fault circuit interrupter, or GFCI, watches the electricity flowing through an outlet and quickly cuts power when it detects a shock hazard. It compare"
+ },
+ {
+  "test": "code",
+  "wall_s": 125.9,
+  "gen_tokens": 2959,
+  "decode_tok_s": 23.73,
+  "prompt_tokens": 66,
+  "draft_n": null,
+  "draft_accepted": null,
+  "reasoning_chars": 8453,
+  "answer_chars": 3140,
+  "finish": "stop",
+  "answer_head": "\"\"\"A small LRU cache with hit/miss statistics and a self-test.\"\"\"\n\nfrom collections import OrderedDict\nfrom typing import Generic, Hashable, Optional, TypeVar\n\n"
+ },
+ {
+  "test": "json",
+  "wall_s": 98.7,
+  "gen_tokens": 2324,
+  "decode_tok_s": 23.84,
+  "prompt_tokens": 67,
+  "draft_n": null,
+  "draft_accepted": null,
+  "reasoning_chars": 1967,
+  "answer_chars": 5528,
+  "finish": "stop",
+  "answer_head": "[\n  {\n    \"name\": \"Moonmelon Squash\",\n    \"days_to_harvest\": 85,\n    \"spacing_inches\": 36,\n    \"sun\": \"full\",\n    \"water\": \"medium\",\n    \"note\": \"Its silver rin"
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "target": 1000,
+  "prompt_tokens": 1172,
+  "prefill_tok_s": 126.6,
+  "ok": false,
+  "answer": "",
+  "reasoning_head": "Log 0: the nickel crew moved 695 crates past the delta gate.\nLog 1: the meadow crew moved 371 crates past the cedar gate",
+  "wall_s": 114.7
+ },
+ {
+  "target": "vision",
+  "prompt_tokens": 159,
+  "answer": "The shape on the left is a red circle, and the number on the right is 47.",
+  "reasoning_head": "We need to answer: What shape is on the left, what colour is it, and what number is on the right? One short sentence.\n\nImage: left is a red circle. Right is blue 47.\n\nWe need one short sentence.\n\nProb",
+  "wall_s": 43.4
+ }
+]

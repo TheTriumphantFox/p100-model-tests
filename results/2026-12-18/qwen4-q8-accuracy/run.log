@@ -1,0 +1,89 @@
+start 10:37 AM
+== Q8 base english 10:37 AM
+1.46.064.916 I Final estimate: PPL = 6.8754 +/- 0.27345
+== Q4 vs Q8 english 10:39 AM
+====== Perplexity statistics ======
+Mean PPL(Q)                   :   6.861188 ±   0.273518
+Mean PPL(base)                :   6.875431 ±   0.273449
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.12%
+Mean ln(PPL(Q)/PPL(base))     :  -0.002074 ±   0.005280
+Mean PPL(Q)/PPL(base)         :   0.997928 ±   0.005269
+Mean PPL(Q)-PPL(base)         :  -0.014243 ±   0.036258
+
+====== KL divergence statistics ======
+Mean    KLD:   0.038274 ±   0.001314
+Maximum KLD:   1.957645
+99.9%   KLD:   0.998509
+99.0%   KLD:   0.345363
+95.0%   KLD:   0.129142
+90.0%   KLD:   0.087151
+Median  KLD:   0.018050
+10.0%   KLD:   0.000152
+ 5.0%   KLD:   0.000027
+ 1.0%   KLD:   0.000001
+ 0.1%   KLD:  -0.000012
+Minimum KLD:  -0.000049
+
+====== Token probability statistics ======
+Mean    Δp:  0.082 ± 0.075 %
+Maximum Δp: 54.532%
+99.9%   Δp: 29.940%
+99.0%   Δp: 15.578%
+95.0%   Δp:  7.184%
+90.0%   Δp:  4.088%
+75.0%   Δp:  0.865%
+Median  Δp:  0.000%
+25.0%   Δp: -0.872%
+10.0%   Δp: -3.878%
+ 5.0%   Δp: -6.742%
+ 1.0%   Δp: -13.446%
+ 0.1%   Δp: -31.009%
+Minimum Δp: -54.346%
+RMS Δp    :  4.830 ± 0.177 %
+Same top p: 91.007 ± 0.447 %
+
+== Q8 base code 10:41 AM
+2.10.850.436 I Final estimate: PPL = 3.4397 +/- 0.10914
+== Q4 vs Q8 code 10:43 AM
+====== Perplexity statistics ======
+Mean PPL(Q)                   :   3.410361 ±   0.107777
+Mean PPL(base)                :   3.432864 ±   0.108168
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.11%
+Mean ln(PPL(Q)/PPL(base))     :  -0.006577 ±   0.004210
+Mean PPL(Q)/PPL(base)         :   0.993445 ±   0.004182
+Mean PPL(Q)-PPL(base)         :  -0.022503 ±   0.014407
+
+====== KL divergence statistics ======
+Mean    KLD:   0.026480 ±   0.001009
+Maximum KLD:   2.384024
+99.9%   KLD:   0.924907
+99.0%   KLD:   0.225982
+95.0%   KLD:   0.104248
+90.0%   KLD:   0.071311
+Median  KLD:   0.004839
+10.0%   KLD:   0.000007
+ 5.0%   KLD:   0.000002
+ 1.0%   KLD:  -0.000001
+ 0.1%   KLD:  -0.000020
+Minimum KLD:  -0.000083
+
+====== Token probability statistics ======
+Mean    Δp:  0.079 ± 0.060 %
+Maximum Δp: 52.813%
+99.9%   Δp: 27.488%
+99.0%   Δp: 13.789%
+95.0%   Δp:  6.429%
+90.0%   Δp:  3.495%
+75.0%   Δp:  0.383%
+Median  Δp: -0.000%
+25.0%   Δp: -0.407%
+10.0%   Δp: -3.153%
+ 5.0%   Δp: -6.152%
+ 1.0%   Δp: -13.389%
+ 0.1%   Δp: -20.698%
+Minimum Δp: -48.462%
+RMS Δp    :  4.282 ± 0.141 %
+Same top p: 93.900 ± 0.335 %
+
+lowest MemAvailable: 49.5 GiB; end 10:45 AM
+restored: strata active 10:45 AM

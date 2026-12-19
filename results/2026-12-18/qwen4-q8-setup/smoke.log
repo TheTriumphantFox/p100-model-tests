@@ -1,0 +1,32 @@
+start 9:32:36 AM
+health after 30 s
+/home/hm/Projects/Tests/qwen4/2026-12-18/q8-setup/smoke.sh: line 17: bc: command not found
+/home/hm/Projects/Tests/qwen4/2026-12-18/q8-setup/smoke.sh: line 17: bc: command not found
+--- What is 17 times 23? Answer with the num... tokens=16 wall= s tok/s=
+391
+/home/hm/Projects/Tests/qwen4/2026-12-18/q8-setup/smoke.sh: line 17: bc: command not found
+/home/hm/Projects/Tests/qwen4/2026-12-18/q8-setup/smoke.sh: line 17: bc: command not found
+--- Explain in about 150 words why a 20 A ci... tokens=591 wall= s tok/s=
+**Why 12 AWG copper on a 20 A circuit**
+
+Every conductor resists current flow, and that resistance converts electricity into heat (I²R losses). 12 AWG copper has about 1.6 Ω per 1000 ft versus roughly 2.5 Ω for 14 AWG, so it runs cooler at any given current. A 20 A breaker would not trip if a 14 AWG wire quietly overheated at 20 A — the breaker protects the *wire*, not the appliance, so the wire must be sized to carry the breaker rating safely.
+
+The NEC codifies this in Table 240.4(D): 15 A → 14 AWG, 20 A → 12 AWG. In the 60 °C column, 12 AWG copper's ampacity is exactly 20 A.
+
+The extra headroom also limits voltage drop on long runs, keeping tools and motors performing well, and accommodates the 80% rule for continuous loads. 20 A receptacle circuits are required in kitchens, bathrooms, laundry rooms, and garages, where appliance loads are heavier.
+lowest MemAvailable GiB: 18.8; peak VRAM: 15625 15527
+[strata] loading the experts into RAM (about 39 GB) and locking part of them for the GPU.
+[strata] experts loaded: 31.88 GiB at 4.19 GiB/s (21 s so far)
+[strata] filling the GPU's expert cache (3639 experts, 11.33 GiB of VRAM) ...
+[strata] done: 16 tokens in 1 s (46.6 tok/s) (stop, cancel=False), expert cache 73.5% hit (+3.2% of the routed experts over PCIe)
+[strata] thinking: 18 of budget 1488 (max 2000) tokens, 45.9 tok/s, 1 s
+[strata] thinking: 82 of budget 1488 (max 2000) tokens, 58.1 tok/s, 2 s
+[strata] thinking: 153 of budget 1488 (max 2000) tokens, 63.1 tok/s, 3 s
+[strata] thinking: 225 of budget 1488 (max 2000) tokens, 65.3 tok/s, 4 s
+[strata] thinking: 295 of budget 1488 (max 2000) tokens, 66.3 tok/s, 5 s
+[strata] answering: 363 of max 2000 tokens, 66.4 tok/s, 6 s
+[strata] answering: 433 of max 2000 tokens, 66.8 tok/s, 7 s
+[strata] answering: 507 of max 2000 tokens, 67.6 tok/s, 8 s
+[strata] answering: 574 of max 2000 tokens, 67.4 tok/s, 9 s
+[strata] done: 591 tokens in 9 s (67.2 tok/s) (stop, cancel=False), expert cache 95.2% hit
+restored: strata active 9:33:25 AM

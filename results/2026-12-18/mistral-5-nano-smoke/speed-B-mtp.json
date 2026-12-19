@@ -1,0 +1,41 @@
+[
+ {
+  "test": "prose",
+  "wall_s": 140.8,
+  "gen_tokens": 2468,
+  "decode_tok_s": 17.71,
+  "prompt_tokens": 55,
+  "draft_n": 1840,
+  "draft_accepted": 1021,
+  "reasoning_chars": 7959,
+  "answer_chars": 3350,
+  "finish": "stop",
+  "answer_head": "A GFCI outlet protects people from electric shock by watching the electricity flowing through the circuit. Inside, a small sensor compares the current leaving o"
+ },
+ {
+  "test": "code",
+  "wall_s": 85.9,
+  "gen_tokens": 1672,
+  "decode_tok_s": 19.78,
+  "prompt_tokens": 66,
+  "draft_n": 1212,
+  "draft_accepted": 798,
+  "reasoning_chars": 3688,
+  "answer_chars": 2928,
+  "finish": "stop",
+  "answer_head": "\"\"\"A simple least-recently-used (LRU) cache implementation.\"\"\"\n\nfrom collections import OrderedDict\nfrom typing import Any, Hashable, Optional\n\n\nclass LRUCache:"
+ },
+ {
+  "test": "json",
+  "wall_s": 108.1,
+  "gen_tokens": 2147,
+  "decode_tok_s": 20.11,
+  "prompt_tokens": 67,
+  "draft_n": 1558,
+  "draft_accepted": 1043,
+  "reasoning_chars": 1651,
+  "answer_chars": 5281,
+  "finish": "stop",
+  "answer_head": "[\n  {\n    \"name\": \"Zephyr Zucchini\",\n    \"days_to_harvest\": 48,\n    \"spacing_inches\": 24,\n    \"sun\": \"full\",\n    \"water\": \"medium\",\n    \"note\": \"Its ivory fruit"
+ }
+]

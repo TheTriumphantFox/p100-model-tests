@@ -1,0 +1,26 @@
+[
+ {
+  "target": 16000,
+  "prompt_tokens": 16285,
+  "prefill_tok_s": 198.7,
+  "ok": true,
+  "answer": "6142",
+  "reasoning_head": "Log 0: the harbor crew moved 109 crates past the basil gate.\n...\nLog 469: the basil crew moved 113 crates past the quarr",
+  "wall_s": 130.7
+ },
+ {
+  "target": 24000,
+  "prompt_tokens": 24600,
+  "prefill_tok_s": 198.4,
+  "ok": true,
+  "answer": "6142",
+  "reasoning_head": "We need to parse problem.\n\nWe have many Log entries. Note: the vault code for the east wing is 6142.\n\nWait: In list afte",
+  "wall_s": 149.5
+ },
+ {
+  "target": "vision",
+  "error": "HTTP 500",
+  "body": "{\"error\":{\"code\":500,\"message\":\"The model produced output that does not match the expected peg-native format\",\"type\":\"server_error\"}}",
+  "wall_s": 107.4
+ }
+]
